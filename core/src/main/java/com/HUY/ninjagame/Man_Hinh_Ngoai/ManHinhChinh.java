@@ -78,7 +78,7 @@ public class ManHinhChinh implements Screen {
         style.imageUp = new TextureRegionDrawable(new TextureRegion(nutchunhatthuong));
         style.imageDown = new TextureRegionDrawable(new TextureRegion(nutchunhatsang));
         style.imageChecked = new TextureRegionDrawable(new TextureRegion(nutchunhatsang));
-
+// alooooo
         nutchunhat = new ImageButton[4];
         buttonGroup = new ButtonGroup<>();
         buttonGroup.setMaxCheckCount(1);
