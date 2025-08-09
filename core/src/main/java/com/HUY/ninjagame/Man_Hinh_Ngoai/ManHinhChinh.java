@@ -42,9 +42,7 @@ public class ManHinhChinh implements Screen {
     ButtonGroup<ImageButton> buttonGroup;
     int nutbandau = -1;
 
-    BitmapFont font;
-    String[] tennut = {"Chơi tiếp", "Chơi mới", "Đổi tài khoản", "Máy Chủ"};
-    GlyphLayout layout ;
+
 
 
     public ManHinhChinh (MainGame game){
@@ -66,13 +64,13 @@ public class ManHinhChinh implements Screen {
 
         renderer = new ShapeRenderer();
 
-        layout = new GlyphLayout();
+
 
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
 
-        nutchunhatthuong = new Texture("anh_nen/nutchunhat_up.png");
-        nutchunhatsang = new Texture("anh_nen/nutchunhat_down.png");
+        nutchunhatthuong = new Texture("anh_nen/nutdangnhap_up.jpg");
+        nutchunhatsang = new Texture("anh_nen/nutdangnhap_down.png");
 
         ImageButton.ImageButtonStyle style = new ImageButton.ImageButtonStyle();
         style.imageUp = new TextureRegionDrawable(new TextureRegion(nutchunhatthuong));
@@ -92,13 +90,7 @@ public class ManHinhChinh implements Screen {
             buttonGroup.add(nutchunhat[i]);
             stage.addActor(nutchunhat[i]);
         }
-        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/ChuHeThong.ttf"));
-        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 28;
-        parameter.characters = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸỳỵỷỹý ế Ế";
-        parameter.color = Color.WHITE;
-        font = generator.generateFont(parameter);
-        generator.dispose();
+
 
     }
 
@@ -142,13 +134,7 @@ public class ManHinhChinh implements Screen {
 
         batch.end();
 
-        for (int i = 0; i < nutchunhat.length; i++){
 
-        renderer.begin(ShapeRenderer.ShapeType.Filled);
-        renderer.setColor(0/255f, 0/255f, 0/255f, 1f);
-        renderer.rect(325, 349 - i * 80, 350, 69);
-        renderer.end();
-        }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
             if (nutbandau < nutchunhat.length - 1) nutbandau++;
@@ -163,27 +149,7 @@ public class ManHinhChinh implements Screen {
         stage.act(delta);
         stage.draw();
 
-        batch.begin();
 
-        for (int i = 0; i < nutchunhat.length; i++) {
-            float nutX = nutchunhat[i].getX();
-            float nutY = nutchunhat[i].getY();
-            float nutWidth = nutchunhat[i].getWidth();
-            float nutHeight = nutchunhat[i].getHeight();
-
-            // Tính kích thước thật của chữ
-            layout.setText(font, tennut[i]);
-            // font, tenNut[i]
-            float textWidth = layout.width;
-            float textHeight = layout.height;
-
-            // Vị trí canh giữa chữ trong nút
-            float textX = nutX + (nutWidth - textWidth) / 2;
-            float textY = nutY + (nutHeight + textHeight) / 2;
-
-            font.draw(batch, layout, textX, textY);
-        }
-        batch.end();
 
 
     }
