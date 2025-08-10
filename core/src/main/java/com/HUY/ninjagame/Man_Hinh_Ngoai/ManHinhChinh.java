@@ -69,7 +69,7 @@ public class ManHinhChinh implements Screen {
         layout = new GlyphLayout();
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 18;
+        parameter.size = 20;
         parameter.color = Color.WHITE;
         parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
             + "abcdefghijklmnopqrstuvwxyz"
@@ -90,7 +90,7 @@ public class ManHinhChinh implements Screen {
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
 
-        nutchunhatthuong = new Texture("anh_nen/nutdangnhap_up.jpg");
+        nutchunhatthuong = new Texture("anh_nen/nutdangnhap_up.png");
         nutchunhatsang = new Texture("anh_nen/nutdangnhap_down.png");
 
         ImageButton.ImageButtonStyle style = new ImageButton.ImageButtonStyle();
@@ -106,8 +106,8 @@ public class ManHinhChinh implements Screen {
 
         for (int i = 0; i < nutchunhat.length; i++){
             nutchunhat[i] = new ImageButton(style);
-            nutchunhat[i].setSize(550, 70);
-            nutchunhat[i].setPosition(240, 300 - i *60);
+            nutchunhat[i].setSize(616/2 * 1.05f, 134/2 * 1.05f);
+            nutchunhat[i].setPosition(350, 300 - i *70);
             buttonGroup.add(nutchunhat[i]);
             stage.addActor(nutchunhat[i]);
         }
@@ -174,7 +174,7 @@ public class ManHinhChinh implements Screen {
         for (int i = 0; i < nutchunhat.length; i++){
             layout.setText(font, chutrennut[i]);
             float textX = nutchunhat[i].getX() + (nutchunhat[i].getWidth() - layout.width) / 2;
-            float textY = nutchunhat[i].getY() + (nutchunhat[i].getHeight() - layout.height) / 2;
+            float textY = nutchunhat[i].getY() + (nutchunhat[i].getHeight() + layout.height) / 2 - 7;
             font.draw(batch, layout, textX, textY);
         }
         batch.end();
