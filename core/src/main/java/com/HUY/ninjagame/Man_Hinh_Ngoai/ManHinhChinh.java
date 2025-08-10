@@ -42,7 +42,9 @@ public class ManHinhChinh implements Screen {
     ButtonGroup<ImageButton> buttonGroup;
     int nutbandau = -1;
 
-
+    BitmapFont font;
+    GlyphLayout layout;
+    String[] chutrennut = {"Chơi tiếp", "Chơi mới", "Đổi tài khoản", "Máy Chủ"};
 
 
     public ManHinhChinh (MainGame game){
@@ -64,6 +66,25 @@ public class ManHinhChinh implements Screen {
 
         renderer = new ShapeRenderer();
 
+        layout = new GlyphLayout();
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 18;
+        parameter.color = Color.WHITE;
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789"
+            + "àáạảãâầấậẩẫăằắặẳẵ"
+            + "èéẹẻẽêềếệểễ"
+            + "ìíịỉĩ"
+            + "òóọỏõôồốộổỗơờớợởỡ"
+            + "ùúụủũưừứựửữ"
+            + "ỳýỵỷỹ"
+            + "đĐ"
+            + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
+        font = generator.generateFont(parameter);
+        generator.dispose();
+
 
 
         stage = new Stage(new ScreenViewport());
@@ -76,7 +97,7 @@ public class ManHinhChinh implements Screen {
         style.imageUp = new TextureRegionDrawable(new TextureRegion(nutchunhatthuong));
         style.imageDown = new TextureRegionDrawable(new TextureRegion(nutchunhatsang));
         style.imageChecked = new TextureRegionDrawable(new TextureRegion(nutchunhatsang));
-// alooooo
+
         nutchunhat = new ImageButton[4];
         buttonGroup = new ButtonGroup<>();
         buttonGroup.setMaxCheckCount(1);
@@ -85,8 +106,8 @@ public class ManHinhChinh implements Screen {
 
         for (int i = 0; i < nutchunhat.length; i++){
             nutchunhat[i] = new ImageButton(style);
-            nutchunhat[i].setSize(500, 80);
-            nutchunhat[i].setPosition(250, 350 - i *80);
+            nutchunhat[i].setSize(550, 70);
+            nutchunhat[i].setPosition(240, 300 - i *60);
             buttonGroup.add(nutchunhat[i]);
             stage.addActor(nutchunhat[i]);
         }
@@ -130,7 +151,7 @@ public class ManHinhChinh implements Screen {
             batch.draw(cay, a4 + i *204 , 0, 204, 120);
         }
 
-        batch.draw(ninja, 370, 450, 250, 100);
+        batch.draw(ninja, 380, 360, 280, 150);
 
         batch.end();
 
@@ -148,6 +169,15 @@ public class ManHinhChinh implements Screen {
 
         stage.act(delta);
         stage.draw();
+
+        batch.begin();
+        for (int i = 0; i < nutchunhat.length; i++){
+            layout.setText(font, chutrennut[i]);
+            float textX = nutchunhat[i].getX() + (nutchunhat[i].getWidth() - layout.width) / 2;
+            float textY = nutchunhat[i].getY() + (nutchunhat[i].getHeight() - layout.height) / 2;
+            font.draw(batch, layout, textX, textY);
+        }
+        batch.end();
 
 
 
