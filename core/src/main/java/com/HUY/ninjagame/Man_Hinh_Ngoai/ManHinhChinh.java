@@ -3,28 +3,16 @@ package com.HUY.ninjagame.Man_Hinh_Ngoai;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
-import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import jdk.incubator.vector.VectorOperators;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.ui.ImageButton.ImageButtonStyle;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Rectangle;
-
-import java.awt.*;
 
 
 public class ManHinhChinh implements Screen  {
@@ -38,9 +26,9 @@ public class ManHinhChinh implements Screen  {
     Texture may, nui, ruong, cay, ninja;
     ShapeRenderer renderer;
 
-    Texture nutchunhatthuong, nutchunhatsang;
-    Rectangle[] nutchunhat;
-    int nutbandau = -1;
+    Texture nutdangnhapthuong, nutdangnhapsang;
+    Rectangle[] nutdangnhap;
+    int nutduocchon = -1;
 
     BitmapFont font;
     GlyphLayout layout;
@@ -85,16 +73,16 @@ public class ManHinhChinh implements Screen  {
         font = generator.generateFont(parameter);
         generator.dispose();
 
-        nutchunhatthuong = new Texture("anh_nen/nutdangnhap_up.png");
-        nutchunhatsang = new Texture("anh_nen/nutdangnhap_down.png");
+        nutdangnhapthuong = new Texture("anh_nen/nutdangnhap_up.png");
+        nutdangnhapsang = new Texture("anh_nen/nutdangnhap_down.png");
 
-        nutchunhat = new Rectangle[4];
+        nutdangnhap = new Rectangle[4];
         float nutWidth = 616 / 2f * 1.05f;
         float nutHeight = 134 / 2f * 1.05f;
         float nutX = 350;
         float nutY = 300;
-        for (int i = 0; i < nutchunhat.length; i++){
-            nutchunhat[i] = new Rectangle(nutX, nutY - i * 70, nutWidth, nutHeight);
+        for (int i = 0; i < nutdangnhap.length; i++){
+            nutdangnhap[i] = new Rectangle(nutX, nutY - i * 70, nutWidth, nutHeight);
         }
     }
 
@@ -142,36 +130,36 @@ public class ManHinhChinh implements Screen  {
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
-            for (int i = 0; i < nutchunhat.length; i++ ){
-                if (nutchunhat[i].contains(mouseX, mouseY)){
-                    nutbandau = i;
+            for (int i = 0; i < nutdangnhap.length; i++ ){
+                if (nutdangnhap[i].contains(mouseX, mouseY)){
+                    nutduocchon = i;
                     break;
                 }
             }
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
-            if (nutbandau < nutchunhat.length - 1){
-                nutbandau ++;
-            } else nutbandau = 0;
+            if (nutduocchon < nutdangnhap.length - 1){
+                nutduocchon++;
+            } else nutduocchon = 0;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
-            if (nutbandau > 0){
-                nutbandau --;
-            } else nutbandau = nutchunhat.length - 1;
+            if (nutduocchon > 0){
+                nutduocchon--;
+            } else nutduocchon = nutdangnhap.length - 1;
         }
 
         batch.begin();
-        for (int i = 0; i < nutchunhat.length; i++){
-            if (i == nutbandau){
-                batch.draw(nutchunhatsang, nutchunhat[i].x, nutchunhat[i].y, nutchunhat[i].width, nutchunhat[i].height);
+        for (int i = 0; i < nutdangnhap.length; i++){
+            if (i == nutduocchon){
+                batch.draw(nutdangnhapsang, nutdangnhap[i].x, nutdangnhap[i].y, nutdangnhap[i].width, nutdangnhap[i].height);
             } else {
-                batch.draw(nutchunhatthuong, nutchunhat[i].x, nutchunhat[i].y, nutchunhat[i].width, nutchunhat[i].height);
+                batch.draw(nutdangnhapthuong, nutdangnhap[i].x, nutdangnhap[i].y, nutdangnhap[i].width, nutdangnhap[i].height);
             }
 
             layout.setText(font, chutrennut[i]);
-            float textX = nutchunhat[i].x + (nutchunhat[i].width - layout.width) / 2;
-            float textY = nutchunhat[i].y + (nutchunhat[i].height + layout.height) / 2 - 7;
+            float textX = nutdangnhap[i].x + (nutdangnhap[i].width - layout.width) / 2;
+            float textY = nutdangnhap[i].y + (nutdangnhap[i].height + layout.height) / 2 - 7;
             font.draw(batch, layout, textX, textY);
         }
         batch.end();
