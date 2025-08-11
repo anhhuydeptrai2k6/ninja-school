@@ -103,7 +103,7 @@ public class ManHinhLogin implements Screen {
             + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
         fontsau = generator.generateFont(parameter);
 
-        parameter.size = 20;
+        parameter.size = 19;
         parameter.color = Color.GOLD;
         fontonho = generator.generateFont(parameter);
         generator.dispose();
@@ -231,7 +231,7 @@ public class ManHinhLogin implements Screen {
         }
         layout.setText(fontonho, chuok);
         float textX = nutok.x + (nutok.width - layout.width) / 2;
-        float textY = nutok.y + (nutok.height + layout.height) / 2;
+        float textY = nutok.y + (nutok.height + layout.height) / 2 - 2;
         fontonho.draw(batch, layout, textX, textY);
         batch.end();
 
