@@ -149,6 +149,10 @@ public class ManHinhChinh implements Screen  {
             } else nutduocchon = nutdangnhap.length - 1;
         }
 
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 2){
+            game.setScreen(new ManHinhLogin(game));
+        }
+
         batch.begin();
         for (int i = 0; i < nutdangnhap.length; i++){
             if (i == nutduocchon){
@@ -162,6 +166,7 @@ public class ManHinhChinh implements Screen  {
             float textY = nutdangnhap[i].y + (nutdangnhap[i].height + layout.height) / 2 - 7;
             font.draw(batch, layout, textX, textY);
         }
+
         batch.end();
     }
 
