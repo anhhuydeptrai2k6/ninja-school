@@ -153,7 +153,7 @@ public class ManHinhChinh implements Screen  {
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 2){
             game.setScreen(new ManHinhLogin(game));
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 0){
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 1){
             game.setScreen(new ChonNhanVat(game));
         }
 

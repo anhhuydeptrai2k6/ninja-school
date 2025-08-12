@@ -104,7 +104,7 @@ public class ManHinhLogin implements Screen {
         fontsau = generator.generateFont(parameter);
 
         parameter.size = 19;
-        parameter.color = Color.GOLD;
+        parameter.color = Color.ORANGE;
         fontonho = generator.generateFont(parameter);
         generator.dispose();
 

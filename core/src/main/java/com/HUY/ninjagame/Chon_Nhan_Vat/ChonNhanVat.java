@@ -1,12 +1,17 @@
 package com.HUY.ninjagame.Chon_Nhan_Vat;
 
+import NhanVatNam.ADMIN;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -24,6 +29,12 @@ public class ChonNhanVat implements Screen {
     Texture chonnhanvatsang;
     Rectangle[] chonnhanvat;
     int nhanvatchon = -1;
+
+    ADMIN admingame;
+
+    BitmapFont fontten;
+    String tenAD = "admin";
+    GlyphLayout layout;
 
     public ChonNhanVat(MainGame game){
         this.game = game;
@@ -47,6 +58,16 @@ public class ChonNhanVat implements Screen {
         for (int i = 0; i<chonnhanvat.length; i++){
             chonnhanvat[i] = new Rectangle(240 + i * 200, 210, 155, 235);
         }
+        admingame = new ADMIN("nhanvat/nam/daunam/tocnhimdungim.png", "nhanvat/nam/set0x/than/than0xdungim.png", "nhanvat/nam/set0x/chan/chan0xdungim.png");
+
+        layout = new GlyphLayout();
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+
+        parameter.size = 21;
+        parameter.color = Color.GOLD;
+        fontten = generator.generateFont(parameter);
+        generator.dispose();
     }
 
     @Override
@@ -113,6 +134,13 @@ public class ChonNhanVat implements Screen {
                 batch.draw(chonnhanvatsang, chonnhanvat[i].x, chonnhanvat[i].y, chonnhanvat[i].width, chonnhanvat[i].height);
             }else {
                 batch.draw(chonnhanvatthuong, chonnhanvat[i].x, chonnhanvat[i].y, chonnhanvat[i].width, chonnhanvat[i].height);
+            }
+            if (i == 0){
+                admingame.venhanvatnam(batch, 305, 325);
+                layout.setText(fontten, tenAD);
+                float textX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
+                float textY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 35;
+                fontten.draw(batch, layout, textX, textY);
             }
         }
         batch.end();
