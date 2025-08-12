@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
+import com.HUY.ninjagame.Chon_Nhan_Vat.ChonNhanVat;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -151,6 +152,9 @@ public class ManHinhChinh implements Screen  {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 2){
             game.setScreen(new ManHinhLogin(game));
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 0){
+            game.setScreen(new ChonNhanVat(game));
         }
 
         batch.begin();
