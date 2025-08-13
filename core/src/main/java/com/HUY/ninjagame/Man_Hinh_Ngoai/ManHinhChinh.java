@@ -130,8 +130,8 @@ public class ManHinhChinh implements Screen  {
         a4 -= 60 * delta;
 
         if (a1 <= -180) a1 += 180;
-        if(a2 <= -204) a2 += 204;
-        if(a3 <= -204) a3 += 204;
+        if (a2 <= -204) a2 += 204;
+        if (a3 <= -204) a3 += 204;
         if (a4 <= -204) a4 += 204;
 
         batch.begin();
@@ -239,7 +239,6 @@ public class ManHinhChinh implements Screen  {
             float textY = nutdangnhap[i].y + (nutdangnhap[i].height + layout.height) / 2 - 7;
             font.draw(batch, layout, textX, textY);
         }
-
         batch.end();
 
         if (hiendanhsach){
@@ -254,9 +253,11 @@ public class ManHinhChinh implements Screen  {
                 if (ymaychu[i] < 0){
                     ymaychu[i] += 400 * delta;
                 }else ymaychu[i] = 0;
+
                 if (i == chonmaychu){
                     batch.draw(omaychusang, maychu[i].x, ymaychu[i], maychu[i].width, maychu[i].height);
                 }else batch.draw(omaychuthuong, maychu[i].x, ymaychu[i], maychu[i].width, maychu[i].height);
+
                 layout.setText(chumaychu, tenmaychu[i]);
                 float textX = maychu[i].x + (maychu[i].width - layout.width) / 2;
                 float textY = ymaychu[i] + (maychu[i].height + layout.height) / 2;
