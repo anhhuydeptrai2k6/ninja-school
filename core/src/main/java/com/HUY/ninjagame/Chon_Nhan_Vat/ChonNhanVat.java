@@ -2,6 +2,7 @@ package com.HUY.ninjagame.Chon_Nhan_Vat;
 
 import NhanVatNam.ADMIN;
 import com.HUY.ninjagame.He_thong.MainGame;
+import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
@@ -32,9 +33,16 @@ public class ChonNhanVat implements Screen {
 
     ADMIN admingame;
 
-    BitmapFont fontten;
+    BitmapFont fontten, thoat;
     String tenAD = "admin";
     GlyphLayout layout;
+
+    Rectangle nutthoat;
+    Texture nutthoatthuong;
+    Texture nutthoatsang;
+    int chonnutthoat = -1;
+    String tenthoat = "Thoát";
+    boolean nhanthoat = false;
 
     public ChonNhanVat(MainGame game){
         this.game = game;
@@ -67,7 +75,17 @@ public class ChonNhanVat implements Screen {
         parameter.size = 21;
         parameter.color = Color.GOLD;
         fontten = generator.generateFont(parameter);
+
+        parameter.size = 18;
+        parameter.color = Color.ORANGE;
+        parameter.characters = "T h o á t";
+        thoat = generator.generateFont(parameter);
         generator.dispose();
+
+        nutthoatthuong = new Texture("anh_nen/nutnho_up.png");
+        nutthoatsang = new Texture("anh_nen/nutnho_down.png");
+
+        nutthoat = new Rectangle(670, 40, 70 * 1.75f, 22 * 1.75f);
     }
 
     @Override
@@ -143,6 +161,43 @@ public class ChonNhanVat implements Screen {
                 fontten.draw(batch, layout, textX, textY);
             }
         }
+        batch.end();
+
+        if (Gdx.input.justTouched()){
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (nutthoat.contains(mouseX, mouseY)){
+                chonnutthoat = 0;
+            } else chonnutthoat = -1;
+        }
+        if (Gdx.input.justTouched()){
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+            if (nutthoat.contains(mouseX, mouseY)){
+                nhanthoat = true;
+            }
+        }
+        if (nhanthoat && !Gdx.input.isTouched()){
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+            if (nutthoat.contains(mouseX, mouseY)){
+                game.setScreen(new ManHinhChinh(game));
+            }else chonnutthoat = -1;
+            nhanthoat = false;
+        }
+
+        batch.begin();
+        if (chonnutthoat == 0){
+            batch.draw(nutthoatsang, nutthoat.x, nutthoat.y, nutthoat.width, nutthoat.height);
+        }else {
+            batch.draw(nutthoatthuong, nutthoat.x, nutthoat.y, nutthoat.width, nutthoat.height);
+        }
+
+        layout.setText(thoat, tenthoat);
+        float textX = nutthoat.x + (nutthoat.width - layout.width) / 2;
+        float textY = nutthoat.y + (nutthoat.height + layout.height) / 2 - 3;
+        thoat.draw(batch, layout, textX, textY);
         batch.end();
     }
 
