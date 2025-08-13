@@ -196,12 +196,16 @@ public class ManHinhChinh implements Screen  {
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
+            if (!hiendanhsach && !hienmaychu){
             if (nutduocchon < nutdangnhap.length - 1) nutduocchon++;
             else nutduocchon = 0;
+            }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
+            if (!hienmaychu && !hiendanhsach){
             if (nutduocchon > 0) nutduocchon--;
             else nutduocchon = nutdangnhap.length - 1;
+            }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
             if (nutduocchon == 1) game.setScreen(new ChonNhanVat(game));
@@ -213,11 +217,11 @@ public class ManHinhChinh implements Screen  {
                 hienmaychu = false;
             }
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT)){
+        if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT) || Gdx.input.isKeyJustPressed(Input.Keys.UP)){
             if (chonmaychu < maychu.length - 1) chonmaychu++;
             else chonmaychu = 0;
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)){
+        if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT) || Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
             if (chonmaychu > 0) chonmaychu--;
             else chonmaychu = maychu.length - 1;
         }
