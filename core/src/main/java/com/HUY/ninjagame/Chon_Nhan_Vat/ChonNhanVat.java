@@ -1,6 +1,6 @@
 package com.HUY.ninjagame.Chon_Nhan_Vat;
 
-import NhanVatNam.ADMIN;
+import com.HUY.ninjagame.NhanVatNam.ADMIN;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
 import com.badlogic.gdx.Gdx;

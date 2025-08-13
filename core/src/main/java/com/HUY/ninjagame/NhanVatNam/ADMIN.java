@@ -1,4 +1,4 @@
-package NhanVatNam;
+package com.HUY.ninjagame.NhanVatNam;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
