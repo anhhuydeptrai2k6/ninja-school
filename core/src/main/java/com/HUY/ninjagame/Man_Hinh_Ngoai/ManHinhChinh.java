@@ -31,9 +31,20 @@ public class ManHinhChinh implements Screen  {
     Rectangle[] nutdangnhap;
     int nutduocchon = -1;
 
-    BitmapFont font;
+    BitmapFont font, chumaychu;
     GlyphLayout layout;
-    String[] chutrennut = {"Chơi tiếp", "Chơi mới", "Đổi tài khoản", "Máy Chủ"};
+    String[] chutrennut = {"Chơi tiếp", "Chơi mới", "Đổi tài khoản", "Máy Chủ : "};
+
+    Texture omaychuthuong, omaychusang;
+    Rectangle[] maychu;
+    int chonmaychu = -1;
+    String[] tenmaychu = {"Daisho", "Tekkan", "Fukiya", "Sensha", "Sanzu", "Tone", "Bokken", "Shuriken", "Tessen", "Kunai", "Katana"};
+
+    boolean hiendanhsach = false;
+    boolean hienmaychu = false;
+    float time;
+    int somaychu;
+    float[] ymaychu;
 
 
     public ManHinhChinh (MainGame game){
@@ -72,6 +83,10 @@ public class ManHinhChinh implements Screen  {
             + "đĐ"
             + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
         font = generator.generateFont(parameter);
+
+        parameter.size = 18;
+        parameter.color = Color.GOLD;
+        chumaychu = generator.generateFont(parameter);
         generator.dispose();
 
         nutdangnhapthuong = new Texture("anh_nen/nutdangnhap_up.png");
@@ -81,9 +96,19 @@ public class ManHinhChinh implements Screen  {
         float nutWidth = 616 / 2f * 1.05f;
         float nutHeight = 134 / 2f * 1.05f;
         float nutX = 350;
-        float nutY = 300;
+        float nutY = 320;
         for (int i = 0; i < nutdangnhap.length; i++){
             nutdangnhap[i] = new Rectangle(nutX, nutY - i * 70, nutWidth, nutHeight);
+        }
+
+        omaychuthuong = new Texture("anh_nen/nutvuong_up.png");
+        omaychusang = new Texture("anh_nen/nutvuong_down.png");
+
+        maychu = new Rectangle[11];
+        ymaychu = new float[11];
+        for (int i = 0; i < maychu.length; i++){
+            maychu[i] = new Rectangle(0 + i * 115, 0, 110, 110);
+            ymaychu[i] = -100;
         }
     }
 
@@ -123,38 +148,78 @@ public class ManHinhChinh implements Screen  {
             batch.draw(cay, a4 + i *204 , 0, 204, 120);
         }
 
-        batch.draw(ninja, 380, 360, 280, 150);
+        batch.draw(ninja, 380, 380, 280, 150);
 
         batch.end();
 
-        if(Gdx.input.justTouched()){
+        if (Gdx.input.justTouched()){
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
-            for (int i = 0; i < nutdangnhap.length; i++ ){
+            boolean daxuly = false;
+
+            for (int i = 0; i < nutdangnhap.length; i++){
                 if (nutdangnhap[i].contains(mouseX, mouseY)){
                     nutduocchon = i;
+                    if (i == 1) game.setScreen(new ChonNhanVat(game));
+                    if (i == 2) game.setScreen(new ManHinhLogin(game));
+                    if (i == 3){
+                        hiendanhsach = true;
+                        somaychu = 0;
+                        time = 0;
+                        hienmaychu = false;
+                    }
+                    if (i != 3){
+                        hiendanhsach = false;
+                        hienmaychu = false;
+                    }
+                    daxuly = true;
                     break;
+                }
+            }
+            if (!daxuly && hiendanhsach){
+                boolean clickmaychu = false;
+                for (int i = 0; i < maychu.length; i++){
+                    if (maychu[i].contains(mouseX, mouseY)){
+                        chonmaychu = i;
+                        hienmaychu = true;
+                        clickmaychu = true;
+                        break;
+                    }
+                }
+                if (!clickmaychu && !nutdangnhap[3].contains(mouseX, mouseY)){
+                    hiendanhsach = false;
+                    hienmaychu = false;
+                    chonmaychu = -1;
                 }
             }
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
-            if (nutduocchon < nutdangnhap.length - 1){
-                nutduocchon++;
-            } else nutduocchon = 0;
+            if (nutduocchon < nutdangnhap.length - 1) nutduocchon++;
+            else nutduocchon = 0;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
-            if (nutduocchon > 0){
-                nutduocchon--;
-            } else nutduocchon = nutdangnhap.length - 1;
+            if (nutduocchon > 0) nutduocchon--;
+            else nutduocchon = nutdangnhap.length - 1;
         }
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 2){
-            game.setScreen(new ManHinhLogin(game));
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
+            if (nutduocchon == 1) game.setScreen(new ChonNhanVat(game));
+            if (nutduocchon == 2) game.setScreen(new ManHinhLogin(game));
+            if (nutduocchon == 3){
+                hiendanhsach = true;
+                somaychu = 0;
+                time = 0;
+                hienmaychu = false;
+            }
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.justTouched() && nutduocchon == 1){
-            game.setScreen(new ChonNhanVat(game));
+        if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT)){
+            if (chonmaychu < maychu.length - 1) chonmaychu++;
+            else chonmaychu = 0;
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)){
+            if (chonmaychu > 0) chonmaychu--;
+            else chonmaychu = maychu.length - 1;
         }
 
         batch.begin();
@@ -172,6 +237,29 @@ public class ManHinhChinh implements Screen  {
         }
 
         batch.end();
+
+        if (hiendanhsach){
+            time += delta;
+            if (time > 0.04f && somaychu < maychu.length){
+                somaychu++;
+                time = 0;
+                ymaychu[somaychu - 1] = -100;
+            }
+            batch.begin();
+            for (int i = 0; i < somaychu; i++) {
+                if (ymaychu[i] < 0){
+                    ymaychu[i] += 400 * delta;
+                }else ymaychu[i] = 0;
+                if (i == chonmaychu){
+                    batch.draw(omaychusang, maychu[i].x, ymaychu[i], maychu[i].width, maychu[i].height);
+                }else batch.draw(omaychuthuong, maychu[i].x, ymaychu[i], maychu[i].width, maychu[i].height);
+                layout.setText(chumaychu, tenmaychu[i]);
+                float textX = maychu[i].x + (maychu[i].width - layout.width) / 2;
+                float textY = ymaychu[i] + (maychu[i].height + layout.height) / 2;
+                chumaychu.draw(batch, layout, textX, textY);
+            }
+            batch.end();
+        }
     }
 
     @Override
