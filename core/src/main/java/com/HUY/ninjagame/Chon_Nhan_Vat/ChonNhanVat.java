@@ -29,7 +29,7 @@ public class ChonNhanVat implements Screen {
     Texture chonnhanvatthuong;
     Texture chonnhanvatsang;
     Rectangle[] chonnhanvat;
-    int nhanvatchon = -1;
+    int nhanvatchon = 0;
 
     ADMIN admingame;
 
