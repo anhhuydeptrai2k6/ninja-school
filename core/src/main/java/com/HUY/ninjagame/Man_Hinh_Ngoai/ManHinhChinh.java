@@ -46,6 +46,11 @@ public class ManHinhChinh implements Screen  {
     int somaychu;
     float[] ymaychu;
 
+    boolean dangkeo = false;
+    float Xbandau = 0;
+    float offsetX = 0;
+    float offsettargetX = 0;
+
 
     public ManHinhChinh (MainGame game){
         this.game = game;
@@ -180,7 +185,7 @@ public class ManHinhChinh implements Screen  {
             if (!daxuly && hiendanhsach){
                 boolean clickmaychu = false;
                 for (int i = 0; i < maychu.length; i++){
-                    if (maychu[i].contains(mouseX, mouseY)){
+                    if (mouseX >= maychu[i].x + offsetX && mouseX <= maychu[i].x + offsetX + maychu[i].width && mouseY >= ymaychu[i] && mouseY <= ymaychu[i] + maychu[i].height){
                         chonmaychu = i;
                         hienmaychu = true;
                         clickmaychu = true;
@@ -197,14 +202,14 @@ public class ManHinhChinh implements Screen  {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
             if (!hiendanhsach && !hienmaychu){
-            if (nutduocchon < nutdangnhap.length - 1) nutduocchon++;
-            else nutduocchon = 0;
+                if (nutduocchon < nutdangnhap.length - 1) nutduocchon++;
+                else nutduocchon = 0;
             }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
             if (!hienmaychu && !hiendanhsach){
-            if (nutduocchon > 0) nutduocchon--;
-            else nutduocchon = nutdangnhap.length - 1;
+                if (nutduocchon > 0) nutduocchon--;
+                else nutduocchon = nutdangnhap.length - 1;
             }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
@@ -242,6 +247,27 @@ public class ManHinhChinh implements Screen  {
         batch.end();
 
         if (hiendanhsach){
+
+            if (Gdx.input.isTouched()){
+                if (!dangkeo){
+                    Xbandau = Gdx.input.getX();
+                    dangkeo = true;
+                }
+                float Xhientai = Gdx.input.getX();
+                float deltaX = Xbandau - Xhientai;
+                offsetX -= deltaX * 0.6;
+                offsettargetX = offsetX;
+                Xbandau = Xhientai;
+            }else {
+                if (dangkeo){
+                    float minoffset = -(maychu.length * 115 - Gdx.graphics.getWidth());
+                    if (offsettargetX < minoffset) offsettargetX = minoffset;
+                    if (offsettargetX > 0) offsettargetX = 0;
+                }
+                dangkeo = false;
+                offsetX += (offsettargetX - offsetX) * 0.1f;
+            }
+
             time += delta;
             if (time > 0.04f && somaychu < maychu.length){
                 somaychu++;
@@ -255,11 +281,11 @@ public class ManHinhChinh implements Screen  {
                 }else ymaychu[i] = 0;
 
                 if (i == chonmaychu){
-                    batch.draw(omaychusang, maychu[i].x, ymaychu[i], maychu[i].width, maychu[i].height);
-                }else batch.draw(omaychuthuong, maychu[i].x, ymaychu[i], maychu[i].width, maychu[i].height);
+                    batch.draw(omaychusang, maychu[i].x + offsetX, ymaychu[i], maychu[i].width, maychu[i].height);
+                }else batch.draw(omaychuthuong, maychu[i].x + offsetX, ymaychu[i], maychu[i].width, maychu[i].height);
 
                 layout.setText(chumaychu, tenmaychu[i]);
-                float textX = maychu[i].x + (maychu[i].width - layout.width) / 2;
+                float textX = (maychu[i].x + offsetX) + (maychu[i].width - layout.width) / 2;
                 float textY = ymaychu[i] + (maychu[i].height + layout.height) / 2;
                 chumaychu.draw(batch, layout, textX, textY);
             }
