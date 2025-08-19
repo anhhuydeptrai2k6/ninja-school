@@ -51,6 +51,8 @@ public class ManHinhChinh implements Screen  {
     float offsetX = 0;
     float offsettargetX = 0;
 
+    boolean vuakeo = false;
+
 
     public ManHinhChinh (MainGame game){
         this.game = game;
@@ -157,7 +159,7 @@ public class ManHinhChinh implements Screen  {
 
         batch.end();
 
-        if (Gdx.input.justTouched()){
+        if (InputUtils.justReleased()){
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
@@ -200,6 +202,10 @@ public class ManHinhChinh implements Screen  {
             }
         }
 
+        if (Gdx.input.justTouched()){
+
+        }
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
             if (!hiendanhsach && !hienmaychu){
                 if (nutduocchon < nutdangnhap.length - 1) nutduocchon++;
@@ -218,17 +224,34 @@ public class ManHinhChinh implements Screen  {
             if (nutduocchon == 3){
                 hiendanhsach = true;
                 somaychu = 0;
+                chonmaychu = 0;
                 time = 0;
                 hienmaychu = false;
             }
         }
+
+        float maxkeo=0, minkeo=-(maychu.length * 115 - Gdx.graphics.getWidth());
         if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT) || Gdx.input.isKeyJustPressed(Input.Keys.UP)){
-            if (chonmaychu < maychu.length - 1) chonmaychu++;
-            else chonmaychu = 0;
+            if (chonmaychu < maychu.length - 1){
+                chonmaychu++;
+                offsettargetX -= 80;
+                if (offsettargetX < minkeo) offsettargetX = minkeo;
+            }
+            else {
+                chonmaychu = 0;
+                offsettargetX = 0;
+            }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT) || Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
-            if (chonmaychu > 0) chonmaychu--;
-            else chonmaychu = maychu.length - 1;
+            if (chonmaychu > 0){
+                chonmaychu--;
+                offsettargetX += 80;
+                if (offsettargetX > maxkeo) offsettargetX = maxkeo;
+            }
+            else {
+                chonmaychu = maychu.length - 1;
+                offsettargetX = minkeo;
+            }
         }
 
         batch.begin();
@@ -308,4 +331,14 @@ public class ManHinhChinh implements Screen  {
     @Override
     public void dispose() {}
 
+}
+ class InputUtils {
+    private static boolean lastPressed = false;
+
+    public static boolean justReleased() {
+        boolean pressed = Gdx.input.isButtonPressed(Input.Buttons.LEFT);
+        boolean released = !pressed && lastPressed;
+        lastPressed = pressed;
+        return released;
+    }
 }
