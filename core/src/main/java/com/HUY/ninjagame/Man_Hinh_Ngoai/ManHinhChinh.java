@@ -159,7 +159,8 @@ public class ManHinhChinh implements Screen  {
 
         batch.end();
 
-        if (InputUtils.justReleased()){
+
+        if (Gdx.input.justTouched()){
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
@@ -202,10 +203,6 @@ public class ManHinhChinh implements Screen  {
             }
         }
 
-        if (Gdx.input.justTouched()){
-
-        }
-
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
             if (!hiendanhsach && !hienmaychu){
                 if (nutduocchon < nutdangnhap.length - 1) nutduocchon++;
@@ -239,7 +236,7 @@ public class ManHinhChinh implements Screen  {
             }
             else {
                 chonmaychu = 0;
-                offsettargetX = 0;
+                offsettargetX = maxkeo;
             }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT) || Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
@@ -331,14 +328,4 @@ public class ManHinhChinh implements Screen  {
     @Override
     public void dispose() {}
 
-}
- class InputUtils {
-    private static boolean lastPressed = false;
-
-    public static boolean justReleased() {
-        boolean pressed = Gdx.input.isButtonPressed(Input.Buttons.LEFT);
-        boolean released = !pressed && lastPressed;
-        lastPressed = pressed;
-        return released;
-    }
 }
