@@ -183,9 +183,9 @@ public class ManHinhLogin implements Screen {
 
             if (i == oduocchon){
                 layout.setText(fontsau, chutrongkhung[i]);
-                    float textX = otaikhoan[i].x + 10;
-                    float textY = otaikhoan[i].y + (otaikhoan[i].height + layout.height) / 2;
-                    fontsau.draw(batch, layout, textX, textY);
+                float textX = otaikhoan[i].x + 10;
+                float textY = otaikhoan[i].y + (otaikhoan[i].height + layout.height) / 2;
+                fontsau.draw(batch, layout, textX, textY);
             }else {
                 layout.setText(fonttruoc, chutrongkhung[i]);
                 float textX = otaikhoan[i].x + 10;

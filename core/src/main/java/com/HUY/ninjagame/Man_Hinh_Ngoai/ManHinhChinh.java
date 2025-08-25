@@ -160,7 +160,7 @@ public class ManHinhChinh implements Screen  {
         batch.end();
 
 
-        if (Gdx.input.justTouched()){
+        if (Gdx.input.justTouched() && !dangkeo){
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
@@ -185,7 +185,7 @@ public class ManHinhChinh implements Screen  {
                     break;
                 }
             }
-            if (!daxuly && hiendanhsach){
+            if (!daxuly && hiendanhsach && !dangkeo){
                 boolean clickmaychu = false;
                 for (int i = 0; i < maychu.length; i++){
                     if (mouseX >= maychu[i].x + offsetX && mouseX <= maychu[i].x + offsetX + maychu[i].width && mouseY >= ymaychu[i] && mouseY <= ymaychu[i] + maychu[i].height){
