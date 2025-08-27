@@ -6,8 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class nhanvatdichuyen {
     Texture daudungim, thandungim, chandungim, daudichuyen;
-    Texture thannhay, channhay,chanroi;
-    Texture[] thanroi = new Texture[2];
+    Texture thannhay, channhay,chanroi, thanroi;
     Texture[] thandichuyen = new Texture[5], chandichuyen = new Texture[5];
     private float timedoiframe = 0f;
     private int frame = 0;
@@ -21,6 +20,9 @@ public class nhanvatdichuyen {
 
     private TRANGTHAI trangthai = TRANGTHAI.DUNG_YEN;
 
+    private final float tyle = 0.5f;
+    private float tylethan = tyle;
+
     public nhanvatdichuyen(String dau, String than, String chan){
         daudungim = new Texture(dau);
         thandungim = new Texture(than);
@@ -29,8 +31,7 @@ public class nhanvatdichuyen {
         thannhay = new Texture("nhanvat/nam/set0x/than/than0xnhay.png");
         channhay = new Texture("nhanvat/nam/set0x/chan/chan0xnhay.png");
 
-        thanroi[0] = new Texture("nhanvat/nam/set0x/than/than0xroi_1.png");
-        thanroi[1] = new Texture("nhanvat/nam/set0x/than/than0xroi_2.png");
+        thanroi = new Texture("nhanvat/nam/set0x/than/than0xroi.png");
         chanroi = new Texture("nhanvat/nam/set0x/chan/chan0xroi.png");
 
         thandichuyen[0] = new Texture("nhanvat/nam/set0x/than/than0xdichuyen_1.png");
@@ -76,7 +77,7 @@ public class nhanvatdichuyen {
 
             case DI_CHUYEN:
                 timedoiframe += Gdx.graphics.getDeltaTime();
-                if (timedoiframe > 0.08f) {
+                if (timedoiframe > 0.09f) {
                     frame = (frame + 1)%5;
                     timedoiframe = 0f;
                 }
@@ -91,15 +92,9 @@ public class nhanvatdichuyen {
                 dauve = daudichuyen;
                 break;
 
-            case ROI_CAO:
+            case ROI:
                 chanve = chanroi;
-                thanve = thanroi[0];
-                dauve = daudungim;
-                break;
-
-            case ROI_THAP:
-                chanve = chanroi;
-                thanve = thanroi[1];
+                thanve = thanroi;
                 dauve = daudungim;
                 break;
             default:
@@ -110,9 +105,55 @@ public class nhanvatdichuyen {
 
         }
 
-        batch.draw(chanve, Xbase, y + 5 , 31 * flipscale, 16);
-        batch.draw(thanve, Xbase - 6 * flipscale , y + 15 , 41 * flipscale, 24);
-        batch.draw(dauve, Xbase - 2 * flipscale, y + 34, 40 * flipscale, 39);
+        float offsetchanX = 0, offsetchanY = 0;
+        float offsetthanX = 0, offsetthanY = 0;
+        float offsetdauX = 0, offsetdauY = 0;
+
+        switch (trangthai){
+            case DUNG_YEN:
+                tylethan = tyle;
+                offsetdauY = -1;
+                break;
+
+            case DI_CHUYEN:
+                tylethan = tyle * 1.05f;
+                if (flipX){
+                    offsetthanX = -9;
+                }else offsetthanX = 9;
+                offsetthanY = 4;
+                offsetdauY = -2;
+                if (flipX){
+                    offsetdauX = -4;
+                }else offsetdauX = 4;
+                break;
+
+            case NHAY:
+                tylethan = tyle;
+                offsetthanY = 4;
+                offsetchanY = -8;
+                if (flipX){
+                    offsetchanX = -4;
+                }else offsetchanX = 4;
+                break;
+
+            case ROI:
+                tylethan = tyle * 1.05f;
+                offsetchanY = -9;
+                if (flipX){
+                    offsetthanX = 10;
+                    offsetchanX = -2;
+                }else{
+                    offsetthanX = -10;
+                    offsetchanX = 2;
+                }
+                offsetthanY = 7;
+                break;
+
+        }
+
+        batch.draw(chanve, Xbase + offsetchanX, y + offsetchanY + 5 , chanve.getWidth()* tyle * flipscale, chanve.getHeight() * tyle);
+        batch.draw(thanve, Xbase + offsetthanX - 6 * flipscale , y + offsetthanY + 15 , thanve.getWidth() * tylethan * flipscale, thanve.getHeight() * tylethan);
+        batch.draw(dauve, Xbase + offsetdauX - 2 * flipscale, y + offsetdauY + 34, dauve.getWidth() * tyle * flipscale, dauve.getHeight() * tyle);
 
 
 
@@ -168,11 +209,7 @@ public class nhanvatdichuyen {
         if (!dangdungdat){
             if (vY > 0) {
                 trangthai = TRANGTHAI.NHAY;
-            } else{
-                if (vY <= 0 && vY >= -3){
-                    trangthai = TRANGTHAI.ROI_CAO;
-                }else trangthai = TRANGTHAI.ROI_THAP;
-            }
+            } else trangthai = TRANGTHAI.ROI;
         }else {
             if (vX != 0) {
                 trangthai = TRANGTHAI.DI_CHUYEN;
