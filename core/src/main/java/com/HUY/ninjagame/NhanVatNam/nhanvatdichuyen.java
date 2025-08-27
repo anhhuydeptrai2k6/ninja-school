@@ -8,8 +8,10 @@ public class nhanvatdichuyen {
     Texture daudungim, thandungim, chandungim, daudichuyen;
     Texture thannhay, channhay,chanroi, thanroi;
     Texture[] thandichuyen = new Texture[5], chandichuyen = new Texture[5];
-    private float timedoiframe = 0f;
-    private int frame = 0;
+    Texture[] lonnguoi = new Texture[4];
+    Texture trongsuat;
+    private float timedoiframe = 0f, timelonnguoi = 0f;
+    private int frame = 0, framelonnguoi = 0;
     private float x = 0, y = 0;
     private final float tocdodichuyen = 7, trongluc = -0.5f;
     private boolean phimtraidanggiu = false, phimphaidanggiu = false, phimnhaydanggiu = false;
@@ -24,12 +26,19 @@ public class nhanvatdichuyen {
     private float tylethan = tyle;
 
     public nhanvatdichuyen(String dau, String than, String chan){
+        trongsuat = new Texture("anh_trong_suat.png");
+
         daudungim = new Texture(dau);
         thandungim = new Texture(than);
         chandungim = new Texture(chan);
 
         thannhay = new Texture("nhanvat/nam/set0x/than/than0xnhay.png");
         channhay = new Texture("nhanvat/nam/set0x/chan/chan0xnhay.png");
+
+        lonnguoi[0] = new Texture("nhanvat/nhay/nhay_1.png");
+        lonnguoi[1] = new Texture("nhanvat/nhay/nhay_2.png");
+        lonnguoi[2] = new Texture("nhanvat/nhay/nhay_3.png");
+        lonnguoi[3] = new Texture("nhanvat/nhay/nhay_4.png");
 
         thanroi = new Texture("nhanvat/nam/set0x/than/than0xroi.png");
         chanroi = new Texture("nhanvat/nam/set0x/chan/chan0xroi.png");
@@ -92,6 +101,17 @@ public class nhanvatdichuyen {
                 dauve = daudichuyen;
                 break;
 
+            case LON_NGUOI:
+                timelonnguoi += Gdx.graphics.getDeltaTime();
+                if (timelonnguoi > 0.06f){
+                    framelonnguoi = (framelonnguoi + 1)%4;
+                    timelonnguoi = 0;
+                }
+                chanve = trongsuat;
+                thanve = lonnguoi[framelonnguoi];
+                dauve = trongsuat;
+                break;
+
             case ROI:
                 chanve = chanroi;
                 thanve = thanroi;
@@ -134,6 +154,10 @@ public class nhanvatdichuyen {
                 if (flipX){
                     offsetchanX = -4;
                 }else offsetchanX = 4;
+                break;
+
+            case LON_NGUOI:
+
                 break;
 
             case ROI:
@@ -209,6 +233,7 @@ public class nhanvatdichuyen {
         if (!dangdungdat){
             if (vY > 0) {
                 trangthai = TRANGTHAI.NHAY;
+                if (vY < 6 && vY > 0) trangthai = TRANGTHAI.LON_NGUOI;
             } else trangthai = TRANGTHAI.ROI;
         }else {
             if (vX != 0) {

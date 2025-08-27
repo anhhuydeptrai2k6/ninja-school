@@ -5,7 +5,6 @@ public enum TRANGTHAI {
     DI_CHUYEN,
     NHAY,
     ROI,
-
-
+    LON_NGUOI,
 
 }
