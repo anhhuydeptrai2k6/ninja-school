@@ -127,61 +127,10 @@ public class nhanvatdichuyen {
 
         }
 
-        float offsetchanX = 0, offsetchanY = 0;
-        float offsetthanX = 0, offsetthanY = 0;
-        float offsetdauX = 0, offsetdauY = 0;
-
-        switch (trangthai){
-            case DUNG_YEN:
-                tylethan = tyle;
-                offsetdauY = -1;
-                break;
-
-            case DI_CHUYEN:
-                tylethan = tyle * 1.05f;
-                if (flipX){
-                    offsetthanX = -9;
-                }else offsetthanX = 9;
-                offsetthanY = 4;
-                offsetdauY = -2;
-                if (flipX){
-                    offsetdauX = -4;
-                }else offsetdauX = 4;
-                break;
-
-            case NHAY:
-                tylethan = tyle;
-                offsetthanY = 4;
-                offsetchanY = -8;
-                if (flipX){
-                    offsetchanX = -4;
-                }else offsetchanX = 4;
-                break;
-
-            case LON_NGUOI:
-
-                break;
-
-            case ROI:
-                tylethan = tyle * 1.05f;
-                offsetchanY = -9;
-                if (flipX){
-                    offsetthanX = 10;
-                    offsetchanX = -2;
-                }else{
-                    offsetthanX = -10;
-                    offsetchanX = 2;
-                }
-                offsetthanY = 7;
-                break;
-
-        }
-
-        batch.draw(chanve, Xbase + offsetchanX, y + offsetchanY + 5 , chanve.getWidth()* tyle * flipscale, chanve.getHeight() * tyle);
-        batch.draw(thanve, Xbase + offsetthanX - 6 * flipscale , y + offsetthanY + 15 , thanve.getWidth() * tylethan * flipscale, thanve.getHeight() * tylethan);
-        batch.draw(dauve, Xbase + offsetdauX - 2 * flipscale, y + offsetdauY + 34, dauve.getWidth() * tyle * flipscale, dauve.getHeight() * tyle);
-
-
+        float[] offset = layOffSetTheoTrangThai(trangthai);
+        batch.draw(chanve, Xbase + offset[4], y + offset[5] + 5 , chanve.getWidth()* tyle * flipscale, chanve.getHeight() * tyle);
+        batch.draw(thanve, Xbase + offset[2] - 6 * flipscale , y + offset[3] + 15 , thanve.getWidth() * tylethan * flipscale, thanve.getHeight() * tylethan);
+        batch.draw(dauve, Xbase + offset[0] - 2 * flipscale, y + offset[1] + 34, dauve.getWidth() * tyle * flipscale, dauve.getHeight() * tyle);
 
     }
 
@@ -255,4 +204,57 @@ public class nhanvatdichuyen {
         }
     }
 
+    public float[] layOffSetTheoTrangThai(TRANGTHAI trangthai){
+        float offsetchanX = 0, offsetchanY = 0;
+        float offsetthanX = 0, offsetthanY = 0;
+        float offsetdauX = 0, offsetdauY = 0;
+
+        switch (trangthai){
+            case DUNG_YEN:
+                tylethan = tyle;
+                offsetdauY = -1;
+                break;
+
+            case DI_CHUYEN:
+                tylethan = tyle * 1.05f;
+                if (flipX){
+                    offsetthanX = -9;
+                }else offsetthanX = 9;
+                offsetthanY = 4;
+                offsetdauY = -2;
+                if (flipX){
+                    offsetdauX = -4;
+                }else offsetdauX = 4;
+                break;
+
+            case NHAY:
+                tylethan = tyle;
+                offsetthanY = 4;
+                offsetchanY = -8;
+                if (flipX){
+                    offsetchanX = -4;
+                }else offsetchanX = 4;
+                break;
+
+            case LON_NGUOI:
+                tylethan = tyle * 0.8f;
+                break;
+
+            case ROI:
+                tylethan = tyle * 1.05f;
+                offsetchanY = -9;
+                if (flipX){
+                    offsetthanX = 10;
+                    offsetchanX = -2;
+                }else{
+                    offsetthanX = -10;
+                    offsetchanX = 2;
+                }
+                offsetthanY = 7;
+                break;
+
+        }
+        float[] offset = new float[]{offsetdauX, offsetdauY, offsetthanX, offsetthanY, offsetchanX, offsetchanY};
+        return offset;
+    }
 }
