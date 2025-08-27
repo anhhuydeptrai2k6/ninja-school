@@ -3,6 +3,7 @@ package com.HUY.ninjagame.NhanVatNam;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import org.jetbrains.annotations.NotNull;
 
 public class nhanvatdichuyen {
     Texture daudungim, thandungim, chandungim, daudichuyen;
@@ -27,12 +28,12 @@ public class nhanvatdichuyen {
 
     private float Xbandau = 0;
 
-    public nhanvatdichuyen(String dau, String than, String chan){
+    public nhanvatdichuyen(){
         trongsuat = new Texture("anh_trong_suat.png");
 
-        daudungim = new Texture(dau);
-        thandungim = new Texture(than);
-        chandungim = new Texture(chan);
+        daudungim = new Texture("nhanvat/nam/daunam/tocnhimdungim.png");
+        thandungim = new Texture("nhanvat/nam/set0x/than/than0xdungim.png");
+        chandungim = new Texture("nhanvat/nam/set0x/chan/chan0xdungim.png");
 
         thannhay = new Texture("nhanvat/nam/set0x/than/than0xnhay.png");
         channhay = new Texture("nhanvat/nam/set0x/chan/chan0xnhay.png");
@@ -60,12 +61,6 @@ public class nhanvatdichuyen {
         daudichuyen = new Texture("nhanvat/nam/daunam/tocnhimdichuyen.png");
 
         rong = 31;
-    }
-
-    public void venhanvatnam(SpriteBatch batch, float x, float y){
-        batch.draw(chandungim, x, y + 5, 31, 16);
-        batch.draw(thandungim, x - 6, y + 15, 41, 24);
-        batch.draw(daudungim, x - 2, y + 34, 40, 39);
     }
 
     public void setToadonhanvat(float x, float y){
@@ -252,7 +247,6 @@ public class nhanvatdichuyen {
                 }
                 offsetthanY = 7;
                 break;
-
         }
         float[] offset = new float[]{offsetdauX, offsetdauY, offsetthanX, offsetthanY, offsetchanX, offsetchanY};
         return offset;

@@ -34,7 +34,7 @@ public class Tone implements Screen {
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         renderer = new ShapeRenderer();
 
-        admingame = new nhanvatdichuyen("nhanvat/nam/daunam/tocnhimdungim.png", "nhanvat/nam/set0x/than/than0xdungim.png", "nhanvat/nam/set0x/chan/chan0xdungim.png");
+        admingame = new nhanvatdichuyen();
 
         admingame.setToadonhanvat(100, 150);
 
