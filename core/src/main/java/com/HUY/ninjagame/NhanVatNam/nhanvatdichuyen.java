@@ -25,6 +25,8 @@ public class nhanvatdichuyen {
     private final float tyle = 0.5f;
     private float tylethan = tyle;
 
+    private float Xbandau = 0;
+
     public nhanvatdichuyen(String dau, String than, String chan){
         trongsuat = new Texture("anh_trong_suat.png");
 
@@ -199,6 +201,9 @@ public class nhanvatdichuyen {
     }
     public void nhay(){
         phimnhaydanggiu = true;
+        if (!danhay){
+            Xbandau = x;
+        }
     }
     public void roi(){
         phimnhaydanggiu = false;
@@ -210,9 +215,13 @@ public class nhanvatdichuyen {
         flipX = false;
     }
     public void capnhat(){
-        if (phimtraidanggiu) vX = -tocdodichuyen;
-        else if (phimphaidanggiu) vX = tocdodichuyen;
-        else vX = 0;
+        if (!dangdungdat && Xbandau != x){
+            vX = 0;
+        }else {
+            if (phimtraidanggiu) vX = -tocdodichuyen;
+            else if (phimphaidanggiu) vX = tocdodichuyen;
+            else vX = 0;
+        }
         x += vX;
 
         if (dangdungdat && phimnhaydanggiu && !danhay){
@@ -222,6 +231,10 @@ public class nhanvatdichuyen {
         }
         if (!dangdungdat){
             vY += trongluc;
+            if (Xbandau != x){
+                float flipscale = flipX ? -1f : 1f;
+                x += flipscale * -trongluc * 14;
+            }
         }
         y += vY;
         if (y < 150){
