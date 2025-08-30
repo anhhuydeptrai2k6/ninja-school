@@ -1,9 +1,12 @@
 package com.HUY.ninjagame.NhanVatNam;
 
+import com.HUY.ninjagame.He_thong.Matdat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
 
 public class nhanvatdichuyen {
     Texture daudungim, thandungim, chandungim, daudichuyen;
@@ -20,6 +23,9 @@ public class nhanvatdichuyen {
     private boolean dangdungdat = true, danhay = false;
     private boolean flipX = false;
     private float rong, cao;
+
+    public boolean dungnen = true;
+    public float Ynen;
 
     private float maxmap;
 
@@ -77,8 +83,8 @@ public class nhanvatdichuyen {
         return y;
     }
 
-    public void ve(SpriteBatch batch){
-        capnhat();
+    public void ve(SpriteBatch batch, ArrayList<Matdat> dsNen){
+        capnhat(dsNen);
         float flipscale = flipX ? -1f : 1;
         float Xbase = flipX ? x + rong : x;
 
@@ -167,7 +173,7 @@ public class nhanvatdichuyen {
     public void setflipphai(){
         flipX = false;
     }
-    public void capnhat(){
+    public void capnhat(ArrayList<Matdat> dsNen){
         if (!dangdungdat && Xbandau != x){
             vX = 0;
         }else {
@@ -196,11 +202,17 @@ public class nhanvatdichuyen {
             }
         }
         y += vY;
-        if (y < 150){
-            y = 150;
-            danhay = false;
-            dangdungdat = true;
-            vY = 0;
+        dungnen = false;
+        for (int i = 0; i < dsNen.size(); i++){
+            Matdat nen = dsNen.get(i);
+            if (x >= nen.x1 && x <= nen.x2 && y <= nen.y) {
+                y = nen.y;
+                vY = 0;
+                dungnen = true;
+                dangdungdat = true;
+                danhay = false;
+                break;
+            }else dangdungdat = false;
         }
         if (!dangdungdat){
             if (vY > 0) {
