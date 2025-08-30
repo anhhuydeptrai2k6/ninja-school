@@ -21,6 +21,8 @@ public class nhanvatdichuyen {
     private boolean flipX = false;
     private float rong, cao;
 
+    private float maxmap;
+
     private TRANGTHAI trangthai = TRANGTHAI.DUNG_YEN;
 
     private final float tyle = 0.5f;
@@ -66,6 +68,13 @@ public class nhanvatdichuyen {
     public void setToadonhanvat(float x, float y){
         this.x = x;
         this.y = y;
+    }
+
+    public float getX(){
+        return x;
+    }
+    public float getY(){
+        return y;
     }
 
     public void ve(SpriteBatch batch){
@@ -167,6 +176,12 @@ public class nhanvatdichuyen {
             else vX = 0;
         }
         x += vX;
+        if (x + rong >= maxmap){
+            x = maxmap - rong - 1;
+        }
+        if (x <= 0){
+            x = 1;
+        }
 
         if (dangdungdat && phimnhaydanggiu && !danhay){
             vY = 12;
@@ -250,5 +265,8 @@ public class nhanvatdichuyen {
         }
         float[] offset = new float[]{offsetdauX, offsetdauY, offsetthanX, offsetthanY, offsetchanX, offsetchanY};
         return offset;
+    }
+    public void setGioiHanMap(float gioiHanMap){
+        this.maxmap = gioiHanMap;
     }
 }
