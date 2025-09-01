@@ -50,6 +50,7 @@ public class Tone implements Screen {
         admingame.setGioiHanMap(mapdai);
 
         quanLyCamera = new QuanLyCamera(admingame);
+        quanLyCamera.set_MapW_MapH(mapdai,mapcao);
 
         dsNen = new ArrayList<>();
         dsNen.add(new Matdat(0, 500, 300));
@@ -59,7 +60,6 @@ public class Tone implements Screen {
     public void render(float delta) {
         ScreenUtils.clear(0f,0f,0f,1f);
 
-        quanLyCamera.set_MapW_MapH(mapdai,mapcao);
         quanLyCamera.setViTriCamera();
 
         quanLyCamera.setGioiHanCamera();
