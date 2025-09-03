@@ -1,17 +1,15 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
 import com.HUY.ninjagame.He_thong.MainGame;
-import com.HUY.ninjagame.He_thong.Matdat;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
 import com.HUY.ninjagame.He_thong.Thaotac;
+import com.HUY.ninjagame.He_thong.VatCan;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.HUY.ninjagame.NhanVatNam.nhanvatdichuyen;
-import com.HUY.ninjagame.*;
 
 import java.util.ArrayList;
 
@@ -27,7 +25,7 @@ public class Tone implements Screen {
 
     nhanvatdichuyen admingame;
 
-    ArrayList<Matdat> dsNen;
+    ArrayList<VatCan> dsVatCan;
 
     public Tone(MainGame game){
         this.game = game;
@@ -52,8 +50,9 @@ public class Tone implements Screen {
         quanLyCamera = new QuanLyCamera(admingame);
         quanLyCamera.set_MapW_MapH(mapdai,mapcao);
 
-        dsNen = new ArrayList<>();
-        dsNen.add(new Matdat(0, 500, 300));
+        dsVatCan = new ArrayList<>();
+        dsVatCan.add(new VatCan(0, 46 * 6, 46 * 2, 46));
+        dsVatCan.add(new VatCan(300, 50, 50, 300));
     }
 
     @Override
@@ -68,7 +67,7 @@ public class Tone implements Screen {
 
         batch.begin();
         batch.draw(langTone,0, 0, mapdai, mapcao);
-        admingame.ve(batch, dsNen);
+        admingame.ve(batch, dsVatCan);
         batch.draw(caytre, 0, 0, mapdai, mapcao);
         batch.end();
 

@@ -1,10 +1,9 @@
 package com.HUY.ninjagame.NhanVatNam;
 
-import com.HUY.ninjagame.He_thong.Matdat;
+import com.HUY.ninjagame.He_thong.VatCan;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 
@@ -83,8 +82,8 @@ public class nhanvatdichuyen {
         return y;
     }
 
-    public void ve(SpriteBatch batch, ArrayList<Matdat> dsNen){
-        capnhat(dsNen);
+    public void ve(SpriteBatch batch, ArrayList<VatCan> dsVatCan){
+        capnhat(dsVatCan);
         float flipscale = flipX ? -1f : 1;
         float Xbase = flipX ? x + rong : x;
 
@@ -173,7 +172,10 @@ public class nhanvatdichuyen {
     public void setflipphai(){
         flipX = false;
     }
-    public void capnhat(ArrayList<Matdat> dsNen){
+    public void capnhat(ArrayList<VatCan> dsVatCan){
+        float newX = x + vX;
+        float newY = y + vY;
+
         if (!dangdungdat && Xbandau != x){
             vX = 0;
         }else {
@@ -181,6 +183,7 @@ public class nhanvatdichuyen {
             else if (phimphaidanggiu) vX = tocdodichuyen;
             else vX = 0;
         }
+
         x += vX;
         if (x + rong >= maxmap){
             x = maxmap - rong - 1;
@@ -203,16 +206,27 @@ public class nhanvatdichuyen {
         }
         y += vY;
         dungnen = false;
-        for (int i = 0; i < dsNen.size(); i++){
-            Matdat nen = dsNen.get(i);
-            if (x >= nen.x1 && x <= nen.x2 && y <= nen.y) {
-                y = nen.y;
-                vY = 0;
-                dungnen = true;
-                dangdungdat = true;
-                danhay = false;
-                break;
-            }else dangdungdat = false;
+
+        for (int i = 0; i < dsVatCan.size(); i++){
+            VatCan vatcan = dsVatCan.get(i);
+            boolean chamX = (x < vatcan.x + vatcan.rong && x + rong > vatcan.x && y < vatcan.y + vatcan.cao && y + cao > vatcan.y);
+            if (chamX){
+                vX = 0;
+                x = Xbandau;
+            }
+            boolean chamY = (x < vatcan.x + vatcan.rong && x + rong > vatcan.x && y < vatcan.y + vatcan.cao && y + cao > vatcan.y);
+            if (chamY){
+                if (vY < 0){
+                    y = vatcan.y + vatcan.cao;
+                    vY = 0;
+                    dungnen = true;
+                    dangdungdat = true;
+                    danhay = false;
+                }else if (vY > 0){
+                    y = vatcan.y - cao;
+                    vY = 0;
+                }
+            }
         }
         if (!dangdungdat){
             if (vY > 0) {
