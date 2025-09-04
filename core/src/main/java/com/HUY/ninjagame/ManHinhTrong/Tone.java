@@ -41,7 +41,7 @@ public class Tone implements Screen {
 
         admingame = new nhanvatdichuyen();
 
-        admingame.setToadonhanvat(100, 300);
+        admingame.setToadonhanvat(200, 46 * 7);
 
         Gdx.input.setInputProcessor(new Thaotac(admingame));
 
@@ -51,8 +51,7 @@ public class Tone implements Screen {
         quanLyCamera.set_MapW_MapH(mapdai,mapcao);
 
         dsVatCan = new ArrayList<>();
-        dsVatCan.add(new VatCan(0, 46 * 6, 46 * 2, 46));
-        dsVatCan.add(new VatCan(300, 50, 50, 300));
+        dsVatCan.add(new VatCan(0, 46 * 4, 46 * 10, 46 * 2));
     }
 
     @Override

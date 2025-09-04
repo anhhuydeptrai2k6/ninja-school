@@ -209,23 +209,24 @@ public class nhanvatdichuyen {
 
         for (int i = 0; i < dsVatCan.size(); i++){
             VatCan vatcan = dsVatCan.get(i);
-            boolean chamX = (x < vatcan.x + vatcan.rong && x + rong > vatcan.x && y < vatcan.y + vatcan.cao && y + cao > vatcan.y);
-            if (chamX){
-                vX = 0;
-                x = Xbandau;
+            if (vatcan.vaChamTuTren(x, y, rong, cao, vY)){
+                y = vatcan.y + vatcan.cao;
+                vY = 0;
+                dungnen = true;
+                dangdungdat = true;
+                danhay = false;
             }
-            boolean chamY = (x < vatcan.x + vatcan.rong && x + rong > vatcan.x && y < vatcan.y + vatcan.cao && y + cao > vatcan.y);
-            if (chamY){
-                if (vY < 0){
-                    y = vatcan.y + vatcan.cao;
-                    vY = 0;
-                    dungnen = true;
-                    dangdungdat = true;
-                    danhay = false;
-                }else if (vY > 0){
-                    y = vatcan.y - cao;
-                    vY = 0;
-                }
+            if (vatcan.vaChamTuduoi(x, y, rong, cao, vY)){
+                y = vatcan.y - cao;
+                vY = 0;
+            }
+            if (vatcan.vaChamBenPhai(x, y, rong, cao)){
+                x = vatcan.x + vatcan.rong;
+                vX = 0;
+            }
+            if (vatcan.vaChamBenTrai(x, y, rong, cao)){
+                x = vatcan.x - rong;
+                vX = 0;
             }
         }
         if (!dangdungdat){
