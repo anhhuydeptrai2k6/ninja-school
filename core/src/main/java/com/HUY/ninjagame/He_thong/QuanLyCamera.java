@@ -1,35 +1,40 @@
 package com.HUY.ninjagame.He_thong;
-import com.HUY.ninjagame.NhanVatNam.*;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.math.MathUtils;
 
 public class QuanLyCamera {
-    private nhanvatdichuyen nhanVat;
-    public OrthographicCamera camera;
-    private float mapWidth;
-    private float mapHeight;
-    public QuanLyCamera(nhanvatdichuyen nhanVat) {
-        this.nhanVat = nhanVat;
+    private OrthographicCamera camera;
+    private float camW, camH;
+    private float mapW, mapH;
+
+    public QuanLyCamera(float camW, float camH, float mapW, float mapH){
+        this.camW = camW;
+        this.camH = camH;
+        this.mapW = mapW;
+        this.camH = mapH;
+
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        camera.setToOrtho(false, camW, camH);
     }
 
-    public void setViTriCamera() {
-        camera.position.set(nhanVat.getX(), nhanVat.getY(), 0);
+    public void follow(float x, float y){
+        float camX = x;
+        float camY = y;
+
+        camX = MathUtils.clamp(camX, camW/2f, mapW - camW/2f);
+        camY = MathUtils.clamp(camY, camH/2f, mapH - camH/2f);
+
+        if (camW >= mapH) camX = camW/2f;
+        if (camH >= mapH) camY = camH/2f;
+
+        camera.position.x = (camX - camera.position.x) * 0.1f;
+        camera.position.y = (camY - camera.position.y) * 0.1f;
+
+        camera.update();
     }
-    public float getCameradai() {
-        return camera.viewportWidth;
-    }
-    public float getCameracao() {
-        return camera.viewportHeight;
-    }
-    public void setGioiHanCamera() {
-        float camX = Math.min(Math.max(getCameradai()/ 2,nhanVat.getX()), mapWidth - getCameradai() / 2);
-        float camY = Math.min(Math.max(getCameracao() / 2, nhanVat.getY()), mapHeight - getCameracao() / 2);
-        camera.position.set(camX, camY, 0);
-    }
-    public void set_MapW_MapH(float w, float h) {
-        this.mapWidth = w;
-        this.mapHeight = h;
+
+    public OrthographicCamera getCamera(){
+        return camera;
     }
 }

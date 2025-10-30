@@ -1,37 +1,56 @@
 package com.HUY.ninjagame.He_thong;
 
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
 import com.badlogic.gdx.InputAdapter;
-import com.HUY.ninjagame.NhanVatNam.*;
 import com.badlogic.gdx.*;
 
 public class Thaotac extends InputAdapter {
 
-    nhanvatdichuyen Nhanvatnam;
+    Di_Chuyen nhanVat;
 
-    public Thaotac(nhanvatdichuyen Nhanvat){
-        this.Nhanvatnam = Nhanvat;
+    boolean bamPhimTrai = false;
+    boolean bamPhimPhai = false;
+
+    public Thaotac(Di_Chuyen nhanVat){
+        this.nhanVat = nhanVat;
     }
 
     @Override
     public boolean keyDown(int keycode) {
         switch (keycode) {
-            case  Input.Keys.LEFT: Nhanvatnam.dichtrai();Nhanvatnam.setfliptrai();break;
-
-            case  Input.Keys.RIGHT: Nhanvatnam.dichphai();Nhanvatnam.setflipphai();break;
-
-            case Input.Keys.UP: Nhanvatnam.nhay();break;
+            case  Input.Keys.LEFT:
+                nhanVat.Sang_Trai();
+                bamPhimTrai = true;
+                bamPhimPhai = false;
+                break;
+            case  Input.Keys.RIGHT:
+                nhanVat.Sang_Phai();
+                bamPhimPhai = true;
+                bamPhimTrai = false;
+                break;
+            case Input.Keys.UP:
+                nhanVat.Nhay();
         }
         return true;
     }
     @Override
     public boolean keyUp(int keycode) {
         switch (keycode) {
-            case  Input.Keys.LEFT: Nhanvatnam.dungtrai();break;
-
-            case  Input.Keys.RIGHT: Nhanvatnam.dungphai();break;
-
-            case Input.Keys.UP: Nhanvatnam.roi();break;
+            case  Input.Keys.LEFT:
+                nhanVat.Dung_Im();
+                bamPhimTrai = false;
+                break;
+            case  Input.Keys.RIGHT:
+                nhanVat.Dung_Im();
+                bamPhimPhai = false;
+                break;
+            case Input.Keys.UP:
+                nhanVat.Roi();
         }
+        if (bamPhimTrai && !bamPhimPhai) nhanVat.Sang_Trai();
+        else if (bamPhimPhai && !bamPhimTrai) nhanVat.Sang_Phai();
+        else if (!bamPhimTrai && !bamPhimPhai) nhanVat.Dung_Im();
+
         return true;
     }
 }

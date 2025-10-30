@@ -1,0 +1,110 @@
+package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
+
+import com.badlogic.gdx.math.Rectangle;
+
+
+public class Di_Chuyen {
+    private float x, y;
+    private float vX = 0, vY = 0;
+    private float rong = 84f / 2f;
+    private float cao = 160f / 2f;
+    private float tocDoDiChuyen = 25f;
+    private float lucNhay = 450f;
+    private float trongLuc = -500f;
+
+    private boolean flipX = false;
+    private TRANGTHAI trangthai;
+
+    private boolean dangDungDat = true;
+    private boolean dangNhay = false;
+
+    public void Dung_Im(){
+        vX = 0;
+        if (dangDungDat) trangthai = TRANGTHAI.DUNG_YEN;
+    }
+    public void Sang_Phai(){
+        vX = tocDoDiChuyen;
+        flipX = false;
+        if (dangDungDat) trangthai = TRANGTHAI.DI_CHUYEN;
+    }
+    public void Sang_Trai(){
+        vX = -tocDoDiChuyen;
+        flipX = true;
+        if (dangDungDat) trangthai = TRANGTHAI.DI_CHUYEN;
+    }
+    public void Nhay(){
+        if (dangDungDat && !dangNhay){
+            vY = lucNhay;
+            dangNhay = true;
+            dangDungDat = false;
+            trangthai = TRANGTHAI.NHAY;
+        }
+    }
+    public void Roi(){
+        if (!dangDungDat){
+            dangNhay = false;
+            trangthai = TRANGTHAI.ROI;
+        }
+    }
+
+    public void Cap_Nhat(float delta){
+        x += vX * delta;
+        y += vY * delta;
+        vY += trongLuc * delta;
+
+        if (dangDungDat){
+            if (vX == 0) trangthai = TRANGTHAI.DUNG_YEN;
+            else trangthai = TRANGTHAI.DI_CHUYEN;
+        }else {
+            if (vY > 0f){
+                if (vY > lucNhay * 0.6f) trangthai = TRANGTHAI.NHAY;
+                else trangthai = TRANGTHAI.LON_NGUOI;
+            }
+            else trangthai = TRANGTHAI.ROI;
+        }
+    }
+
+    public void setToaDoNhanVat(float x, float y){
+        this.x = x;
+        this.y = y;
+    }
+    public float getX(){
+        return x;
+    }
+    public float getY(){
+        return y;
+    }
+    public float getvX(){
+        return vX;
+    }
+    public float getvY(){
+        return vY;
+    }
+    public TRANGTHAI getTrangthai(){
+        return trangthai;
+    }
+    public void setX(float x){
+        this.x = x;
+    }
+    public void setY(float y){
+        this.y = y;
+    }
+    public void setvX(float vX){
+        this.vX  =vX;
+    }
+    public void setvY(float vY){
+        this.vY = vY;
+    }
+    public void setDangDungDat(boolean dangDungDat){
+        this.dangDungDat = dangDungDat;
+    }
+    public void setDangNhay(boolean dangNhay){
+        this.dangNhay = dangNhay;
+    }
+    public boolean getDangLat(){
+        return flipX;
+    }
+    public Rectangle getRectNhanVat(){
+        return new Rectangle(x, y, rong, cao);
+    }
+}
