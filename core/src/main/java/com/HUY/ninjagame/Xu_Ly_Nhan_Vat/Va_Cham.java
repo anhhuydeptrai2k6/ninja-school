@@ -6,31 +6,31 @@ import com.badlogic.gdx.math.Rectangle;
 
 public class Va_Cham {
     public void Va_Cham_Tren(Di_Chuyen nhanvat, Rectangle dat){
-        Rectangle nhanvatrect = nhanvat.getRectNhanVat();
-        if (nhanvat.getvY() <= 0 && nhanvatrect.overlaps(dat) && nhanvatrect.getY() > dat.y + dat.height - 5 && nhanvatrect.getY() < dat.y + dat.height){
+        Rectangle nhanVat = nhanvat.getRectNhanVat();
+        if (nhanvat.getvY() <= 0 && nhanVat.getY() >= dat.y + dat.height - 5 && nhanVat.getY() <= dat.y + dat.height && nhanVat.overlaps(dat)){
             nhanvat.setY(dat.y + dat.height);
             nhanvat.setvY(0);
-            nhanvat.setDangNhay(false);
             nhanvat.setDangDungDat(true);
+            nhanvat.setDangNhay(false);
         }
     }
     public void Va_Cham_Duoi(Di_Chuyen nhanvat, Rectangle dat){
-        Rectangle nhanvatrect = nhanvat.getRectNhanVat();
-        if (nhanvat.getvY() > 0 && nhanvatrect.overlaps(dat) && nhanvatrect.getY() + nhanvatrect.getHeight() >= dat.y + 5 && nhanvatrect.getY() + nhanvatrect.getHeight() < dat.y){
-            nhanvat.setY(dat.y - nhanvatrect.getHeight());
+        Rectangle nhanVat = nhanvat.getRectNhanVat();
+        if (nhanvat.getvY() > 0 && nhanVat.y + nhanVat.height < dat.y + 5 && nhanVat.y + nhanVat.height >= dat.y - 5 && nhanVat.overlaps(dat)){
+            nhanvat.setY(dat.y - nhanVat.height);
             nhanvat.setvY(0);
         }
     }
     public void Va_Cham_Trai(Di_Chuyen nhanvat, Rectangle dat){
-        Rectangle nhanvatrect = nhanvat.getRectNhanVat();
-        if (nhanvat.getvX() < 0 && nhanvatrect.overlaps(dat) && nhanvatrect.getX() + nhanvatrect.getWidth() > dat.x && nhanvatrect.getX() > dat.x + dat.width){
+        Rectangle nhanVat = nhanvat.getRectNhanVat();
+        if (nhanvat.getvX() < 0 && nhanVat.x + nhanVat.width > dat.x + dat.width && nhanVat.x < dat.x + dat.width && nhanVat.overlaps(dat)){
             nhanvat.setX(dat.x + dat.width);
         }
     }
     public void Va_Cham_Phai(Di_Chuyen nhanvat, Rectangle dat){
-        Rectangle nhanvatrect = nhanvat.getRectNhanVat();
-        if (nhanvat.getvX() > 0 && nhanvatrect.overlaps(dat) && nhanvatrect.getX() + nhanvatrect.getWidth() > dat.x + 5 && nhanvatrect.getX() < dat.x){
-            nhanvat.setX(dat.x - nhanvatrect.getWidth());
+        Rectangle nhanVat = nhanvat.getRectNhanVat();
+        if (nhanvat.getvX() > 0 && nhanVat.x + nhanVat.width > dat.x && nhanVat.x < dat.x && nhanVat.overlaps(dat)){
+            nhanvat.setX(dat.x - nhanVat.width);
         }
     }
 

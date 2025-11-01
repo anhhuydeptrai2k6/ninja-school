@@ -2,9 +2,10 @@ package com.HUY.ninjagame.Xu_Ly_Map;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.math.Rectangle;
 
-import java.awt.*;
 import java.util.ArrayList;
+
 
 public class Lay_Vung_Dat {
     public static ArrayList<Rectangle> getRectangle(String linkAnh){
@@ -12,21 +13,21 @@ public class Lay_Vung_Dat {
         ArrayList<Rectangle> danhSach = new ArrayList<>();
         ArrayList<Rectangle> hangTruoc = new ArrayList<>();
 
-        for (int y = 0; y <= map.getHeight(); y++){
+        for (int y = 0; y < map.getHeight(); y++){
             int batdau = -1;
             ArrayList<Rectangle> hangNay = new ArrayList<>();
             for (int x = 0; x <= map.getWidth(); x++){
                 int pixel = map.getPixel(x, y);
                 int alpha = (pixel >>> 24) & 0xff;
 
-                if (alpha > 80){
+                if (alpha > 70){
                     if (batdau == -1) batdau = x;
                 }
                 else {
                     if (batdau != -1){
                         int chieuRong = x - batdau;
                         int yThuc = map.getHeight() - y - 1;
-                        hangNay.add(new Rectangle(batdau, yThuc, chieuRong, 1));
+                        hangNay.add(new Rectangle(batdau / 2f, yThuc /2f, chieuRong/2f, 1f/2f));
                         batdau = -1;
                     }
                 }
@@ -34,7 +35,7 @@ public class Lay_Vung_Dat {
             if (batdau != -1){
                 int chieuRong = map.getWidth() - batdau;
                 int yThuc = map.getHeight() - y - 1;
-                hangNay.add(new Rectangle(batdau, yThuc, chieuRong, 1));
+                hangNay.add(new Rectangle(batdau/2f, yThuc/2f, chieuRong/2f, 1f/2f));
             }
             ArrayList<Rectangle> hangmoi = new ArrayList<>();
             for (Rectangle moi : hangNay){
@@ -42,7 +43,7 @@ public class Lay_Vung_Dat {
                 for (Rectangle cu : hangTruoc){
                     if (moi.x == cu.x && moi.width == cu.width && moi.y + moi.height == cu.y){
                         cu.y = moi.y;
-                        cu.height += 1;
+                        cu.height += moi.height;
                         hangmoi.add(cu);
                         daGop = true;
                         break;

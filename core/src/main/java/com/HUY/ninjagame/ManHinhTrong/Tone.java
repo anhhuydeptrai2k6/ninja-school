@@ -1,12 +1,50 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
 import com.HUY.ninjagame.He_thong.MainGame;
+import com.HUY.ninjagame.He_thong.QuanLyCamera;
+import com.HUY.ninjagame.He_thong.Thaotac;
+import com.HUY.ninjagame.Xu_Ly_Map.Gioi_Han_Map;
+import com.HUY.ninjagame.Xu_Ly_Map.Lay_Vung_Dat;
+import com.HUY.ninjagame.Xu_Ly_Map.Loai_Dat;
+import com.HUY.ninjagame.Xu_Ly_Map.Vung_Dat;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Va_Cham;
+import com.HUY.ninjagame.Xu_Ly_Outfit.Set_Do;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.ScreenUtils;
+
+import java.util.ArrayList;
 
 
 public class Tone implements Screen {
 
-    final MainGame game;
+    private final MainGame game;
+
+    private SpriteBatch batch;
+    private OrthographicCamera camera;
+
+    private Tao_Nhan_Vat nhanVat;
+    private Thaotac thaotac;
+    private QuanLyCamera quanLyCamera;
+    private Gioi_Han_Map gioiHanMap;
+    private Di_Chuyen diChuyen;
+    private Set_Do setDo;
+    private Va_Cham vaCham;
+
+    private ArrayList<Vung_Dat> dsDat = new ArrayList<>();
+    private Texture toneDatCung;
+    private Texture toneOneWay;
+    private Texture toneSauNV;
+    private Texture toneTruocNV;
+
+    private float mapW;
+    private float mapH;
 
 
     public Tone(MainGame game){
@@ -16,12 +54,63 @@ public class Tone implements Screen {
 
     @Override
     public void show() {
+        batch = new SpriteBatch();
 
+        toneDatCung = new Texture("map/langtone/tone_Dat_Cung.png");
+        toneOneWay = new Texture("map/langtone/tone_One_Way.png");
+        toneSauNV = new Texture("map/langtone/tone_Background_SauNV.png");
+        toneTruocNV = new Texture("map/langtone/tone_Background_TruocNV.png");
+
+        mapW = toneDatCung.getWidth() / 2f;
+        mapH = toneDatCung.getHeight() / 2f;
+
+        quanLyCamera = new QuanLyCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), mapW, mapH);
+        camera = quanLyCamera.getCamera();
+
+        gioiHanMap = new Gioi_Han_Map(mapW, mapH);
+
+        diChuyen = new Di_Chuyen();
+        diChuyen.setToaDoNhanVat(300, 400);
+
+        vaCham = new Va_Cham();
+
+        dsDat = new ArrayList<>();
+        for (Rectangle datCung : Lay_Vung_Dat.getRectangle("map/langtone/tone_Dat_Cung.png")){
+            dsDat.add(new Vung_Dat(datCung, Loai_Dat.DATCUNG));
+        }
+        for (Rectangle oneWay : Lay_Vung_Dat.getRectangle("map/langtone/tone_One_Way.png")){
+            dsDat.add(new Vung_Dat(oneWay, Loai_Dat.ONEWAY));
+        }
+
+        setDo = Set_Do.SET_0x;
+
+        nhanVat = new Tao_Nhan_Vat(diChuyen, setDo);
+
+        thaotac = new Thaotac(diChuyen);
+        Gdx.input.setInputProcessor(thaotac);
     }
 
     @Override
     public void render(float delta) {
+        ScreenUtils.clear(0, 0, 0, 1f);
 
+        diChuyen.Cap_Nhat(delta);
+        gioiHanMap.setGioiHan(diChuyen);
+        nhanVat.capNhat(delta);
+        quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
+
+        for (Vung_Dat dat : dsDat){
+            vaCham.Xet_Va_Cham(diChuyen, dat);
+        }
+
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
+        batch.draw(toneDatCung, 0, 0, mapW, mapH);
+        batch.draw(toneOneWay, 0, 0, mapW, mapH);
+        batch.draw(toneSauNV, 0,0, mapW, mapH);
+        nhanVat.ve(batch);
+        batch.draw(toneTruocNV, 0,0, mapW, mapH);
+        batch.end();
     }
     @Override
     public void resume() {}

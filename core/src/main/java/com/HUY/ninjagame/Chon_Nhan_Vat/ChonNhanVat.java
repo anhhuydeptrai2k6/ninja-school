@@ -1,7 +1,6 @@
 package com.HUY.ninjagame.Chon_Nhan_Vat;
 
 import com.HUY.ninjagame.ManHinhTrong.Tone;
-import com.HUY.ninjagame.NhanVatNam.ADMIN;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
 import com.badlogic.gdx.Gdx;
@@ -32,7 +31,6 @@ public class ChonNhanVat implements Screen {
     Rectangle[] chonnhanvat;
     int nhanvatchon = 0;
 
-    ADMIN admingame;
 
     BitmapFont fontten, thoat;
     String tenAD = "admin";
@@ -67,7 +65,6 @@ public class ChonNhanVat implements Screen {
         for (int i = 0; i<chonnhanvat.length; i++){
             chonnhanvat[i] = new Rectangle(240 + i * 200, 210, 155, 235);
         }
-        admingame = new ADMIN("nhanvat/nam/daunam/tocnhimdungim.png", "nhanvat/nam/set0x/than/than0xdungim.png", "nhanvat/nam/set0x/chan/chan0xdungim.png");
 
         layout = new GlyphLayout();
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
@@ -157,7 +154,6 @@ public class ChonNhanVat implements Screen {
                 batch.draw(chonnhanvatthuong, chonnhanvat[i].x, chonnhanvat[i].y, chonnhanvat[i].width, chonnhanvat[i].height);
             }
             if (i == 0){
-                admingame.venhanvatnam(batch, 305, 325);
                 layout.setText(fontten, tenAD);
                 float textX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
                 float textY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 35;

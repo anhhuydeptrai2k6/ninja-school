@@ -8,7 +8,7 @@ public class Di_Chuyen {
     private float vX = 0, vY = 0;
     private float rong = 84f / 2f;
     private float cao = 160f / 2f;
-    private float tocDoDiChuyen = 25f;
+    private float tocDoDiChuyen = 100f;
     private float lucNhay = 450f;
     private float trongLuc = -500f;
 

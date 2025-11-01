@@ -68,14 +68,15 @@ public class Tao_Nhan_Vat {
                 veChan = trangPhuc.chanRoi;
                 break;
         }
-        veNhanVat(batch, veChan, x, y + offsetTrangPhuc.offsetChanY, flip);
-        veNhanVat(batch, veThan, x, y + offsetTrangPhuc.offsetThanY, flip);
-        veNhanVat(batch, veDau, x, y + offsetTrangPhuc.offsetDauY, flip);
+        veNhanVat(batch, veChan, x + offsetTrangPhuc.offsetChanX, y + offsetTrangPhuc.offsetChanY, flip);
+        veNhanVat(batch, veThan, x + offsetTrangPhuc.offsetThanX, y + offsetTrangPhuc.offsetThanY, flip);
+        veNhanVat(batch, veDau, x + offsetTrangPhuc.offsetDauX, y + offsetTrangPhuc.offsetDauY, flip);
     }
     public void veNhanVat(Batch batch, Texture texture, float x, float y, boolean flip){
         if (texture == null) return;
 
         Sprite sprite = new Sprite(texture);
+        sprite.setSize(texture.getWidth() / 2f, texture.getHeight() / 2f);
         sprite.setPosition(x, y);
         if (flip){
             sprite.flip(true, false);
