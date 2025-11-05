@@ -5,11 +5,11 @@ import com.badlogic.gdx.math.Rectangle;
 
 public class Di_Chuyen {
     private float x, y;
-    private float vX = 0, vY = 0;
+    private float vX = 0, vY = 0, yHienTai = 0;
     private float rong = 50f / 2f;
     private float cao = 160f / 2f;
     private float tocDoDiChuyen = 280f;
-    private float lucNhay = 450f;
+    private float lucNhay = 480f;
     private float trongLuc = -800f;
 
     private boolean flipX = false;
@@ -49,6 +49,7 @@ public class Di_Chuyen {
 
     public void Cap_Nhat(float delta){
         x += vX * delta;
+        yHienTai = y;
         y += vY * delta;
         vY += trongLuc * delta;
 
@@ -73,6 +74,9 @@ public class Di_Chuyen {
     }
     public float getY(){
         return y;
+    }
+    public float getyHienTai(){
+        return yHienTai;
     }
     public float getvX(){
         return vX;

@@ -33,6 +33,21 @@ public class Va_Cham {
             nhanvat.setX(dat.x - nhanVat.width);
         }
     }
+    public void Va_Cham_ONEWAY(Di_Chuyen nhanvat, Rectangle dat, float yHienTai){
+        Rectangle nhanVat = nhanvat.getRectNhanVat();
+        if (nhanvat.getvY() <= 0
+            && nhanVat.overlaps(dat)
+            && nhanVat.y >= dat.y + dat.height - 6
+            && nhanVat.y <= dat.y + dat.height + 2
+            && yHienTai >= dat.y + dat.height
+            && nhanVat.x + nhanVat.width > dat.x + 5
+            && nhanVat.x < dat.x + dat.width - 5){
+            nhanvat.setY(dat.y + dat.height);
+            nhanvat.setvY(0);
+            nhanvat.setDangDungDat(true);
+            nhanvat.setDangNhay(false);
+        }
+    }
 
     public void Xet_Va_Cham(Di_Chuyen nhanvat, Vung_Dat vungDat){
         if (!nhanvat.getRectNhanVat().overlaps(vungDat.vungDat)) return;
@@ -45,8 +60,7 @@ public class Va_Cham {
                 Va_Cham_Phai(nhanvat, vungDat.vungDat);
                 break;
             case ONEWAY:
-                if (nhanvat.getvY() < 0 && nhanvat.getRectNhanVat().y >= vungDat.vungDat.y + vungDat.vungDat.height - 6)
-                    Va_Cham_Tren(nhanvat, vungDat.vungDat);
+                Va_Cham_ONEWAY(nhanvat, vungDat.vungDat, nhanvat.getyHienTai());
                 break;
         }
     }
