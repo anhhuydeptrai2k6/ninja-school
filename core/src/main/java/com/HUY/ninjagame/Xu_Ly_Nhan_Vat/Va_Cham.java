@@ -45,7 +45,8 @@ public class Va_Cham {
                 Va_Cham_Phai(nhanvat, vungDat.vungDat);
                 break;
             case ONEWAY:
-                Va_Cham_Tren(nhanvat, vungDat.vungDat);
+                if (nhanvat.getvY() < 0 && nhanvat.getRectNhanVat().y >= vungDat.vungDat.y + vungDat.vungDat.height - 6)
+                    Va_Cham_Tren(nhanvat, vungDat.vungDat);
                 break;
         }
     }

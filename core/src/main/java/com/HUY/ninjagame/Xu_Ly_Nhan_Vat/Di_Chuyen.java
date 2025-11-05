@@ -6,11 +6,11 @@ import com.badlogic.gdx.math.Rectangle;
 public class Di_Chuyen {
     private float x, y;
     private float vX = 0, vY = 0;
-    private float rong = 84f / 2f;
+    private float rong = 50f / 2f;
     private float cao = 160f / 2f;
-    private float tocDoDiChuyen = 100f;
+    private float tocDoDiChuyen = 280f;
     private float lucNhay = 450f;
-    private float trongLuc = -500f;
+    private float trongLuc = -800f;
 
     private boolean flipX = false;
     private TRANGTHAI trangthai;
@@ -103,6 +103,9 @@ public class Di_Chuyen {
     }
     public boolean getDangLat(){
         return flipX;
+    }
+    public boolean getDangDungDat(){
+        return dangDungDat;
     }
     public Rectangle getRectNhanVat(){
         return new Rectangle(x, y, rong, cao);

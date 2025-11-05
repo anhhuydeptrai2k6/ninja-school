@@ -20,7 +20,7 @@ public class Lay_Vung_Dat {
                 int pixel = map.getPixel(x, y);
                 int alpha = (pixel >>> 24) & 0xff;
 
-                if (alpha > 70){
+                if (alpha > 100){
                     if (batdau == -1) batdau = x;
                 }
                 else {
