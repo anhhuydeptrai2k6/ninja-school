@@ -56,17 +56,16 @@ public class Tone implements Screen {
     public void show() {
         batch = new SpriteBatch();
 
-        toneDatCung = new Texture("map/langtone/tone_Dat_Cung.png");
-        toneOneWay = new Texture("map/langtone/tone_One_Way.png");
-        toneSauNV = new Texture("map/langtone/tone_Background_SauNV.png");
-        toneTruocNV = new Texture("map/langtone/tone_Background_TruocNV.png");
+        toneDatCung = game.assetManager.get("map/langtone/tone_Dat_Cung.png");
+        toneOneWay = game.assetManager.get("map/langtone/tone_One_Way.png");
+        toneTruocNV = game.assetManager.get("map/langtone/tone_Background_TruocNV.png");
+        toneSauNV = game.assetManager.get("map/langtone/tone_Background_SauNV.png");
 
         mapW = toneDatCung.getWidth() / 2f;
         mapH = toneDatCung.getHeight() / 2f;
 
         quanLyCamera = new QuanLyCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), mapW, mapH);
         camera = quanLyCamera.getCamera();
-
         gioiHanMap = new Gioi_Han_Map(mapW, mapH);
 
         diChuyen = new Di_Chuyen();
@@ -98,6 +97,7 @@ public class Tone implements Screen {
         gioiHanMap.setGioiHan(diChuyen);
         nhanVat.capNhat(delta);
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
+        camera.update();
 
         for (Vung_Dat dat : dsDat){
             vaCham.Xet_Va_Cham(diChuyen, dat);

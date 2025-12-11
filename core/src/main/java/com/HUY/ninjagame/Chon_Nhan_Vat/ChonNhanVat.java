@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.Chon_Nhan_Vat;
 
+import com.HUY.ninjagame.He_thong.Loading_Screen;
 import com.HUY.ninjagame.ManHinhTrong.Tone;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
@@ -130,7 +131,7 @@ public class ChonNhanVat implements Screen {
             for (int i = 0; i< chonnhanvat.length; i++){
                 if (chonnhanvat[i].contains(mouseX, mouseY)){
                     nhanvatchon = i;
-                    if (i == 0) game.setScreen(new Tone(game));
+                    if (i == 0) game.setScreen(new Loading_Screen(game));
                     break;
                 }else nhanvatchon = -1;
 
