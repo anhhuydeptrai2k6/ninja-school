@@ -2,8 +2,6 @@ package com.HUY.ninjagame.Xu_Ly_Outfit;
 
 import com.badlogic.gdx.graphics.Texture;
 
-import java.security.PublicKey;
-
 public class Trang_Phuc {
     public Texture dauDungIm, dauDiChuyen;
     public Texture thanDungIm, thanNhay, thanRoi;

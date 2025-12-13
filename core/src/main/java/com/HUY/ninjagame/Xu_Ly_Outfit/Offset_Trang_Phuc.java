@@ -13,6 +13,4 @@ public class Offset_Trang_Phuc {
         this.offsetChanX = chanX;
         this.offsetChanY = chanY;
     }
-
-    public static final Offset_Trang_Phuc SET_0x = new Offset_Trang_Phuc(-3f, 28f, -6f, 12f, 0f, 0f);
 }
