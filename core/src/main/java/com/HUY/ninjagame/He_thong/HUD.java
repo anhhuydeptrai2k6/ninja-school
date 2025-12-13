@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class HUD {
     private SpriteBatch batch;
@@ -17,7 +18,12 @@ public class HUD {
     private Texture o_HP;
     private Texture o_MP;
     private Texture nuttron_up;
-    private BitmapFont font;
+    private BitmapFont font, fontChiSo, fontLevel;
+    private long HP = 100, MP = 50;
+    private int level = 1;
+    private float phanTramLevel = 0.0f;
+    private String levelReal = String.format("%.2f", phanTramLevel);
+    private ShapeRenderer renderer;
 
     public HUD(){
         batch = new SpriteBatch();
@@ -31,17 +37,36 @@ public class HUD {
         parameter.characters ="F 0 1 2 3 4 5 6 7";
         font = generator.generateFont(parameter);
 
+        parameter.size = 13;
+        parameter.characters = "0 1 2 3 4 5 6 7 8 9 . % ,";
+        fontChiSo = generator.generateFont(parameter);
+
+        parameter.size = 25;
+        parameter.color = Color.GOLD;
+        parameter.characters = "0 1 2 3 4 5 6 7 8 9";
+        fontLevel = generator.generateFont(parameter);
+
         HUD = new Texture("anh_nen/HUD.png");
         chat = new Texture("anh_nen/chat.png");
         menu = new Texture("anh_nen/menu.png");
         o_HP = new Texture("anh_nen/o_hp.png");
         o_MP = new Texture("anh_nen/o_mp.png");
         nuttron_up = new Texture("anh_nen/nuttron_up.png");
+
+        renderer = new ShapeRenderer();
     }
 
     public void ve(){
         camera.update();
         batch.setProjectionMatrix(camera.combined);
+        renderer.setProjectionMatrix(camera.combined);
+
+        renderer.begin(ShapeRenderer.ShapeType.Filled);
+        renderer.setColor(Color.RED);
+        renderer.rect(110, Gdx.graphics.getHeight() - 33, 156, 20);
+        renderer.setColor(Color.BLUE);
+        renderer.rect(108, Gdx.graphics.getHeight() - 58, 110, 12);
+        renderer.end();
 
         batch.begin();
         batch.draw(HUD, 0, Gdx.graphics.getHeight() - HUD.getHeight() * 2f, HUD.getWidth() * 2f, HUD.getHeight() * 2f);
@@ -56,6 +81,10 @@ public class HUD {
         font.draw(batch, "0", menu.getWidth() * 3f + 47, 37 + chat.getHeight() * 2f);
         font.draw(batch, "6", Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 38, 25 + nuttron_up.getWidth() * 2f);
         font.draw(batch, "7", Gdx.graphics.getWidth() - o_MP.getWidth() * 2f + 2, 25 + nuttron_up.getWidth() * 2f);
+        fontChiSo.draw(batch, HP + "", 123, Gdx.graphics.getHeight() - 19);
+        fontChiSo.draw(batch, MP + "", 120, Gdx.graphics.getHeight() - 48);
+        fontLevel.draw(batch, level + "", 46, Gdx.graphics.getHeight() - 25);
+        fontChiSo.draw(batch, levelReal + "%", 35, Gdx.graphics.getHeight() - 55);
         batch.end();
     }
 }
