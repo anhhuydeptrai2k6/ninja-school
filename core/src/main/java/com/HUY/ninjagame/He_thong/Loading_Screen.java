@@ -56,7 +56,7 @@ public class Loading_Screen implements Screen {
         ScreenUtils.clear(0, 0, 0, 1);
 
         timeDoiFrame += delta;
-        if(timeDoiFrame > 0.02f){
+        if(timeDoiFrame > 0.05f){
             frame += tang;
             timeDoiFrame = 0;
             if (frame == 6) tang = -1;

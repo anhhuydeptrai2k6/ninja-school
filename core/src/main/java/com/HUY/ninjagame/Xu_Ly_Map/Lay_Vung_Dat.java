@@ -16,11 +16,11 @@ public class Lay_Vung_Dat {
         for (int y = 0; y < map.getHeight(); y++){
             int batdau = -1;
             ArrayList<Rectangle> hangNay = new ArrayList<>();
-            for (int x = 0; x <= map.getWidth(); x++){
+            for (int x = 0; x < map.getWidth(); x++){
                 int pixel = map.getPixel(x, y);
                 int alpha = (pixel >>> 24) & 0xff;
 
-                if (alpha > 80){
+                if (alpha > 125){
                     if (batdau == -1) batdau = x;
                 }
                 else {
@@ -41,7 +41,9 @@ public class Lay_Vung_Dat {
             for (Rectangle moi : hangNay){
                 boolean daGop = false;
                 for (Rectangle cu : hangTruoc){
-                    if (moi.x == cu.x && moi.width == cu.width && moi.y + moi.height == cu.y){
+                    if (Math.abs(moi.x - cu.x) < 0.001f &&
+                        Math.abs(moi.width - cu.width) < 0.001f &&
+                        Math.abs(moi.y + moi.height - cu.y) < 0.001f){
                         cu.y = moi.y;
                         cu.height += moi.height;
                         hangmoi.add(cu);

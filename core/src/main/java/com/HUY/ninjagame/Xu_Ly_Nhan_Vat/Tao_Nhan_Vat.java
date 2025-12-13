@@ -83,7 +83,6 @@ public class Tao_Nhan_Vat {
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanRoi;
                 veChan = trangPhuc.chanRoi;
-                offsetThan = offsetTrangPhuc.offsetThanX - 8;
                 if (flip){
                     offsetChanY = offsetTrangPhuc.offsetChanY - 5;
                     offsetThanY = offsetTrangPhuc.offsetThanY + 4;
@@ -93,6 +92,7 @@ public class Tao_Nhan_Vat {
                     offsetChanY = offsetTrangPhuc.offsetChanY - 6;
                     offsetThanY = offsetTrangPhuc.offsetThanY + 5;
                     offsetChan = offsetTrangPhuc.offsetChanX + 2;
+                    offsetThan = offsetTrangPhuc.offsetThanX - 8;
                 }
                 break;
         }
