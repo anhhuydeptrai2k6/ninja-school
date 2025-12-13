@@ -18,8 +18,9 @@ public class Offset_Set0x {
                 break;
             case ROI:
                 if (flip){
-                    chanY = -5;
+                    chanY = -7;
                     thanY = 16;
+                    chanX = 2;
                 }
                 else {
                     chanY = -6;

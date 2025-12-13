@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
+import com.HUY.ninjagame.He_thong.HUD;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
 import com.HUY.ninjagame.He_thong.Thaotac;
@@ -46,6 +47,8 @@ public class Tone implements Screen {
     private float mapW;
     private float mapH;
 
+    private HUD hud;
+
 
     public Tone(MainGame game){
         this.game = game;
@@ -55,6 +58,7 @@ public class Tone implements Screen {
     @Override
     public void show() {
         batch = new SpriteBatch();
+        hud = new HUD();
 
         toneDatCung = game.assetManager.get("map/langtone/tone_Dat_Cung.png");
         toneOneWay = game.assetManager.get("map/langtone/tone_One_Way.png");
@@ -111,6 +115,7 @@ public class Tone implements Screen {
         nhanVat.ve(batch);
         batch.draw(toneTruocNV, 0,0, mapW, mapH);
         batch.end();
+        hud.ve();
     }
     @Override
     public void resume() {}
