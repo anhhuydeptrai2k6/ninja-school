@@ -20,14 +20,14 @@ public class Lay_Vung_Dat {
                 int pixel = map.getPixel(x, y);
                 int alpha = (pixel >>> 24) & 0xff;
 
-                if (alpha > 149){
+                if (alpha > 200){
                     if (batdau == -1) batdau = x;
                 }
                 else {
                     if (batdau != -1){
                         int chieuRong = x - batdau;
                         int yThuc = map.getHeight() - y - 1;
-                        hangNay.add(new Rectangle(batdau / 2f, yThuc /2f, chieuRong/2f, 1f/2f));
+                        hangNay.add(new Rectangle(batdau / 2f, yThuc /2f, chieuRong/2f, 2f));
                         batdau = -1;
                     }
                 }
@@ -35,7 +35,7 @@ public class Lay_Vung_Dat {
             if (batdau != -1){
                 int chieuRong = map.getWidth() - batdau;
                 int yThuc = map.getHeight() - y - 1;
-                hangNay.add(new Rectangle(batdau/2f, yThuc/2f, chieuRong/2f, 1f/2f));
+                hangNay.add(new Rectangle(batdau/2f, yThuc/2f, chieuRong/2f, 2f));
             }
             ArrayList<Rectangle> hangmoi = new ArrayList<>();
             for (Rectangle moi : hangNay){
