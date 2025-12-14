@@ -1,5 +1,7 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Rectangle;
 
 
@@ -17,6 +19,7 @@ public class Di_Chuyen {
 
     private boolean dangDungDat = true;
     private boolean dangNhay = false;
+    private boolean vuaChamDat = false;
 
     public void Dung_Im(){
         vX = 0;
@@ -63,6 +66,11 @@ public class Di_Chuyen {
             }
             else trangthai = TRANGTHAI.ROI;
         }
+        if (yHienTai - y > 1f) trangthai = TRANGTHAI.ROI;
+        if (!vuaChamDat && dangDungDat){
+            if (Gdx.input.isKeyPressed(Input.Keys.UP)) Nhay();
+        }
+        vuaChamDat = dangDungDat;
     }
 
     public void setToaDoNhanVat(float x, float y){

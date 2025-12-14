@@ -1,15 +1,16 @@
 package com.HUY.ninjagame.He_thong;
 
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.*;
 
 public class Thaotac extends InputAdapter {
 
-    Di_Chuyen nhanVat;
+    private Di_Chuyen nhanVat;
 
-    boolean bamPhimTrai = false;
-    boolean bamPhimPhai = false;
+    private boolean bamPhimTrai = false;
+    private boolean bamPhimPhai = false;
 
     public Thaotac(Di_Chuyen nhanVat){
         this.nhanVat = nhanVat;
@@ -29,7 +30,8 @@ public class Thaotac extends InputAdapter {
                 bamPhimTrai = false;
                 break;
             case Input.Keys.UP:
-                nhanVat.Nhay();
+                if (nhanVat.getTrangthai() != TRANGTHAI.ROI) nhanVat.Nhay();
+                break;
         }
         return true;
     }
@@ -44,8 +46,6 @@ public class Thaotac extends InputAdapter {
                 nhanVat.Dung_Im();
                 bamPhimPhai = false;
                 break;
-            case Input.Keys.UP:
-                nhanVat.Roi();
         }
         if (bamPhimTrai && !bamPhimPhai) nhanVat.Sang_Trai();
         else if (bamPhimPhai && !bamPhimTrai) nhanVat.Sang_Phai();
