@@ -3,6 +3,7 @@ package com.HUY.ninjagame.Man_Hinh_Ngoai;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -39,6 +40,8 @@ public class ManHinhLogin implements Screen {
     String chuok = "OK";
 
     boolean bamok = false;
+
+    private String[] taiKhoan = {"", ""};
 
     public ManHinhLogin(MainGame game){
         this.game = game;
@@ -112,6 +115,26 @@ public class ManHinhLogin implements Screen {
         oOKsau = new Texture("anh_nen/nutnho_down.png");
         nutok = new Rectangle(880, 0, 130, 40);
 
+        Gdx.input.setInputProcessor(new InputAdapter(){
+            public boolean keyTyped(char character){
+                if (character == '\n' || character == '\r'){
+                    game.setScreen(new ManHinhChinh(game));
+                    return true;
+                }
+                if (character == '\b'){
+                    if (taiKhoan[oduocchon].length() > 0){
+                        taiKhoan[oduocchon] = taiKhoan[oduocchon].substring(0, taiKhoan[oduocchon].length() - 1);
+                    }
+                    return true;
+                }
+                if (Character.isISOControl(character)) return false;
+                if (!Character.isLetterOrDigit(character)) return false;
+                if (taiKhoan[oduocchon].length() < 20){
+                    taiKhoan[oduocchon] += Character.toLowerCase(character);
+                }
+                return true;
+            }
+        });
     }
 
 
@@ -179,19 +202,35 @@ public class ManHinhLogin implements Screen {
         for (int i = 0; i<otaikhoan.length; i++){
             if (i == oduocchon){
                 batch.draw(otaikhoansang, otaikhoan[i].x, otaikhoan[i].y, otaikhoan[i].width, otaikhoan[i].height);
-            } else batch.draw(otaikhoanthuong, otaikhoan[i].x, otaikhoan[i].y, otaikhoan[i].width, otaikhoan[i].height);
-
-            if (i == oduocchon){
-                layout.setText(fontsau, chutrongkhung[i]);
-                float textX = otaikhoan[i].x + 10;
-                float textY = otaikhoan[i].y + (otaikhoan[i].height + layout.height) / 2;
-                fontsau.draw(batch, layout, textX, textY);
-            }else {
-                layout.setText(fonttruoc, chutrongkhung[i]);
-                float textX = otaikhoan[i].x + 10;
-                float textY = otaikhoan[i].y + (otaikhoan[i].height + layout.height) / 2;
-                fonttruoc.draw(batch, layout, textX, textY);
+            } else {
+                batch.draw(otaikhoanthuong, otaikhoan[i].x, otaikhoan[i].y, otaikhoan[i].width, otaikhoan[i].height);
             }
+
+            String textHienThi;
+            BitmapFont fontVe;
+            if (taiKhoan[i].isEmpty()){
+                textHienThi = chutrongkhung[i];
+                if(i == oduocchon) fontVe = fontsau;
+                else fontVe = fonttruoc;
+            }
+            else {
+                if (i == 1){
+                    String matKhau = "";
+                    for (int j = 0; j < taiKhoan[i].length(); j++){
+                        matKhau += "*";
+                    }
+                    textHienThi = matKhau;
+                }
+                else textHienThi = taiKhoan[i];
+                fontVe = fonttruoc;
+            }
+
+            layout.setText(fontVe, textHienThi);
+
+            float textX = otaikhoan[i].x + 10;
+            float textY = otaikhoan[i].y + (otaikhoan[i].height + layout.height) / 2;
+
+            fontVe.draw(batch, layout, textX, textY);
         }
         batch.end();
 
@@ -234,8 +273,6 @@ public class ManHinhLogin implements Screen {
         float textY = nutok.y + (nutok.height + layout.height) / 2 - 2;
         fontonho.draw(batch, layout, textX, textY);
         batch.end();
-
-
     }
     @Override
     public void resume() {}
