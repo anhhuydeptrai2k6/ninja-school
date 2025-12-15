@@ -69,19 +69,20 @@ public class Tao_Nhan_Vat {
                 veChan = trangPhuc.chanRoi;
                 break;
         }
-        veNhanVat(batch, veChan, x + offsetTrangPhuc.offsetChanX, y + offsetTrangPhuc.offsetChanY, flip);
-        veNhanVat(batch, veThan, x + offsetTrangPhuc.offsetThanX, y + offsetTrangPhuc.offsetThanY, flip);
-        veNhanVat(batch, veDau, x + offsetTrangPhuc.offsetDauX, y + offsetTrangPhuc.offsetDauY, flip);
+        veNhanVat(batch, veChan, x + offsetTrangPhuc.offsetChanX, y + offsetTrangPhuc.offsetChanY, offsetTrangPhuc.scaleChan, flip);
+        veNhanVat(batch, veThan, x + offsetTrangPhuc.offsetThanX, y + offsetTrangPhuc.offsetThanY, offsetTrangPhuc.scaleThan, flip);
+        veNhanVat(batch, veDau, x + offsetTrangPhuc.offsetDauX, y + offsetTrangPhuc.offsetDauY, offsetTrangPhuc.scaleDau, flip);
     }
-    public void veNhanVat(Batch batch, Texture texture, float x, float y, boolean flip){
+    public void veNhanVat(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
         if (texture == null) return;
 
-        Sprite sprite = new Sprite(texture);
-        sprite.setSize(texture.getWidth() / 2f, texture.getHeight() / 2f);
-        sprite.setPosition(x, y);
+        float w = texture.getWidth() / 2f * scale;
+        float h = texture.getHeight() / 2f * scale;
+
         if (flip){
-            sprite.flip(true, false);
+            batch.draw(texture, x + w, y, -w, h);
+        } else {
+            batch.draw(texture, x, y, w, h);
         }
-        sprite.draw(batch);
     }
 }

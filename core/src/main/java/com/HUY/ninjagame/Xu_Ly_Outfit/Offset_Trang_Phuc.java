@@ -5,12 +5,20 @@ public class Offset_Trang_Phuc {
     public float offsetThanX, offsetThanY;
     public float offsetChanX, offsetChanY;
 
-    public Offset_Trang_Phuc(float dauX, float dauY, float thanX, float thanY, float chanX, float chanY){
+    public float scaleDau;
+    public float scaleThan;
+    public float scaleChan;
+
+    public Offset_Trang_Phuc(float dauX, float dauY, float thanX, float thanY, float chanX, float chanY, float scaleDau, float scaleThan, float scaleChan){
         this.offsetDauX = dauX;
         this.offsetDauY = dauY;
         this.offsetThanX = thanX;
         this.offsetThanY = thanY;
         this.offsetChanX = chanX;
         this.offsetChanY = chanY;
+
+        this.scaleDau = scaleDau;
+        this.scaleThan = scaleThan;
+        this.scaleChan = scaleChan;
     }
 }
