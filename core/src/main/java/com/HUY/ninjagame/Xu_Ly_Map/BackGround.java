@@ -1,0 +1,57 @@
+package com.HUY.ninjagame.Xu_Ly_Map;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+
+public class BackGround {
+    private float a1 = 0, a2 = 0, a3 = 0, a4 = 0;
+    private Texture may, nui, ruong, cay;
+    private ShapeRenderer renderer;
+
+    public BackGround(){
+        may = new Texture("background/may.png");
+        nui = new Texture("background/nui.png");
+        ruong = new Texture("background/ruong.png");
+        cay = new Texture("background/cay.png");
+
+        renderer = new ShapeRenderer();
+    }
+
+    public void veBackground(Batch batch, Camera camera, int I, float delta){
+        renderer.setProjectionMatrix(camera.combined);
+        if (I == 1){
+            renderer.begin(ShapeRenderer.ShapeType.Filled);
+            renderer.setColor(0/255f, 200/255f, 240/255f, 1f);
+            renderer.rect(0, 150, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            renderer.end();
+
+            a1 -= 10 * delta;
+            a2 -= 20 * delta;
+            a3 -= 40 * delta;
+            a4 -= 60 * delta;
+
+            if (a1 <= -180) a1 += 180;
+            if (a2 <= -204) a2 += 204;
+            if (a3 <= -204) a3 += 204;
+            if (a4 <= -204) a4 += 204;
+
+            batch.begin();
+            for ( int i = 0; i <= 7; i++){
+                batch.draw(may, a1 + i * 180, 200, 180, 120 );
+            }
+            for ( int i = 0; i <= 6; i++){
+                batch.draw(nui, a2 + i * 204, 160, 204, 100 );
+            }
+            for ( int i = 0; i <= 6; i++){
+                batch.draw(ruong, a3 + i * 204, 100, 204, 90 );
+            }
+            for (int i = 0; i <= 6; i++){
+                batch.draw(cay, a4 + i *204 , 0, 204, 120);
+            }
+            batch.end();
+        }
+    }
+}

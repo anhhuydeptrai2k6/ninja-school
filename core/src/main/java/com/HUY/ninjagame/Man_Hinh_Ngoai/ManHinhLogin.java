@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
 import com.HUY.ninjagame.He_thong.MainGame;
+import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -22,9 +23,8 @@ public class ManHinhLogin implements Screen {
 
     SpriteBatch batch;
     OrthographicCamera camera;
-    float a1 = 0, a2 = 0, a3 = 0, a4 = 0;
-    Texture may, nui, ruong, cay, ninja, khungdangnhap;
-    ShapeRenderer renderer;
+    Texture ninja, khungdangnhap;
+    BackGround backGround;
 
     Texture otaikhoanthuong;
     Texture otaikhoansang;
@@ -53,13 +53,10 @@ public class ManHinhLogin implements Screen {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        may = new Texture("background/may.png");
-        nui = new Texture("background/nui.png");
-        ruong = new Texture("background/ruong.png");
-        cay = new Texture("background/cay.png");
+        backGround = new BackGround();
+
         ninja = new Texture("anh_nen/logoninja.png");
         khungdangnhap = new Texture("anh_nen/khungdangnhap.png");
-        renderer = new ShapeRenderer();
 
         otaikhoanthuong = new Texture("anh_nen/ghitaikhoan_up.png");
         otaikhoansang = new Texture("anh_nen/ghitaikhoan_down.png");
@@ -143,36 +140,10 @@ public class ManHinhLogin implements Screen {
         ScreenUtils.clear(0f,0f,0f,1f);
         camera.update();
         batch.setProjectionMatrix(camera.combined);
-        renderer.setProjectionMatrix(camera.combined);
 
-        renderer.begin(ShapeRenderer.ShapeType.Filled);
-        renderer.setColor(0/255f, 200/255f, 240/255f, 1f);
-        renderer.rect(0, 150, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        renderer.end();
-
-        a1 -= 10 * delta;
-        a2 -= 20 * delta;
-        a3 -= 40 * delta;
-        a4 -= 60 * delta;
-
-        if (a1 <= -180) a1 += 180;
-        if(a2 <= -204) a2 += 204;
-        if(a3 <= -204) a3 += 204;
-        if (a4 <= -204) a4 += 204;
+        backGround.veBackground(batch, camera, 1, delta);
 
         batch.begin();
-        for ( int i = 0; i <= 7; i++){
-            batch.draw(may, a1 + i * 180, 200, 180, 120 );
-        }
-        for ( int i = 0; i <= 6; i++){
-            batch.draw(nui, a2 + i * 204, 160, 204, 100 );
-        }
-        for ( int i = 0; i <= 6; i++){
-            batch.draw(ruong, a3 + i * 204, 100, 204, 90 );
-        }
-        for (int i = 0; i <= 6; i++){
-            batch.draw(cay, a4 + i *204 , 0, 204, 120);
-        }
         batch.draw(khungdangnhap, 315, 195, 380, 180);
         batch.draw(ninja, 380, 360, 280, 150);
         batch.end();
