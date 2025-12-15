@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 public class BackGround {
     private float a1 = 0, a2 = 0, a3 = 0, a4 = 0;
     private Texture may, nui, ruong, cay;
+    private Texture buiCayTo, buiCayNho, nhieuNha, nuiTuyetCao;
     private ShapeRenderer renderer;
 
     public BackGround(){
@@ -16,6 +17,11 @@ public class BackGround {
         nui = new Texture("background/nui.png");
         ruong = new Texture("background/ruong.png");
         cay = new Texture("background/cay.png");
+
+        buiCayTo = new Texture("background/buicayto.png");
+        buiCayNho = new Texture("background/buicaynho.png");
+        nhieuNha = new Texture("background/nhieunha.png");
+        nuiTuyetCao = new Texture("background/nuituyetcao.png");
 
         renderer = new ShapeRenderer();
     }
@@ -50,6 +56,31 @@ public class BackGround {
             }
             for (int i = 0; i <= 6; i++){
                 batch.draw(cay, a4 + i *204 , 0, 204, 120);
+            }
+            batch.end();
+        }
+
+        if (I == 2){
+            renderer.begin(ShapeRenderer.ShapeType.Filled);
+            renderer.setColor(93/255f, 175/255f, 239/255f, 1f);
+            renderer.rect(0, 150, 11328 / 2f, 1536 / 2f);
+            renderer.end();
+
+            batch.begin();
+            for (int i = 0; i <= 45; i++){
+                batch.draw(nuiTuyetCao, i * 130, 330, 130, 140);
+            }
+            for (int i = 0; i <= 15; i++){
+                batch.draw(nhieuNha, i * 385, 300, 385, 65);
+            }
+            for (int i = 0; i <= 120; i++){
+                batch.draw(buiCayTo, i * 50, 240, 50, 60);
+            }
+            for (int i = 0; i <= 120; i++){
+                batch.draw(buiCayNho, i * 50, 120, 50, 120);
+            }
+            for (int i = 0; i <= 120; i++){
+                batch.draw(buiCayNho, i * 50, 0, 50, 120);
             }
             batch.end();
         }

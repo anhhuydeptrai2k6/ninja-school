@@ -4,10 +4,7 @@ import com.HUY.ninjagame.He_thong.HUD;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
 import com.HUY.ninjagame.He_thong.Thaotac;
-import com.HUY.ninjagame.Xu_Ly_Map.Gioi_Han_Map;
-import com.HUY.ninjagame.Xu_Ly_Map.Lay_Vung_Dat;
-import com.HUY.ninjagame.Xu_Ly_Map.Loai_Dat;
-import com.HUY.ninjagame.Xu_Ly_Map.Vung_Dat;
+import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Va_Cham;
@@ -43,6 +40,7 @@ public class Tone implements Screen {
     private Texture toneOneWay;
     private Texture toneSauNV;
     private Texture toneTruocNV;
+    private BackGround backGround;
 
     private float mapW;
     private float mapH;
@@ -64,6 +62,8 @@ public class Tone implements Screen {
         toneOneWay = game.assetManager.get("map/langtone/tone_One_Way.png");
         toneTruocNV = game.assetManager.get("map/langtone/tone_Background_TruocNV.png");
         toneSauNV = game.assetManager.get("map/langtone/tone_Background_SauNV.png");
+
+        backGround = new BackGround();
 
         mapW = toneDatCung.getWidth() / 2f;
         mapH = toneDatCung.getHeight() / 2f;
@@ -108,12 +108,15 @@ public class Tone implements Screen {
         }
 
         batch.setProjectionMatrix(camera.combined);
-        batch.begin();
 
+        backGround.veBackground(batch, camera, 2, delta);
+
+        batch.begin();
         batch.draw(toneSauNV, 0,0, mapW, mapH);
         nhanVat.ve(batch);
         batch.draw(toneTruocNV, 0,0, mapW, mapH);
         batch.end();
+
         hud.ve();
     }
     @Override
