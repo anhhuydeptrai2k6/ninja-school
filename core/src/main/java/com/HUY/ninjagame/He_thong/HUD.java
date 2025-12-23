@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.He_thong;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.Rectangle;
 
 public class HUD {
     private SpriteBatch batch;
@@ -24,6 +26,8 @@ public class HUD {
     private float phanTramLevel = 0.0f;
     private String levelReal = String.format("%.2f", phanTramLevel);
     private ShapeRenderer renderer;
+    private MENU_HUD menuHud;
+    private Rectangle nutMenu;
 
     public HUD(){
         batch = new SpriteBatch();
@@ -54,6 +58,9 @@ public class HUD {
         nuttron_up = new Texture("anh_nen/nuttron_up.png");
 
         renderer = new ShapeRenderer();
+
+        menuHud = new MENU_HUD();
+        nutMenu = new Rectangle(20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
     }
 
     public void ve(){
@@ -70,21 +77,44 @@ public class HUD {
 
         batch.begin();
         batch.draw(HUD, 0, Gdx.graphics.getHeight() - HUD.getHeight() * 2f, HUD.getWidth() * 2f, HUD.getHeight() * 2f);
-        batch.draw(menu, 20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
-        batch.draw(chat, menu.getWidth() * 2f + 50, 15, chat.getWidth() * 2f, chat.getHeight() * 2f);
-        for (int i = 0; i<2; i++){
-            batch.draw(nuttron_up, Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 65 + i * nuttron_up.getWidth() * 2.5f, 5, nuttron_up.getWidth() * 2f, nuttron_up.getHeight() * 2f);
+        if (!menuHud.isDangMo()) {
+            batch.draw(menu, 20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
+            batch.draw(chat, menu.getWidth() * 2f + 50, 15, chat.getWidth() * 2f, chat.getHeight() * 2f);
+            for (int i = 0; i < 2; i++) {
+                batch.draw(nuttron_up, Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 65 + i * nuttron_up.getWidth() * 2.5f, 5, nuttron_up.getWidth() * 2f, nuttron_up.getHeight() * 2f);
+            }
+            batch.draw(o_HP, Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 51, 17, o_HP.getWidth() * 1.9f, o_HP.getHeight() * 1.9f);
+            batch.draw(o_MP, Gdx.graphics.getWidth() - o_MP.getWidth() * 2f - 11, 17, o_MP.getWidth() * 1.9f, o_MP.getHeight() * 1.9f);
+            font.draw(batch, "F1", 15 + menu.getWidth(), 38 + menu.getHeight() * 2f);
+            font.draw(batch, "0", menu.getWidth() * 3f + 47, 37 + chat.getHeight() * 2f);
+            font.draw(batch, "6", Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 38, 25 + nuttron_up.getWidth() * 2f);
+            font.draw(batch, "7", Gdx.graphics.getWidth() - o_MP.getWidth() * 2f + 2, 25 + nuttron_up.getWidth() * 2f);
         }
-        batch.draw(o_HP, Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 51, 17, o_HP.getWidth() * 1.9f, o_HP.getHeight() * 1.9f);
-        batch.draw(o_MP, Gdx.graphics.getWidth() - o_MP.getWidth() * 2f - 11, 17, o_MP.getWidth() * 1.9f, o_MP.getHeight() * 1.9f);
-        font.draw(batch, "F1", 15 + menu.getWidth(), 38 + menu.getHeight() * 2f);
-        font.draw(batch, "0", menu.getWidth() * 3f + 47, 37 + chat.getHeight() * 2f);
-        font.draw(batch, "6", Gdx.graphics.getWidth() - o_HP.getWidth() * 2f - o_MP.getWidth() * 2f - 38, 25 + nuttron_up.getWidth() * 2f);
-        font.draw(batch, "7", Gdx.graphics.getWidth() - o_MP.getWidth() * 2f + 2, 25 + nuttron_up.getWidth() * 2f);
         fontChiSo.draw(batch, HP + "", 123, Gdx.graphics.getHeight() - 19);
         fontChiSo.draw(batch, MP + "", 120, Gdx.graphics.getHeight() - 48);
         fontLevel.draw(batch, level + "", 46, Gdx.graphics.getHeight() - 25);
         fontChiSo.draw(batch, levelReal + "%", 35, Gdx.graphics.getHeight() - 55);
+        menuHud.ve(batch);
         batch.end();
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F1)){
+            menuHud.mo();
+        }
+        if (Gdx.input.justTouched()){
+            float x = Gdx.input.getX();
+            float y = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (nutMenu.contains(x, y)){
+                menuHud.mo();
+            }
+            else if (menuHud.isDangMo()){
+                if (menuHud.clickTrongMenu(x, y)){
+                    menuHud.xuLyClick(x, y);
+                }
+                else menuHud.dong();
+            }
+        }
+        menuHud.xuLyKeo();
+        menuHud.update(Gdx.graphics.getDeltaTime());
     }
 }
