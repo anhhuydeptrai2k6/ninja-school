@@ -97,7 +97,7 @@ public class ChonNhanVat implements Screen {
             for (int i = 0; i< chonnhanvat.length; i++){
                 if (chonnhanvat[i].contains(mouseX, mouseY)){
                     nhanvatchon = i;
-                    if (i == 0) game.setScreen(new Loading_Screen(game));
+                    if (i == 0) game.setScreen(new Loading_Screen(game, new Tone(game)));
                     break;
                 }else nhanvatchon = -1;
 

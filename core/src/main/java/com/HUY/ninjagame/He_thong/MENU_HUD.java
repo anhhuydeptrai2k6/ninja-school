@@ -32,6 +32,8 @@ public class MENU_HUD {
     private BitmapFont font;
     private GlyphLayout layout;
 
+    private MENU_EVENT menuEvent = MENU_EVENT.NONE;
+
     public MENU_HUD(){
         soNut = tenNut.length;
 
@@ -61,6 +63,19 @@ public class MENU_HUD {
         parameter.characters = "B ả n t h â T ổ g h ợ p í ă i ắ o á";
         font = generator.generateFont(parameter);
         generator.dispose();
+    }
+
+    public MENU_EVENT menuEvent(int index){
+        if (index == 4) return MENU_EVENT.THOAT;
+        return MENU_EVENT.NONE;
+    }
+
+    public MENU_EVENT getMenuEvent(){
+        return menuEvent;
+    }
+
+    public void resetMenuEvent(){
+        menuEvent = MENU_EVENT.NONE;
     }
 
     public void mo(){
@@ -96,12 +111,17 @@ public class MENU_HUD {
     public void xuLyClick(float x, float y){
         if (!dangMo) return;
 
+        boolean daChon = false;
+
         for (int i = 0; i < soNutDangHien; i++){
             if (x >= nut[i].x + offsetX && x <= nut[i].x + nut[i].width + offsetX && y >= yNut[i] && y <= yNut[i] + nut[i].height){
                 nutDuocChon = i;
+                daChon = true;
                 break;
             }
         }
+
+        if (daChon) menuEvent = menuEvent(nutDuocChon);
     }
 
     public void xuLyPhim(){
@@ -116,6 +136,8 @@ public class MENU_HUD {
             nutDuocChon++;
             if (nutDuocChon >= soNutDangHien) nutDuocChon = 0;
         }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.isKeyJustPressed(Input.Keys.F1)) menuEvent = menuEvent(nutDuocChon);
     }
 
     public void xuLyKeo(){

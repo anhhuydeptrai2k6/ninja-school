@@ -21,9 +21,11 @@ public class Loading_Screen implements Screen {
     private BitmapFont fornDangTai;
     private GlyphLayout layout;
     private String dangTai = "Đang tải ...";
+    private Screen screenSauLoading;
 
-    public Loading_Screen(MainGame game){
+    public Loading_Screen(MainGame game, Screen screenSauLoading){
         this.game = game;
+        this.screenSauLoading = screenSauLoading;
     }
 
     @Override
@@ -64,7 +66,7 @@ public class Loading_Screen implements Screen {
         }
 
         if(game.assetManager.update()){
-            game.setScreen(new Tone(game));
+            game.setScreen(screenSauLoading);
             dispose();
             return;
         }

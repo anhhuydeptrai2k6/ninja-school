@@ -55,7 +55,7 @@ public class Tone implements Screen {
     @Override
     public void show() {
         batch = new SpriteBatch();
-        hud = new HUD();
+        hud = new HUD(game);
 
         toneDatCung = game.assetManager.get("map/langtone/tone_Dat_Cung.png");
         toneOneWay = game.assetManager.get("map/langtone/tone_One_Way.png");

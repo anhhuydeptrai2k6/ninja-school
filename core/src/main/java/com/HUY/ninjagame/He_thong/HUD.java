@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 
 public class HUD {
+    private final MainGame game;
     private SpriteBatch batch;
     private OrthographicCamera camera;
     private Texture chat;
@@ -28,8 +29,11 @@ public class HUD {
     private ShapeRenderer renderer;
     private MENU_HUD menuHud;
     private Rectangle nutMenu;
+    private MENU_Thoat menuThoat;
 
-    public HUD(){
+    public HUD(MainGame game){
+        this.game = game;
+
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -61,6 +65,7 @@ public class HUD {
 
         menuHud = new MENU_HUD();
         nutMenu = new Rectangle(20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
+        menuThoat = new MENU_Thoat(game);
     }
 
     public void ve(){
@@ -117,6 +122,12 @@ public class HUD {
         menuHud.xuLyKeo();
         menuHud.xuLyPhim();
         menuHud.update(Gdx.graphics.getDeltaTime());
+
+        MENU_EVENT menuEvent = menuHud.getMenuEvent();
+        if (menuEvent == MENU_EVENT.THOAT){
+            menuThoat.thucHien();
+            menuHud.resetMenuEvent();
+        }
     }
 
     public boolean dangMoMenu(){
