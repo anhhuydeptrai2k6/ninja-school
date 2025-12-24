@@ -88,7 +88,7 @@ public class ChonNhanVat implements Screen {
         camera.update();
         batch.setProjectionMatrix(camera.combined);
 
-        backGround.veBackground(batch, camera, 1, delta);
+        backGround.veBackground(batch, camera, 1, delta, Gdx.graphics.getWidth());
 
         if (Gdx.input.justTouched()){
             int mouseX = Gdx.input.getX();

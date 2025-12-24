@@ -121,7 +121,7 @@ public class ManHinhChinh implements Screen  {
         camera.update();
         batch.setProjectionMatrix(camera.combined);
 
-        backGround.veBackground(batch, camera, 1, delta);
+        backGround.veBackground(batch, camera, 1, delta, Gdx.graphics.getWidth());
 
         batch.begin();
         batch.draw(ninja, 380, 380, 280, 150);

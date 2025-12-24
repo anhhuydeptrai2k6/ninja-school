@@ -141,7 +141,7 @@ public class ManHinhLogin implements Screen {
         camera.update();
         batch.setProjectionMatrix(camera.combined);
 
-        backGround.veBackground(batch, camera, 1, delta);
+        backGround.veBackground(batch, camera, 1, delta, Gdx.graphics.getWidth());
 
         batch.begin();
         batch.draw(khungdangnhap, 315, 195, 380, 180);

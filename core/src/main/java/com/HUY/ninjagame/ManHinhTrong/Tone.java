@@ -109,7 +109,7 @@ public class Tone implements Screen {
 
         batch.setProjectionMatrix(camera.combined);
 
-        backGround.veBackground(batch, camera, 2, delta);
+        backGround.veBackground(batch, camera, 2, delta, toneSauNV.getWidth());
 
         batch.begin();
         batch.draw(toneSauNV, 0,0, mapW, mapH);

@@ -26,7 +26,7 @@ public class BackGround {
         renderer = new ShapeRenderer();
     }
 
-    public void veBackground(Batch batch, Camera camera, int I, float delta){
+    public void veBackground(Batch batch, Camera camera, int I, float delta, float mapW){
         renderer.setProjectionMatrix(camera.combined);
         if (I == 1){
             renderer.begin(ShapeRenderer.ShapeType.Filled);
@@ -45,16 +45,16 @@ public class BackGround {
             if (a4 <= -204) a4 += 204;
 
             batch.begin();
-            for ( int i = 0; i <= 7; i++){
+            for ( int i = 0; i <= (mapW / may.getWidth()) + 3; i++){
                 batch.draw(may, a1 + i * 180, 200, 180, 120 );
             }
-            for ( int i = 0; i <= 6; i++){
+            for ( int i = 0; i <= (mapW / nui.getWidth()) + 3; i++){
                 batch.draw(nui, a2 + i * 204, 160, 204, 100 );
             }
-            for ( int i = 0; i <= 6; i++){
+            for ( int i = 0; i <= (mapW / ruong.getWidth()) + 3; i++){
                 batch.draw(ruong, a3 + i * 204, 100, 204, 90 );
             }
-            for (int i = 0; i <= 6; i++){
+            for (int i = 0; i <= (mapW / cay.getWidth()) + 3; i++){
                 batch.draw(cay, a4 + i *204 , 0, 204, 120);
             }
             batch.end();
@@ -67,19 +67,19 @@ public class BackGround {
             renderer.end();
 
             batch.begin();
-            for (int i = 0; i <= 45; i++){
+            for (int i = 0; i <= (mapW / nuiTuyetCao.getWidth()) + 3; i++){
                 batch.draw(nuiTuyetCao, i * 130, 330, 130, 140);
             }
-            for (int i = 0; i <= 15; i++){
+            for (int i = 0; i <= (mapW / nhieuNha.getWidth()) + 3; i++){
                 batch.draw(nhieuNha, i * 385, 300, 385, 65);
             }
-            for (int i = 0; i <= 120; i++){
+            for (int i = 0; i <= (mapW / buiCayTo.getWidth()) + 3; i++){
                 batch.draw(buiCayTo, i * 50, 240, 50, 60);
             }
-            for (int i = 0; i <= 120; i++){
+            for (int i = 0; i <= (mapW / buiCayNho.getWidth()) + 3; i++){
                 batch.draw(buiCayNho, i * 50, 120, 50, 120);
             }
-            for (int i = 0; i <= 120; i++){
+            for (int i = 0; i <= (mapW / buiCayNho.getWidth()) + 3; i++){
                 batch.draw(buiCayNho, i * 50, 0, 50, 120);
             }
             batch.end();
