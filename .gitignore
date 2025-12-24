@@ -13,6 +13,17 @@ gradle-app.setting
 /headless/build/
 /server/build/
 /shared/build/
+# Gradle / JVM
+caches/
+daemon/
+native/
+wrapper/
+.gradle/
+build/
+**/build/
+
+# OS
+desktop.ini
 
 ## Java:
 *.class
