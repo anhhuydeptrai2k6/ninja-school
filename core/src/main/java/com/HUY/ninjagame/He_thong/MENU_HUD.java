@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.He_thong;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -78,6 +79,7 @@ public class MENU_HUD {
         return dangMo;
     }
 
+
     public boolean clickTrongMenu(float x, float y){
         if (!dangMo) return false;
 
@@ -99,6 +101,20 @@ public class MENU_HUD {
                 nutDuocChon = i;
                 break;
             }
+        }
+    }
+
+    public void xuLyPhim(){
+        if (!dangMo) return;
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)){
+            nutDuocChon--;
+            if (nutDuocChon < 0) nutDuocChon = soNutDangHien - 1;
+        }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT)){
+            nutDuocChon++;
+            if (nutDuocChon >= soNutDangHien) nutDuocChon = 0;
         }
     }
 

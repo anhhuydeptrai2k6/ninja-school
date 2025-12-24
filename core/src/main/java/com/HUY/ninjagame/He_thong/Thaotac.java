@@ -12,12 +12,16 @@ public class Thaotac extends InputAdapter {
     private boolean bamPhimTrai = false;
     private boolean bamPhimPhai = false;
 
-    public Thaotac(Di_Chuyen nhanVat){
+    private HUD hud;
+
+    public Thaotac(Di_Chuyen nhanVat, HUD hud){
         this.nhanVat = nhanVat;
+        this.hud = hud;
     }
 
     @Override
     public boolean keyDown(int keycode) {
+        if (hud.dangMoMenu()) return true;
         switch (keycode) {
             case  Input.Keys.LEFT:
                 nhanVat.Sang_Trai();
@@ -37,6 +41,7 @@ public class Thaotac extends InputAdapter {
     }
     @Override
     public boolean keyUp(int keycode) {
+        if (hud.dangMoMenu()) return true;
         switch (keycode) {
             case  Input.Keys.LEFT:
                 nhanVat.Dung_Im();

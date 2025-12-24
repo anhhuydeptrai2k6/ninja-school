@@ -47,7 +47,6 @@ public class Tone implements Screen {
 
     private HUD hud;
 
-
     public Tone(MainGame game){
         this.game = game;
     }
@@ -89,7 +88,7 @@ public class Tone implements Screen {
 
         nhanVat = new Tao_Nhan_Vat(diChuyen, setDo);
 
-        thaotac = new Thaotac(diChuyen);
+        thaotac = new Thaotac(diChuyen, hud);
         Gdx.input.setInputProcessor(thaotac);
     }
 

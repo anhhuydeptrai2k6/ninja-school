@@ -115,6 +115,11 @@ public class HUD {
             }
         }
         menuHud.xuLyKeo();
+        menuHud.xuLyPhim();
         menuHud.update(Gdx.graphics.getDeltaTime());
+    }
+
+    public boolean dangMoMenu(){
+        return menuHud.isDangMo();
     }
 }
