@@ -21,6 +21,7 @@ public class MENU_HUD {
     private int soNutDangHien = 0;
     private int nutDuocChon = 0;
 
+    private boolean vuaMo = false;
     private boolean dangMo = false;
     private float time = 0;
 
@@ -66,7 +67,13 @@ public class MENU_HUD {
     }
 
     public MENU_EVENT menuEvent(int index){
-        if (index == 4) return MENU_EVENT.THOAT;
+        switch (index){
+            case 0 : return MENU_EVENT.BAN_THAN;
+            case 1 : return MENU_EVENT.TONG_HOP;
+            case 2 : return MENU_EVENT.TINH_NANG;
+            case 3 : return MENU_EVENT.TIN_NHAN;
+            case 4 : return MENU_EVENT.THOAT;
+        }
         return MENU_EVENT.NONE;
     }
 
@@ -81,6 +88,7 @@ public class MENU_HUD {
     public void mo(){
         if (dangMo) return;
         dangMo = true;
+        vuaMo = true;
         soNutDangHien = 0;
         time = 0;
         offsetX = offsetTargetX = 0;
@@ -126,6 +134,11 @@ public class MENU_HUD {
 
     public void xuLyPhim(){
         if (!dangMo) return;
+
+        if (vuaMo){
+            vuaMo = false;
+            return;
+        }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)){
             nutDuocChon--;
