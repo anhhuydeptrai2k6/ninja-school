@@ -31,6 +31,7 @@ public class HUD {
     private Rectangle nutMenu;
     private MENU_Thoat menuThoat;
     private HUD_BAN_THAN hudBanThan;
+    private HUD_TONG_HOP hudTongHop;
 
     public HUD(MainGame game){
         this.game = game;
@@ -68,6 +69,7 @@ public class HUD {
         nutMenu = new Rectangle(20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
         menuThoat = new MENU_Thoat(game);
         hudBanThan = new HUD_BAN_THAN();
+        hudTongHop = new HUD_TONG_HOP();
     }
 
     public void ve(){
@@ -84,7 +86,7 @@ public class HUD {
 
         batch.begin();
         batch.draw(HUD, 0, Gdx.graphics.getHeight() - HUD.getHeight() * 2f, HUD.getWidth() * 2f, HUD.getHeight() * 2f);
-        if (!menuHud.isDangMo() && !hudBanThan.isDangMo()) {
+        if (!menuHud.isDangMo() && !hudBanThan.isDangMo() && !hudTongHop.isDangMo()) {
             batch.draw(menu, 20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
             batch.draw(chat, menu.getWidth() * 2f + 50, 15, chat.getWidth() * 2f, chat.getHeight() * 2f);
             for (int i = 0; i < 2; i++) {
@@ -103,17 +105,27 @@ public class HUD {
         fontChiSo.draw(batch, levelReal + "%", 35, Gdx.graphics.getHeight() - 55);
         menuHud.ve(batch);
         hudBanThan.ve(batch);
+        hudTongHop.ve(batch);
         batch.end();
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F1) && !hudBanThan.isDangMo()){
-            menuHud.resetMenuEvent();
-            menuHud.mo();
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F1)){
+            if (!dangMoMenu()){
+                menuHud.resetMenuEvent();
+                menuHud.mo();
+            }
         }
+
         if (Gdx.input.justTouched()){
             float x = Gdx.input.getX();
             float y = Gdx.graphics.getHeight() - Gdx.input.getY();
 
-            if (hudBanThan.isDangMo()){
+            if (hudTongHop.isDangMo()){
+                if (hudTongHop.clickTrung(x, y)){
+                    hudTongHop.xuLyClick(x, y);
+                }
+                else dongHUD();
+            }
+            else if (hudBanThan.isDangMo()){
                 if (hudBanThan.clickTrung(x, y)){
                     hudBanThan.xuLyClick(x, y);
                 }
@@ -131,23 +143,30 @@ public class HUD {
                 }
             }
         }
-        if (menuHud.isDangMo()){
-            menuHud.xuLyKeo();
-        }
-        if (hudBanThan.isDangMo()){
+
+        if (hudTongHop.isDangMo()){
+            hudTongHop.xuLyPhim();
+            hudTongHop.xuLyKeo();
+        } else if (hudBanThan.isDangMo()){
             hudBanThan.xuLyPhim();
             hudBanThan.xuLyKeo();
-        }
-        else menuHud.xuLyPhim();
-        if (menuHud.isDangMo()){
+        } else if (menuHud.isDangMo()){
+            menuHud.xuLyPhim();
+            menuHud.xuLyKeo();
             menuHud.update(Gdx.graphics.getDeltaTime());
         }
 
         MENU_EVENT menuEvent = menuHud.getMenuEvent();
 
         if (menuEvent == MENU_EVENT.BAN_THAN){
-            menuHud.dong();
+            dongHUD();
             hudBanThan.mo();
+            menuHud.resetMenuEvent();
+        }
+
+        if (menuEvent == MENU_EVENT.TONG_HOP){
+            dongHUD();
+            hudTongHop.mo();
             menuHud.resetMenuEvent();
         }
 
@@ -158,11 +177,12 @@ public class HUD {
     }
 
     public boolean dangMoMenu(){
-        return menuHud.isDangMo() || hudBanThan.isDangMo();
+        return menuHud.isDangMo() || hudBanThan.isDangMo() || hudTongHop.isDangMo();
     }
 
     public void dongHUD(){
         menuHud.dong();
         hudBanThan.dong();
+        hudTongHop.dong();
     }
 }
