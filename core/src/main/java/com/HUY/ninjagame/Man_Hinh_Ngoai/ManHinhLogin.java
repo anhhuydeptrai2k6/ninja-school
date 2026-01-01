@@ -2,6 +2,7 @@ package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
+import com.HUY.ninjagame.network.ApiService;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -226,12 +227,18 @@ public class ManHinhLogin implements Screen {
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
             if (nutok.contains(mouseX, mouseY)){
-                game.setScreen(new ManHinhChinh(game));
+                boolean token = ApiService.DangKy(taiKhoan[0], taiKhoan[1]);
+                if (token){
+                    game.setScreen(new ManHinhChinh(game));
+                }
             }else chonnutok = -1;
             bamok = false;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
-            game.setScreen(new ManHinhChinh(game));
+            boolean token = ApiService.DangKy(taiKhoan[0], taiKhoan[1]);
+            if (token){
+                game.setScreen(new ManHinhChinh(game));
+            }
         }
         batch.begin();
         for (int i = 0; i< 1; i++){
