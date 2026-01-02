@@ -1,8 +1,10 @@
 package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.HUY.ninjagame.network.ApiService;
+import com.HUY.ninjagame.network.DTO.UserTraVe;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -227,16 +229,18 @@ public class ManHinhLogin implements Screen {
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
             if (nutok.contains(mouseX, mouseY)){
-                boolean token = ApiService.DangKy(taiKhoan[0], taiKhoan[1]);
-                if (token){
+                UserTraVe userTraVe = ApiService.DangNhap(taiKhoan[0], taiKhoan[1]);
+                if (userTraVe != null){
+                    DuLieuHeThong.setUserTraVe(userTraVe);
                     game.setScreen(new ManHinhChinh(game));
                 }
             }else chonnutok = -1;
             bamok = false;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
-            boolean token = ApiService.DangKy(taiKhoan[0], taiKhoan[1]);
-            if (token){
+            UserTraVe userTraVe = ApiService.DangNhap(taiKhoan[0], taiKhoan[1]);
+            if (userTraVe != null){
+                DuLieuHeThong.setUserTraVe(userTraVe);
                 game.setScreen(new ManHinhChinh(game));
             }
         }

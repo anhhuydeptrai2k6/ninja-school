@@ -1,0 +1,11 @@
+package com.HUY.ninjagame.network.DTO;
+
+public class UserTraVe {
+    public Long id;
+    public String username;
+
+    public float x;
+    public float y;
+
+
+}

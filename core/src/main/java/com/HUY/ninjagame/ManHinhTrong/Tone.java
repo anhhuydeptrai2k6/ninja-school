@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
+import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.HUD;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
@@ -47,8 +48,11 @@ public class Tone implements Screen {
 
     private HUD hud;
 
+    private DuLieuNguoiChoi duLieuNguoiChoi;
+
     public Tone(MainGame game){
         this.game = game;
+        this.duLieuNguoiChoi = new DuLieuNguoiChoi();
     }
 
 
@@ -72,7 +76,7 @@ public class Tone implements Screen {
         gioiHanMap = new Gioi_Han_Map(mapW, mapH);
 
         diChuyen = new Di_Chuyen();
-        diChuyen.setToaDoNhanVat(300, 400);
+        diChuyen.setToaDoNhanVat(duLieuNguoiChoi.getX(), duLieuNguoiChoi.getY());
 
         vaCham = new Va_Cham();
 

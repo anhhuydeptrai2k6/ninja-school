@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.network;
 
+import com.HUY.ninjagame.network.DTO.UserTraVe;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -13,7 +14,6 @@ import java.nio.charset.StandardCharsets;
 
 public class ApiService {
     private static final String BASE_URL = "http://localhost:8080";
-    private static final Gson gson = new Gson();
 
     public static boolean DangKy(String username, String password){
         try {
@@ -38,7 +38,7 @@ public class ApiService {
         }
     }
 
-    public static String DangNhap(String username, String password){
+    public static UserTraVe DangNhap(String username, String password){
         try {
             URL url = new URL(BASE_URL + "/auth/login");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
@@ -63,10 +63,23 @@ public class ApiService {
                 }
                 bufferedReader.close();
 
+                UserTraVe userTraVe = new UserTraVe();
                 JsonObject jsonObject = JsonParser.parseString(respone.toString()).getAsJsonObject();
-                String accesToken = jsonObject.get("accesToken").getAsString();
 
-                return accesToken;
+                Long id = jsonObject.get("id").getAsLong();
+                userTraVe.id = id;
+
+                String userName = jsonObject.get("username").getAsString();
+                userTraVe.username = userName;
+
+                float x = jsonObject.get("x").getAsFloat();
+                userTraVe.x = x;
+
+                float y = jsonObject.get("y").getAsFloat();
+                userTraVe.y = y;
+
+                return userTraVe;
+
             }
             else {
                 System.out.println("Đăng nhập thất bại, mã lỗi" + status);
@@ -76,5 +89,37 @@ public class ApiService {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public static boolean SaveGame(UserTraVe userTraVe){
+        try {
+            Gson gson = new Gson();
+
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("username", userTraVe.username);
+            jsonObject.addProperty("x", (int) userTraVe.x);
+            jsonObject.addProperty("y", (int) userTraVe.y);
+
+            String jsonInput = gson.toJson(jsonObject);
+            URL url = new URL(BASE_URL + "/auth/save-game");
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("PUT");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+
+            try (OutputStream outputStream = connection.getOutputStream()){
+                outputStream.write(jsonInput.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int code = connection.getResponseCode();
+
+            if (code == 200 || code == 201){
+                return true;
+            }
+        }
+        catch (Exception e){
+            e.printStackTrace();
+        }
+        return false;
     }
 }

@@ -1,5 +1,7 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
+import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Rectangle;
@@ -51,9 +53,9 @@ public class Di_Chuyen {
     }
 
     public void Cap_Nhat(float delta){
-        x += vX * delta;
+        this.setX(x + vX * delta);
         yHienTai = y;
-        y += vY * delta;
+        this.setY(y + vY * delta);
         vY += trongLuc * delta;
 
         if (dangDungDat){
@@ -97,9 +99,11 @@ public class Di_Chuyen {
     }
     public void setX(float x){
         this.x = x;
+        DuLieuHeThong.getDuLieuNguoiChoi().setX(x);
     }
     public void setY(float y){
         this.y = y;
+        DuLieuHeThong.getDuLieuNguoiChoi().setY(y);
     }
     public void setvX(float vX){
         this.vX  =vX;

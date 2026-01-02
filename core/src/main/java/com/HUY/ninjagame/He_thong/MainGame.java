@@ -1,6 +1,10 @@
 package com.HUY.ninjagame.He_thong;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
+import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.Khoidong;
+import com.HUY.ninjagame.network.ApiService;
+import com.HUY.ninjagame.network.DTO.UserTraVe;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.assets.AssetManager;
 
@@ -15,5 +19,18 @@ public class MainGame extends Game {
     @Override
     public void create() {
         setScreen(new Khoidong(this));
+    }
+
+    @Override
+    public void dispose() {
+        UserTraVe userTraVe = DuLieuHeThong.getUserTraVe();
+        if (userTraVe != null){
+            DuLieuNguoiChoi duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
+            UserTraVe userLuu = new UserTraVe();
+            userLuu.x = duLieuNguoiChoi.getX();
+            userLuu.y = duLieuNguoiChoi.getY();
+            userLuu.username = DuLieuHeThong.getUserTraVe().username;
+            ApiService.SaveGame(userLuu);
+        }
     }
 }
