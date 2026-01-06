@@ -1,4 +1,4 @@
-package com.HUY.ninjagame.He_thong;
+package com.HUY.ninjagame.HUD_FULL;
 
 public enum MENU_EVENT {
     NONE,

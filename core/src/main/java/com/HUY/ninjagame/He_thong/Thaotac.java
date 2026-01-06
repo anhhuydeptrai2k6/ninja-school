@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.He_thong;
 
+import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
 import com.badlogic.gdx.InputAdapter;

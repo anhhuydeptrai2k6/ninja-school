@@ -1,5 +1,7 @@
-package com.HUY.ninjagame.He_thong;
+package com.HUY.ninjagame.HUD_FULL;
 
+import com.HUY.ninjagame.He_thong.Loading_Screen;
+import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
 
 public class MENU_Thoat {

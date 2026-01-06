@@ -1,5 +1,6 @@
-package com.HUY.ninjagame.He_thong;
+package com.HUY.ninjagame.HUD_FULL;
 
+import com.HUY.ninjagame.He_thong.*;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;

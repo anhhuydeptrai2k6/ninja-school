@@ -1,7 +1,7 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
-import com.HUY.ninjagame.He_thong.HUD;
+import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
 import com.HUY.ninjagame.He_thong.Thaotac;
