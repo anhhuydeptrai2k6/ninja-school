@@ -4,7 +4,6 @@ import com.HUY.ninjagame.Trang_Bi.Offset_Set0x;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 
 public class Tao_Nhan_Vat {
     private Di_Chuyen diChuyen;
@@ -13,6 +12,10 @@ public class Tao_Nhan_Vat {
 
     private int frame = 0;
     private float timeDoiFrame = 0;
+
+    private float timeDoiHoatAnh = 0;
+    private float hoatAnhDungIm = 0;
+    private float hoatAnhThat;
 
     public Tao_Nhan_Vat(Di_Chuyen diChuyen, Set_Do setDo){
         this.diChuyen = diChuyen;
@@ -23,10 +26,20 @@ public class Tao_Nhan_Vat {
 
     public void capNhat(float delta){
         timeDoiFrame += delta;
+        timeDoiHoatAnh += delta;
+
         if (timeDoiFrame >= 0.1f){
             frame++;
             timeDoiFrame = 0;
             if (frame >= 5) frame = 0;
+        }
+
+        if (timeDoiHoatAnh >= 0.5f){
+            timeDoiHoatAnh = 0;
+            if (hoatAnhDungIm == 0) hoatAnhDungIm = 3;
+            else if (hoatAnhDungIm == 3) hoatAnhDungIm = 2;
+            else if (hoatAnhDungIm == 2) hoatAnhDungIm = 1;
+            else hoatAnhDungIm = 0;
         }
     }
 
@@ -47,31 +60,36 @@ public class Tao_Nhan_Vat {
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanDungIm;
                 veChan = trangPhuc.chanDungIm;
+                hoatAnhThat = hoatAnhDungIm;
                 break;
             case DI_CHUYEN:
                 veDau = trangPhuc.dauDiChuyen;
                 veThan = trangPhuc.thanDiChuyen[frame];
                 veChan = trangPhuc.chanDiChuyen[frame];
+                hoatAnhThat = 0;
                 break;
             case NHAY:
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanNhay;
                 veChan = trangPhuc.chanNhay;
+                hoatAnhThat = 0;
                 break;
             case LON_NGUOI:
                 veDau = trangPhuc.trongSuat;
                 veThan = trangPhuc.lonNguoi[frame % 4];
                 veChan = trangPhuc.trongSuat;
+                hoatAnhThat = 0;
                 break;
             case ROI:
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanRoi;
                 veChan = trangPhuc.chanRoi;
+                hoatAnhThat = 0;
                 break;
         }
         veNhanVat(batch, veChan, x + offsetTrangPhuc.offsetChanX, y + offsetTrangPhuc.offsetChanY, offsetTrangPhuc.scaleChan, flip);
-        veNhanVat(batch, veThan, x + offsetTrangPhuc.offsetThanX, y + offsetTrangPhuc.offsetThanY, offsetTrangPhuc.scaleThan, flip);
-        veNhanVat(batch, veDau, x + offsetTrangPhuc.offsetDauX, y + offsetTrangPhuc.offsetDauY, offsetTrangPhuc.scaleDau, flip);
+        veNhanVat(batch, veThan, x + offsetTrangPhuc.offsetThanX, y + offsetTrangPhuc.offsetThanY + hoatAnhThat, offsetTrangPhuc.scaleThan, flip);
+        veNhanVat(batch, veDau, x + offsetTrangPhuc.offsetDauX, y + offsetTrangPhuc.offsetDauY + hoatAnhThat, offsetTrangPhuc.scaleDau, flip);
     }
     public void veNhanVat(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
         if (texture == null) return;
