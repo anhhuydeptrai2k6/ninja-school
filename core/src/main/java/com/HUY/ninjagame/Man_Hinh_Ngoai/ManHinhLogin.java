@@ -117,10 +117,6 @@ public class ManHinhLogin implements Screen {
 
         Gdx.input.setInputProcessor(new InputAdapter(){
             public boolean keyTyped(char character){
-                if (character == '\n' || character == '\r'){
-                    game.setScreen(new ManHinhChinh(game));
-                    return true;
-                }
                 if (character == '\b'){
                     if (taiKhoan[oduocchon].length() > 0){
                         taiKhoan[oduocchon] = taiKhoan[oduocchon].substring(0, taiKhoan[oduocchon].length() - 1);
