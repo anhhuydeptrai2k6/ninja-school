@@ -44,6 +44,12 @@ public class ManHinhLogin implements Screen {
 
     boolean bamok = false;
 
+    Texture oDKtruoc, oDKsau;
+    Rectangle nutDK;
+    int chonNutDK = -1;
+    String chuDK = "Đăng ký";
+    boolean bamDK = false;
+
     private String[] taiKhoan = {"", ""};
 
     public ManHinhLogin(MainGame game){
@@ -114,6 +120,10 @@ public class ManHinhLogin implements Screen {
         oOKtruoc = new Texture("anh_nen/nutnho_up.png");
         oOKsau = new Texture("anh_nen/nutnho_down.png");
         nutok = new Rectangle(880, 0, 130, 40);
+
+        oDKtruoc = new Texture("anh_nen/nutnho_up.png");
+        oDKsau = new Texture("anh_nen/nutnho_down.png");
+        nutDK = new Rectangle(0, 0, 130, 40);
 
         Gdx.input.setInputProcessor(new InputAdapter(){
             public boolean keyTyped(char character){
@@ -240,16 +250,47 @@ public class ManHinhLogin implements Screen {
                 game.setScreen(new ManHinhChinh(game));
             }
         }
+
+        if (Gdx.input.justTouched()){
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (nutDK.contains(mouseX, mouseY)){
+                bamDK = true;
+                chonNutDK = 0;
+            }
+        }
+        if (bamDK && !Gdx.input.isTouched()){
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (nutDK.contains(mouseX, mouseY)){
+                Gdx.net.openURI("http://localhost:63342/WebNinja/src/DangKy_DangNhap/DangKy_DangNhap.html");
+            }
+            chonNutDK = -1;
+            bamDK = false;
+        }
         batch.begin();
         for (int i = 0; i< 1; i++){
             if (i == chonnutok){
                 batch.draw(oOKsau, nutok.x, nutok.y, nutok.width, nutok.height);
             }else batch.draw(oOKtruoc, nutok.x, nutok.y, nutok.width, nutok.height);
         }
+        if (chonNutDK == 0){
+            batch.draw(oDKsau, nutDK.x, nutDK.y, nutDK.width, nutDK.height);
+        } else {
+            batch.draw(oDKtruoc, nutDK.x, nutDK.y, nutDK.width, nutDK.height);
+        }
+
         layout.setText(fontonho, chuok);
         float textX = nutok.x + (nutok.width - layout.width) / 2;
         float textY = nutok.y + (nutok.height + layout.height) / 2 - 2;
         fontonho.draw(batch, layout, textX, textY);
+
+        layout.setText(fontonho, chuDK);
+        float dkTextX = nutDK.x + (nutDK.width - layout.width) / 2;
+        float dkTextY = nutDK.y + (nutDK.height + layout.height) / 2 - 2;
+        fontonho.draw(batch, layout, dkTextX, dkTextY);
         batch.end();
     }
     @Override
