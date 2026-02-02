@@ -265,7 +265,7 @@ public class ManHinhLogin implements Screen {
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
             if (nutDK.contains(mouseX, mouseY)){
-                Gdx.net.openURI("http://localhost:63342/WebNinja/src/DangKy_DangNhap/DangKy_DangNhap.html");
+                Gdx.net.openURI("http://localhost:63343/WebNinja/src/html/DangKy_DangNhap.html");
             }
             chonNutDK = -1;
             bamDK = false;

@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.HUD_FULL;
 
+import com.HUY.ninjagame.RuongDo.Ve_Hanh_Trang;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -26,6 +27,9 @@ public class HUD_BAN_THAN {
     private boolean dangKeo = false;
     private float xBanDau;
 
+    private Ve_Hanh_Trang hanhTrang;
+    private boolean hienHanhTrang = false;
+
     public HUD_BAN_THAN(){
         layout = new GlyphLayout();
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
@@ -38,6 +42,7 @@ public class HUD_BAN_THAN {
 
         nutThuong = new Texture("anh_nen/nutvuong_up.png");
         nutSang = new Texture("anh_nen/nutvuong_down.png");
+        hanhTrang = new Ve_Hanh_Trang();
 
         nut = new Rectangle[tenNut.length];
 
@@ -60,6 +65,7 @@ public class HUD_BAN_THAN {
 
     public void dong(){
         dangMo = false;
+        hienHanhTrang = false;
     }
 
     public boolean isDangMo(){
@@ -77,11 +83,16 @@ public class HUD_BAN_THAN {
             nutDuocChon++;
             if (nutDuocChon >= nut.length) nutDuocChon = 0;
         }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) || Gdx.input.isKeyJustPressed(Input.Keys.F1)) {
+            switch (nutDuocChon) {
+                case 0 : hienHanhTrang = true;
+            }
+        }
     }
 
     public boolean clickTrung(float x, float y){
         if (!dangMo) return false;
-
+        if (hienHanhTrang) return false;
         for (Rectangle rectangle : nut){
             if (x >= rectangle.x + offsetX && x <= rectangle.x + rectangle.width + offsetX && y >= rectangle.y && y <= rectangle.y + rectangle.height) return true;
         }
@@ -89,7 +100,7 @@ public class HUD_BAN_THAN {
     }
 
     public void xuLyClick(float x, float y){
-        if (!dangMo) return;
+        if (!dangMo || hienHanhTrang) return;
 
         for (int i = 0; i < nut.length; i++){
             if (x >= nut[i].x + offsetX && x <= nut[i].x + nut[i].width + offsetX && y >= nut[i].y && y <= nut[i].y + nut[i].height){
@@ -98,6 +109,15 @@ public class HUD_BAN_THAN {
             }
         }
     }
+
+    public boolean isHienHanhTrang(){
+        return hienHanhTrang;
+    }
+
+    public void clickTrongHanhTrang(float x, float y){
+        hanhTrang.xuLyClick();
+    }
+
 
     public void xuLyKeo(){
         if (!dangMo) return;
@@ -129,17 +149,36 @@ public class HUD_BAN_THAN {
         }
     }
 
+    public void update() {
+        if (!dangMo) return;
+
+        xuLyPhim();
+        xuLyKeo();
+
+        if (hienHanhTrang) {
+            hanhTrang.xuLyClick();
+
+            if (hanhTrang.isDaThoat()) {
+                hienHanhTrang = false;
+            }
+        }
+    }
+
+
     public void ve(SpriteBatch batch){
         if (!dangMo) return;
 
-        for (int i = 0; i < nut.length; i++){
-            Texture texture = (i == nutDuocChon) ? nutSang : nutThuong;
-            batch.draw(texture, nut[i].x + offsetX, nut[i].y, nut[i].width, nut[i].height);
+        if (!hienHanhTrang){
+            for (int i = 0; i < nut.length; i++){
+                Texture texture = (i == nutDuocChon) ? nutSang : nutThuong;
+                batch.draw(texture, nut[i].x + offsetX, nut[i].y, nut[i].width, nut[i].height);
 
-            layout.setText(font, tenNut[i]);
-            float tx = nut[i].x + offsetX + (nut[i].width - layout.width) / 2f;
-            float ty = nut[i].y + (nut[i].height + layout.height) / 2f;
-            font.draw(batch, layout, tx, ty);
+                layout.setText(font, tenNut[i]);
+                float tx = nut[i].x + offsetX + (nut[i].width - layout.width) / 2f;
+                float ty = nut[i].y + (nut[i].height + layout.height) / 2f;
+                font.draw(batch, layout, tx, ty);
+            }
         }
+        if (hienHanhTrang) hanhTrang.ve(batch);
     }
 }

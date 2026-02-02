@@ -110,6 +110,7 @@ public class HUD {
         fontLevel.draw(batch, level + "", 46, Gdx.graphics.getHeight() - 25);
         fontChiSo.draw(batch, levelReal + "%", 35, Gdx.graphics.getHeight() - 55);
         menuHud.ve(batch);
+        hudBanThan.update();
         hudBanThan.ve(batch);
         hudTongHop.ve(batch);
         hudTinhNang.ve(batch);
@@ -147,10 +148,15 @@ public class HUD {
                 else dongHUD();
             }
             else if (hudBanThan.isDangMo()){
-                if (hudBanThan.clickTrung(x, y)){
-                    hudBanThan.xuLyClick(x, y);
+                if (hudBanThan.isHienHanhTrang()){
+                    hudBanThan.clickTrongHanhTrang(x, y);
                 }
-                else dongHUD();
+                else {
+                    if (hudBanThan.clickTrung(x, y)){
+                        hudBanThan.xuLyClick(x, y);
+                    }
+                    else dongHUD();
+                }
             }
             else if (menuHud.isDangMo()){
                 if (menuHud.clickTrongMenu(x, y)){
