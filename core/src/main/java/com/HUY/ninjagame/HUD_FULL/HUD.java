@@ -180,9 +180,6 @@ public class HUD {
         } else if (hudTongHop.isDangMo()){
             hudTongHop.xuLyPhim();
             hudTongHop.xuLyKeo();
-        } else if (hudBanThan.isDangMo()){
-            hudBanThan.xuLyPhim();
-            hudBanThan.xuLyKeo();
         } else if (menuHud.isDangMo()){
             menuHud.xuLyPhim();
             menuHud.xuLyKeo();
