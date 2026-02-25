@@ -45,8 +45,9 @@ public class Ve_Hanh_Trang {
 
         parameter.size = 20;
         parameter.color = Color.GOLD;
-        parameter.characters = "T h o á t";
+        parameter.characters = "Đóng";
         font = generator.generateFont(parameter);
+        generator.dispose();
 
         slots = new Rectangle[ROWS][COLS];
 
@@ -113,7 +114,7 @@ public class Ve_Hanh_Trang {
         Texture nut = (thoat == 0) ? nutThoatSau : nutThoatTruoc;
         batch.draw(nut, nutThoat.x, nutThoat.y, nutThoat.width, nutThoat.height);
 
-        String text = "Thoát";
+        String text = "Đóng";
         layout.setText(font, text);
 
         float textX = nutThoat.x + (nutThoat.width - layout.width) / 2f;

@@ -59,6 +59,7 @@ public class HUD {
         parameter.color = Color.GOLD;
         parameter.characters = "0 1 2 3 4 5 6 7 8 9";
         fontLevel = generator.generateFont(parameter);
+        generator.dispose();
 
         HUD = new Texture("anh_nen/HUD.png");
         chat = new Texture("anh_nen/chat.png");
@@ -150,6 +151,9 @@ public class HUD {
             else if (hudBanThan.isDangMo()){
                 if (hudBanThan.isHienHanhTrang()){
                     hudBanThan.clickTrongHanhTrang(x, y);
+                }
+                else if (hudBanThan.isHienTrangBi()){
+                    hudBanThan.clickTrongTrangBi(x, y);
                 }
                 else {
                     if (hudBanThan.clickTrung(x, y)){
