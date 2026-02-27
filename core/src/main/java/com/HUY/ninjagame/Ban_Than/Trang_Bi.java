@@ -23,6 +23,16 @@ public class Trang_Bi {
     private boolean bamThoat = false;
     private boolean daThoat = false;
 
+    private static final int ROWS = 5;
+    private static final int COLS = 2;
+    private static final float SLOT_SIZE = 52;
+    private static final float SLOT_PADDING_X = 235;
+    private static final float SLOT_PADDING_Y = 5;
+
+    private Rectangle[][] slots;
+    private int selectedRow = -1;
+    private int selectedCol = -1;
+
     public Trang_Bi() {
         trangBi = new Texture("tinhnang/trangbi.png");
         oThuong = new Texture("tinhnang/oden_up.png");
@@ -40,6 +50,21 @@ public class Trang_Bi {
         parameter.characters = "Đ ó n g";
         font = generator.generateFont(parameter);
         generator.dispose();
+
+        slots = new Rectangle[ROWS][COLS];
+
+        float startX = 342;
+        float startY = 392;
+
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+
+                float x = startX + col * (SLOT_SIZE + SLOT_PADDING_X);
+                float y = startY - row * (SLOT_SIZE + SLOT_PADDING_Y);
+
+                slots[row][col] = new Rectangle(x, y, SLOT_SIZE, SLOT_SIZE);
+            }
+        }
     }
 
     public void xuLyClick() {
@@ -63,6 +88,18 @@ public class Trang_Bi {
             bamThoat = false;
             thoat = -1;
         }
+
+        if (Gdx.input.justTouched()) {
+            for (int row = 0; row < ROWS; row++) {
+                for (int col = 0; col < COLS; col++) {
+
+                    if (slots[row][col].contains(mouseX, mouseY)) {
+                        selectedRow = row;
+                        selectedCol = col;
+                    }
+                }
+            }
+        }
     }
 
     public boolean isDaThoat() {
@@ -78,6 +115,19 @@ public class Trang_Bi {
 
         Texture nut = (thoat == 0) ? nutThoatSau : nutThoatTruoc;
         batch.draw(nut, nutThoat.x, nutThoat.y, nutThoat.width, nutThoat.height);
+
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+
+                Rectangle slot = slots[row][col];
+
+                if (row == selectedRow && col == selectedCol) {
+                    batch.draw(oDuocChon, slot.x, slot.y, slot.width, slot.height);
+                } else {
+                    batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
+                }
+            }
+        }
 
         String text = "Đóng";
         layout.setText(font, text);
