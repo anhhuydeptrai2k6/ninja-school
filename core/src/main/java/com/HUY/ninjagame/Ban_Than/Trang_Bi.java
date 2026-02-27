@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -36,6 +37,12 @@ public class Trang_Bi {
     private int selectedRow = -1;
     private int selectedCol = -1;
 
+    private BitmapFont fontTrangBi;
+
+    private LoaiTrangBi[][] trangBiTypes;
+    private LoaiTrangBi[] phuKienTypes;
+
+
     public Trang_Bi() {
         trangBi = new Texture("tinhnang/trangbi.png");
         oThuong = new Texture("tinhnang/oden_up.png");
@@ -52,7 +59,33 @@ public class Trang_Bi {
         parameter.color = Color.GOLD;
         parameter.characters = "Đ ó n g";
         font = generator.generateFont(parameter);
+
+        parameter.size = 15;
+        parameter.color = Color.GRAY;
+        parameter.characters = "n ó n á o g ă t a y q u ầ i à v ũ k h í ò c ổ ẫ b ộ ù ú ô m ặ ạ j r ắ í p";
+        fontTrangBi = generator.generateFont(parameter);
         generator.dispose();
+
+        trangBiTypes = new LoaiTrangBi[ROWS][COLS];
+        phuKienTypes = new LoaiTrangBi[phuKien];
+
+        trangBiTypes[0][0] = LoaiTrangBi.NON;
+        trangBiTypes[1][0] = LoaiTrangBi.AO;
+        trangBiTypes[2][0] = LoaiTrangBi.GANG_TAY;
+        trangBiTypes[3][0] = LoaiTrangBi.QUAN;
+        trangBiTypes[4][0] = LoaiTrangBi.GIAY;
+        trangBiTypes[0][1] = LoaiTrangBi.VU_KHI;
+        trangBiTypes[1][1] = LoaiTrangBi.VONG_CO;
+        trangBiTypes[2][1] = LoaiTrangBi.NHAN;
+        trangBiTypes[3][1] = LoaiTrangBi.BOI;
+        trangBiTypes[4][1] = LoaiTrangBi.BUA;
+
+        phuKienTypes[0] = LoaiTrangBi.THU_NUOI;
+        phuKienTypes[1] = LoaiTrangBi.MAT_NA;
+        phuKienTypes[2] = LoaiTrangBi.NINJA_YOROI;
+        phuKienTypes[3] = LoaiTrangBi.GIA_TOC;
+        phuKienTypes[4] = LoaiTrangBi.MAT;
+        phuKienTypes[5] = LoaiTrangBi.BI_KIP;
 
         slots = new Rectangle[ROWS][COLS];
 
@@ -145,6 +178,18 @@ public class Trang_Bi {
                 } else {
                     batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
                 }
+
+                LoaiTrangBi type = trangBiTypes[row][col];
+                if (type != null) {
+
+                    String text = type.getDisplayName();
+                    layout.setText(fontTrangBi, text);
+
+                    float textX = slot.x + (slot.width - layout.width) / 2f;
+                    float textY = slot.y + (slot.height + layout.height) / 2f;
+
+                    fontTrangBi.draw(batch, layout, textX, textY);
+                }
             }
         }
 
@@ -155,6 +200,18 @@ public class Trang_Bi {
                 batch.draw(oDuocChon, slot.x, slot.y, slot.width, slot.height);
             } else {
                 batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
+            }
+
+            LoaiTrangBi type = phuKienTypes[i];
+            if (type != null) {
+
+                String text = type.getDisplayName();
+                layout.setText(fontTrangBi, text);
+
+                float textX = slot.x + (slot.width - layout.width) / 2f;
+                float textY = slot.y + (slot.height + layout.height) / 2f;
+
+                fontTrangBi.draw(batch, layout, textX, textY);
             }
         }
 
