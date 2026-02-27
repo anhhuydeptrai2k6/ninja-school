@@ -25,11 +25,14 @@ public class Trang_Bi {
 
     private static final int ROWS = 5;
     private static final int COLS = 2;
-    private static final float SLOT_SIZE = 52;
+    private static final int phuKien = 6;
+    private static final float SLOT_SIZE = 50;
     private static final float SLOT_PADDING_X = 235;
+    private static final float phuKien_PADDING_X = 7;
     private static final float SLOT_PADDING_Y = 5;
 
     private Rectangle[][] slots;
+    private Rectangle[] slotPhuKien;
     private int selectedRow = -1;
     private int selectedCol = -1;
 
@@ -53,8 +56,8 @@ public class Trang_Bi {
 
         slots = new Rectangle[ROWS][COLS];
 
-        float startX = 342;
-        float startY = 392;
+        float startX = 344;
+        float startY = 390;
 
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
@@ -64,6 +67,16 @@ public class Trang_Bi {
 
                 slots[row][col] = new Rectangle(x, y, SLOT_SIZE, SLOT_SIZE);
             }
+        }
+
+        slotPhuKien = new Rectangle[phuKien];
+
+        float startXPhuKien = 344;
+        float yPhuKien = 113;
+
+        for (int i = 0; i < phuKien; i++) {
+            float x = startXPhuKien + i * (SLOT_SIZE + phuKien_PADDING_X);
+            slotPhuKien[i] = new Rectangle(x, yPhuKien, SLOT_SIZE, SLOT_SIZE);
         }
     }
 
@@ -99,6 +112,12 @@ public class Trang_Bi {
                     }
                 }
             }
+            for (int i = 0; i < phuKien; i++) {
+                if (slotPhuKien[i].contains(mouseX, mouseY)) {
+                    selectedRow = -2;
+                    selectedCol = i;
+                }
+            }
         }
     }
 
@@ -126,6 +145,16 @@ public class Trang_Bi {
                 } else {
                     batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
                 }
+            }
+        }
+
+        for (int i = 0; i < phuKien; i++) {
+            Rectangle slot = slotPhuKien[i];
+
+            if (selectedRow == -2 && selectedCol == i) {
+                batch.draw(oDuocChon, slot.x, slot.y, slot.width, slot.height);
+            } else {
+                batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
             }
         }
 
