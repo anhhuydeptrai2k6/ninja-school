@@ -59,7 +59,6 @@ public class Tone implements Screen {
     @Override
     public void show() {
         batch = new SpriteBatch();
-        hud = new HUD(game);
 
         toneDatCung = game.assetManager.get("map/langtone/tone_Dat_Cung.png");
         toneOneWay = game.assetManager.get("map/langtone/tone_One_Way.png");
@@ -91,6 +90,8 @@ public class Tone implements Screen {
         setDo = Set_Do.SET_0x;
 
         nhanVat = new Tao_Nhan_Vat(diChuyen, setDo);
+
+        hud = new HUD(game, nhanVat);
 
         thaotac = new Thaotac(diChuyen, hud);
         Gdx.input.setInputProcessor(thaotac);

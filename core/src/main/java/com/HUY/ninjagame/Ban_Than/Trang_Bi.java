@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.Ban_Than;
 
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -42,8 +43,13 @@ public class Trang_Bi {
     private LoaiTrangBi[][] trangBiTypes;
     private LoaiTrangBi[] phuKienTypes;
 
+    private Tao_Nhan_Vat nhanVat;
 
-    public Trang_Bi() {
+
+    public Trang_Bi(Tao_Nhan_Vat nhanVat) {
+
+        this.nhanVat = nhanVat;
+
         trangBi = new Texture("tinhnang/trangbi.png");
         oThuong = new Texture("tinhnang/oden_up.png");
         oDuocChon = new Texture("tinhnang/oden_down.png");
@@ -214,6 +220,8 @@ public class Trang_Bi {
                 fontTrangBi.draw(batch, layout, textX, textY);
             }
         }
+
+        nhanVat.vePreview(batch, 495f, 350f, 1.0f);
 
         String text = "Đóng";
         layout.setText(font, text);

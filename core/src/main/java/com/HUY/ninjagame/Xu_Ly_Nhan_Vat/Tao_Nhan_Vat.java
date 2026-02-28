@@ -14,7 +14,7 @@ public class Tao_Nhan_Vat {
     private float timeDoiFrame = 0;
 
     private float timeDoiHoatAnh = 0;
-    private float hoatAnhDungIm = 0;
+    private float hoatAnhDungIm = -1;
     private float hoatAnhThat;
 
     public Tao_Nhan_Vat(Di_Chuyen diChuyen, Set_Do setDo){
@@ -36,10 +36,8 @@ public class Tao_Nhan_Vat {
 
         if (timeDoiHoatAnh >= 0.5f){
             timeDoiHoatAnh = 0;
-            if (hoatAnhDungIm == 0) hoatAnhDungIm = 3;
-            else if (hoatAnhDungIm == 3) hoatAnhDungIm = 2;
-            else if (hoatAnhDungIm == 2) hoatAnhDungIm = 1;
-            else hoatAnhDungIm = 0;
+            if (hoatAnhDungIm == -1) hoatAnhDungIm = 1;
+            else hoatAnhDungIm = -1;
         }
     }
 
@@ -102,5 +100,37 @@ public class Tao_Nhan_Vat {
         } else {
             batch.draw(texture, x, y, w, h);
         }
+    }
+
+    private void veNhanVatUI(Batch batch, Texture texture, float x, float y, float scale, boolean flip) {
+
+        if (texture == null) return;
+
+        float w = texture.getWidth() / 2f * scale;
+        float h = texture.getHeight() / 2f * scale;
+
+        if (flip) {
+            batch.draw(texture, x + w, y, -w, h);
+        } else {
+            batch.draw(texture, x, y, w, h);
+        }
+    }
+
+    public void vePreview(Batch batch, float x, float y, float scaleUI) {
+        TRANGTHAI trangthai = TRANGTHAI.DUNG_YEN;
+        boolean flip = false;
+        float hoatAnh = hoatAnhDungIm;
+
+        Offset_Trang_Phuc offsetTrangPhuc = offsetSet.getOffset(trangthai, flip);
+
+        Texture veDau = trangPhuc.dauDungIm;
+        Texture veThan = trangPhuc.thanDungIm;
+        Texture veChan = trangPhuc.chanDungIm;
+
+        veNhanVatUI(batch, veChan, x + offsetTrangPhuc.offsetChanX * scaleUI, y + offsetTrangPhuc.offsetChanY * scaleUI, offsetTrangPhuc.scaleChan * scaleUI, flip);
+
+        veNhanVatUI(batch, veThan, x + offsetTrangPhuc.offsetThanX * scaleUI, (y + offsetTrangPhuc.offsetThanY + hoatAnh) * scaleUI, offsetTrangPhuc.scaleThan * scaleUI, flip);
+
+        veNhanVatUI(batch, veDau, x + offsetTrangPhuc.offsetDauX * scaleUI, (y + offsetTrangPhuc.offsetDauY + hoatAnh) * scaleUI, offsetTrangPhuc.scaleDau * scaleUI, flip);
     }
 }

@@ -2,6 +2,7 @@ package com.HUY.ninjagame.HUD_FULL;
 
 import com.HUY.ninjagame.Ban_Than.Trang_Bi;
 import com.HUY.ninjagame.RuongDo.Ve_Hanh_Trang;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -34,7 +35,12 @@ public class HUD_BAN_THAN {
     private Trang_Bi trangBi;
     private boolean hienTrangBi = false;
 
-    public HUD_BAN_THAN(){
+    private Tao_Nhan_Vat nhanVat;
+
+    public HUD_BAN_THAN(Tao_Nhan_Vat nhanVat){
+
+        this.nhanVat = nhanVat;
+
         layout = new GlyphLayout();
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
@@ -48,7 +54,7 @@ public class HUD_BAN_THAN {
         nutSang = new Texture("anh_nen/nutvuong_down.png");
 
         hanhTrang = new Ve_Hanh_Trang();
-        trangBi = new Trang_Bi();
+        trangBi = new Trang_Bi(nhanVat);
 
         nut = new Rectangle[tenNut.length];
 

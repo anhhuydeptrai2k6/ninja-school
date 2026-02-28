@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.HUD_FULL;
 
 import com.HUY.ninjagame.He_thong.*;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -32,13 +33,17 @@ public class HUD {
     private Rectangle nutMenu;
     private MENU_Thoat menuThoat;
 
+    private Tao_Nhan_Vat nhanVat;
+
     private HUD_BAN_THAN hudBanThan;
     private HUD_TONG_HOP hudTongHop;
     private HUD_TINH_NANG hudTinhNang;
     private HUD_TIN_NHAN hudTinNhan;
 
-    public HUD(MainGame game){
+    public HUD(MainGame game, Tao_Nhan_Vat nhanVat){
+
         this.game = game;
+        this.nhanVat = nhanVat;
 
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
@@ -73,7 +78,7 @@ public class HUD {
         menuHud = new MENU_HUD();
         nutMenu = new Rectangle(20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
         menuThoat = new MENU_Thoat(game);
-        hudBanThan = new HUD_BAN_THAN();
+        hudBanThan = new HUD_BAN_THAN(nhanVat);
         hudTongHop = new HUD_TONG_HOP();
         hudTinhNang = new HUD_TINH_NANG();
         hudTinNhan = new HUD_TIN_NHAN();
