@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
@@ -42,6 +43,9 @@ public class Trang_Bi {
 
     private LoaiTrangBi[][] trangBiTypes;
     private LoaiTrangBi[] phuKienTypes;
+
+    private Item[][] items;
+    private Item[] itemsPhuKien;
 
     private Tao_Nhan_Vat nhanVat;
 
@@ -117,6 +121,9 @@ public class Trang_Bi {
             float x = startXPhuKien + i * (SLOT_SIZE + phuKien_PADDING_X);
             slotPhuKien[i] = new Rectangle(x, yPhuKien, SLOT_SIZE, SLOT_SIZE);
         }
+
+        items = new Item[ROWS][COLS];
+        itemsPhuKien = new Item[phuKien];
     }
 
     public void xuLyClick() {
@@ -196,6 +203,11 @@ public class Trang_Bi {
 
                     fontTrangBi.draw(batch, layout, textX, textY);
                 }
+
+                Item item = items[row][col];
+                if(item != null){
+                    batch.draw(item.getIcon(), slot.x + 3, slot.y + 3, slot.width - 6, slot.height - 6);
+                }
             }
         }
 
@@ -219,6 +231,11 @@ public class Trang_Bi {
 
                 fontTrangBi.draw(batch, layout, textX, textY);
             }
+
+            Item item = itemsPhuKien[i];
+            if(item != null){
+                batch.draw(item.getIcon(), slot.x + 3, slot.y + 3, slot.width - 6, slot.height - 6);
+            }
         }
 
         nhanVat.vePreview(batch, 495f, 350f, 1.0f);
@@ -230,5 +247,21 @@ public class Trang_Bi {
         float textY = nutThoat.y + (nutThoat.height + layout.height) / 2f;
 
         font.draw(batch, layout, textX, textY);
+    }
+
+    public boolean equipItem(Item item){
+
+        for(int row=0; row<ROWS; row++){
+            for(int col=0; col<COLS; col++){
+
+                if(trangBiTypes[row][col] == item.getLoaiTrangBi()){
+                    items[row][col] = item;
+                    return true;
+                }
+
+            }
+        }
+
+        return false;
     }
 }

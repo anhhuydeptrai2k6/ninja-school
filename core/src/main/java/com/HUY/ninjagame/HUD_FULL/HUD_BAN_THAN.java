@@ -1,7 +1,7 @@
 package com.HUY.ninjagame.HUD_FULL;
 
 import com.HUY.ninjagame.Ban_Than.Trang_Bi;
-import com.HUY.ninjagame.RuongDo.Ve_Hanh_Trang;
+import com.HUY.ninjagame.Ban_Than.Ve_Hanh_Trang;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;

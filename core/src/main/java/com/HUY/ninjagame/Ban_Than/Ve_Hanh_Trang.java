@@ -1,5 +1,6 @@
-package com.HUY.ninjagame.RuongDo;
+package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.Item.Item;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -30,6 +31,8 @@ public class Ve_Hanh_Trang {
     private int thoat = -1;
     private boolean bamThoat = false;
     private boolean daThoat = false;
+
+    private Item[][] items;
 
     public Ve_Hanh_Trang() {
         hanhTrang = new Texture("ruongdo/hanhtrang.jpg");
@@ -63,6 +66,8 @@ public class Ve_Hanh_Trang {
                 slots[row][col] = new Rectangle(x, y, SLOT_SIZE, SLOT_SIZE);
             }
         }
+
+        items = new Item[ROWS][COLS];
     }
 
     public void xuLyClick() {
@@ -132,7 +137,23 @@ public class Ve_Hanh_Trang {
                 } else {
                     batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
                 }
+
+                Item item = items[row][col];
+                if(item != null){
+                    batch.draw(item.getIcon(), slot.x + 4, slot.y + 4, slot.width - 8, slot.height - 8);
+                }
             }
+        }
+    }
+
+    public Item getSelectedItem(){
+        if(selectedRow < 0 || selectedCol < 0) return null;
+        return items[selectedRow][selectedCol];
+    }
+
+    public void removeSelectedItem(){
+        if(selectedRow >=0 && selectedCol >=0){
+            items[selectedRow][selectedCol] = null;
         }
     }
 
