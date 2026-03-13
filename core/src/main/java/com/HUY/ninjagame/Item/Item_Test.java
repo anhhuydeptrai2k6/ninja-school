@@ -20,10 +20,10 @@ public class Item_Test {
             new Texture("item/trang_bi/set_0x/ao_0x.png"),
             LoaiTrangBi.AO,
             "nhanvat/nam/set0x/than",
-            new Offset_Trang_Phuc(-6,12,1),
-            new Offset_Trang_Phuc(-3,12,1.1f),
-            new Offset_Trang_Phuc(-6,12,1),
-            new Offset_Trang_Phuc(-6,14,1)
+            new Offset_Trang_Phuc(0,15f,1f),
+            new Offset_Trang_Phuc(1f,17f,1.16f),
+            new Offset_Trang_Phuc(0,17f,1f),
+            new Offset_Trang_Phuc(-3f,28f,1.1f)
         );
 
         quan_0x = new Item(
@@ -32,10 +32,10 @@ public class Item_Test {
             new Texture("item/trang_bi/set_0x/quan_0x.png"),
             LoaiTrangBi.QUAN,
             "nhanvat/nam/set0x/chan",
-            new Offset_Trang_Phuc(0,0,1),
-            new Offset_Trang_Phuc(0,0,1),
-            new Offset_Trang_Phuc(0,-10,1),
-            new Offset_Trang_Phuc(0,-7,1)
+            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,0f,1f)
         );
 
         ao_9x = new Item(
@@ -44,10 +44,10 @@ public class Item_Test {
             new Texture("item/trang_bi/set_9x/ao_9x.png"),
             LoaiTrangBi.AO,
             "nhanvat/nam/set9x/than",
-            new Offset_Trang_Phuc(-6,12,1),
-            new Offset_Trang_Phuc(-3,12,1.1f),
-            new Offset_Trang_Phuc(-6,12,1),
-            new Offset_Trang_Phuc(-6,14,1)
+            new Offset_Trang_Phuc(-2f,18f,1f),
+            new Offset_Trang_Phuc(3f,18f,1.1f),
+            new Offset_Trang_Phuc(4.5f,17f,1.2f),
+            new Offset_Trang_Phuc(-3f,31f,1.1f)
         );
 
         quan_9x = new Item(
@@ -56,10 +56,10 @@ public class Item_Test {
             new Texture("item/trang_bi/set_9x/quan_9x.png"),
             LoaiTrangBi.QUAN,
             "nhanvat/nam/set9x/chan",
-            new Offset_Trang_Phuc(0,0,1),
-            new Offset_Trang_Phuc(0,0,1),
-            new Offset_Trang_Phuc(0,-10,1),
-            new Offset_Trang_Phuc(0,-7,1)
+            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,0f,1f)
         );
     }
 }

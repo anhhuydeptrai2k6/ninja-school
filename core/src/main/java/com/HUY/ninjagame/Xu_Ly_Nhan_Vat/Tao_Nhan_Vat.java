@@ -124,19 +124,19 @@ public class Tao_Nhan_Vat {
         float thanScale = 1;
 
         if(offsetQuan != null){
-            chanX = offsetQuan.offsetX;
+            chanX = flip ? -offsetQuan.offsetX : offsetQuan.offsetX;
             chanY = offsetQuan.offsetY;
             chanScale = offsetQuan.scale;
         }
 
         if(offsetAo != null){
-            thanX = offsetAo.offsetX;
+            thanX = flip ? -offsetAo.offsetX : offsetAo.offsetX;
             thanY = offsetAo.offsetY;
             thanScale = offsetAo.scale;
         }
 
-        float dauX = -3.5f;
-        float dauY = 29;
+        float dauX = flip ? -1f : 2f;
+        float dauY = 42f;
 
         veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
         veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
@@ -145,28 +145,32 @@ public class Tao_Nhan_Vat {
     public void veNhanVat(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
         if (texture == null) return;
 
-        float w = texture.getWidth() / 2f * scale;
-        float h = texture.getHeight() / 2f * scale;
+        float w = texture.getWidth() * scale * 0.5f;
+        float h = texture.getHeight() * scale * 0.5f;
 
-        if (flip){
-            batch.draw(texture, x + w, y, -w, h);
-        } else {
-            batch.draw(texture, x, y, w, h);
-        }
+        float pivotX = w / 2f;
+        float pivotY = h / 2f;
+
+        float drawX = x - pivotX;
+        float drawY = y - pivotY;
+
+        batch.draw(texture, drawX, drawY, pivotX, pivotY, w, h, 1, 1, 0, 0, 0, texture.getWidth(), texture.getHeight(), flip, false);
     }
 
-    private void veNhanVatUI(Batch batch, Texture texture, float x, float y, float scale, boolean flip) {
+    private void veNhanVatUI(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
 
         if (texture == null) return;
 
-        float w = texture.getWidth() / 2f * scale;
-        float h = texture.getHeight() / 2f * scale;
+        float w = texture.getWidth() * scale * 0.5f;
+        float h = texture.getHeight() * scale * 0.5f;
 
-        if (flip) {
-            batch.draw(texture, x + w, y, -w, h);
-        } else {
-            batch.draw(texture, x, y, w, h);
-        }
+        float pivotX = w / 2f;
+        float pivotY = h / 2f;
+
+        float drawX = x - pivotX;
+        float drawY = y - pivotY;
+
+        batch.draw(texture, drawX, drawY, pivotX, pivotY, w, h, 1, 1, 0, 0, 0, texture.getWidth(), texture.getHeight(), flip, false);
     }
 
     public void vePreview(Batch batch, float x, float y, float scaleUI) {
@@ -206,8 +210,11 @@ public class Tao_Nhan_Vat {
             thanScale = offsetAo.scale * scaleUI;
         }
 
+        float dauX = 2f;
+        float dauY = 42f;
+
         veNhanVatUI(batch, veChan, x + chanX, y + chanY, chanScale, flip);
-        veNhanVatUI(batch, veThan, x + thanX, y + thanY, thanScale, flip);
-        veNhanVatUI(batch, veDau, x, y, scaleUI, flip);
+        veNhanVatUI(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
+        veNhanVatUI(batch, veDau, x + dauX, y + + hoatAnhThat + dauY, scaleUI, flip);
     }
 }

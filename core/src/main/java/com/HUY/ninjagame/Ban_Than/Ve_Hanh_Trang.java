@@ -79,6 +79,8 @@ public class Ve_Hanh_Trang {
 
         addItem(Item_Test.ao_9x);
         addItem(Item_Test.quan_9x);
+        addItem(Item_Test.ao_0x);
+        addItem(Item_Test.quan_0x);
 
         hudItem = new HUD_Item();
     }
@@ -227,7 +229,7 @@ public class Ve_Hanh_Trang {
 
                 Item item = items[row][col];
                 if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 20, slot.height - 20);
+                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 20, slot.height - 25);
                 }
             }
         }
