@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
-import com.HUY.ninjagame.Trang_Bi.Offset_Set0x;
+import com.HUY.ninjagame.Item.Item;
+import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -8,7 +9,6 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 public class Tao_Nhan_Vat {
     private Di_Chuyen diChuyen;
     private Trang_Phuc trangPhuc;
-    private Offset_Set0x offsetSet;
 
     private int frame = 0;
     private float timeDoiFrame = 0;
@@ -17,11 +17,13 @@ public class Tao_Nhan_Vat {
     private float hoatAnhDungIm = -1;
     private float hoatAnhThat;
 
-    public Tao_Nhan_Vat(Di_Chuyen diChuyen, Set_Do setDo){
+    private Item aoDangMac;
+    private Item quanDangMac;
+
+    public Tao_Nhan_Vat(Di_Chuyen diChuyen){
         this.diChuyen = diChuyen;
-        Du_Lieu_Trang_Phuc duLieuTrangPhuc = new Quan_Ly_Trang_Phuc().get(setDo);
-        this.trangPhuc = duLieuTrangPhuc.trangPhuc;
-        this.offsetSet = duLieuTrangPhuc.offsetSet0x;
+
+        this.trangPhuc = new Trang_Phuc();
     }
 
     public void capNhat(float delta){
@@ -41,10 +43,28 @@ public class Tao_Nhan_Vat {
         }
     }
 
+    public void macItem(Item item){
+
+        if(item.getLoaiTrangBi() == LoaiTrangBi.AO){
+
+            if(aoDangMac == item) return;
+
+            aoDangMac = item;
+            trangPhuc.thayAo(item.getPathTrangPhuc());
+        }
+
+        if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
+
+            if(quanDangMac == item) return;
+
+            quanDangMac = item;
+            trangPhuc.thayQuan(item.getPathTrangPhuc());
+        }
+    }
+
     public void ve(Batch batch){
         TRANGTHAI trangthai = diChuyen.getTrangthai();
         boolean flip = diChuyen.getDangLat();
-        Offset_Trang_Phuc offsetTrangPhuc = offsetSet.getOffset(trangthai, flip);
 
         float x = diChuyen.getX();
         float y = diChuyen.getY();
@@ -85,9 +105,42 @@ public class Tao_Nhan_Vat {
                 hoatAnhThat = 0;
                 break;
         }
-        veNhanVat(batch, veChan, x + offsetTrangPhuc.offsetChanX, y + offsetTrangPhuc.offsetChanY, offsetTrangPhuc.scaleChan, flip);
-        veNhanVat(batch, veThan, x + offsetTrangPhuc.offsetThanX, y + offsetTrangPhuc.offsetThanY + hoatAnhThat, offsetTrangPhuc.scaleThan, flip);
-        veNhanVat(batch, veDau, x + offsetTrangPhuc.offsetDauX, y + offsetTrangPhuc.offsetDauY + hoatAnhThat, offsetTrangPhuc.scaleDau, flip);
+
+        Offset_Trang_Phuc offsetAo = null;
+        Offset_Trang_Phuc offsetQuan = null;
+
+        if (aoDangMac != null)
+            offsetAo = aoDangMac.getOffset(trangthai);
+
+        if (quanDangMac != null)
+            offsetQuan = quanDangMac.getOffset(trangthai);
+
+        float chanX = 0;
+        float chanY = 0;
+        float chanScale = 1;
+
+        float thanX = 0;
+        float thanY = 0;
+        float thanScale = 1;
+
+        if(offsetQuan != null){
+            chanX = offsetQuan.offsetX;
+            chanY = offsetQuan.offsetY;
+            chanScale = offsetQuan.scale;
+        }
+
+        if(offsetAo != null){
+            thanX = offsetAo.offsetX;
+            thanY = offsetAo.offsetY;
+            thanScale = offsetAo.scale;
+        }
+
+        float dauX = -3.5f;
+        float dauY = 29;
+
+        veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
+        veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
+        veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY,1, flip);
     }
     public void veNhanVat(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
         if (texture == null) return;
@@ -117,20 +170,44 @@ public class Tao_Nhan_Vat {
     }
 
     public void vePreview(Batch batch, float x, float y, float scaleUI) {
-        TRANGTHAI trangthai = TRANGTHAI.DUNG_YEN;
-        boolean flip = false;
-        float hoatAnh = hoatAnhDungIm;
 
-        Offset_Trang_Phuc offsetTrangPhuc = offsetSet.getOffset(trangthai, flip);
+        boolean flip = false;
 
         Texture veDau = trangPhuc.dauDungIm;
         Texture veThan = trangPhuc.thanDungIm;
         Texture veChan = trangPhuc.chanDungIm;
 
-        veNhanVatUI(batch, veChan, x + offsetTrangPhuc.offsetChanX * scaleUI, y + offsetTrangPhuc.offsetChanY * scaleUI, offsetTrangPhuc.scaleChan * scaleUI, flip);
+        Offset_Trang_Phuc offsetAo = null;
+        Offset_Trang_Phuc offsetQuan = null;
 
-        veNhanVatUI(batch, veThan, x + offsetTrangPhuc.offsetThanX * scaleUI, (y + offsetTrangPhuc.offsetThanY + hoatAnh) * scaleUI, offsetTrangPhuc.scaleThan * scaleUI, flip);
+        if (aoDangMac != null)
+            offsetAo = aoDangMac.getOffset(TRANGTHAI.DUNG_YEN);
 
-        veNhanVatUI(batch, veDau, x + offsetTrangPhuc.offsetDauX * scaleUI, (y + offsetTrangPhuc.offsetDauY + hoatAnh) * scaleUI, offsetTrangPhuc.scaleDau * scaleUI, flip);
+        if (quanDangMac != null)
+            offsetQuan = quanDangMac.getOffset(TRANGTHAI.DUNG_YEN);
+
+        float chanX = 0;
+        float chanY = 0;
+        float chanScale = 1;
+
+        float thanX = 0;
+        float thanY = 0;
+        float thanScale = 1;
+
+        if(offsetQuan != null){
+            chanX = offsetQuan.offsetX * scaleUI;
+            chanY = offsetQuan.offsetY * scaleUI;
+            chanScale = offsetQuan.scale * scaleUI;
+        }
+
+        if(offsetAo != null){
+            thanX = offsetAo.offsetX * scaleUI;
+            thanY = offsetAo.offsetY * scaleUI;
+            thanScale = offsetAo.scale * scaleUI;
+        }
+
+        veNhanVatUI(batch, veChan, x + chanX, y + chanY, chanScale, flip);
+        veNhanVatUI(batch, veThan, x + thanX, y + thanY, thanScale, flip);
+        veNhanVatUI(batch, veDau, x, y, scaleUI, flip);
     }
 }

@@ -264,6 +264,9 @@ public class Trang_Bi {
 
                     Item oldItem = items[row][col];
                     items[row][col] = item;
+
+                    nhanVat.macItem(item);
+
                     return oldItem;
                 }
             }
@@ -273,6 +276,9 @@ public class Trang_Bi {
             if(phuKienTypes[i] == item.getLoaiTrangBi()){
                 Item old = itemsPhuKien[i];
                 itemsPhuKien[i] = item;
+
+                nhanVat.macItem(item);
+
                 return old;
             }
         }

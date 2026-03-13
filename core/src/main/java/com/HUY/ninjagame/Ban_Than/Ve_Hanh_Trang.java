@@ -76,7 +76,9 @@ public class Ve_Hanh_Trang {
         }
 
         items = new Item[ROWS][COLS];
-        items[0][0] = Item_Test.ao_9x;
+
+        addItem(Item_Test.ao_9x);
+        addItem(Item_Test.quan_9x);
 
         hudItem = new HUD_Item();
     }

@@ -2,6 +2,7 @@ package com.HUY.ninjagame.He_thong;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.Khoidong;
 import com.HUY.ninjagame.network.ApiService;
 import com.HUY.ninjagame.network.DTO.UserTraVe;
@@ -18,6 +19,9 @@ public class MainGame extends Game {
 
     @Override
     public void create() {
+
+        Item_Test.load();
+
         setScreen(new Khoidong(this));
     }
 

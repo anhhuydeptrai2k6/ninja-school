@@ -5,11 +5,11 @@ import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
 import com.HUY.ninjagame.He_thong.Thaotac;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Va_Cham;
-import com.HUY.ninjagame.Xu_Ly_Outfit.Set_Do;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -33,7 +33,6 @@ public class Tone implements Screen {
     private QuanLyCamera quanLyCamera;
     private Gioi_Han_Map gioiHanMap;
     private Di_Chuyen diChuyen;
-    private Set_Do setDo;
     private Va_Cham vaCham;
 
     private ArrayList<Vung_Dat> dsDat = new ArrayList<>();
@@ -87,9 +86,9 @@ public class Tone implements Screen {
             dsDat.add(new Vung_Dat(oneWay, Loai_Dat.ONEWAY));
         }
 
-        setDo = Set_Do.SET_0x;
-
-        nhanVat = new Tao_Nhan_Vat(diChuyen, setDo);
+        nhanVat = new Tao_Nhan_Vat(diChuyen);
+        nhanVat.macItem(Item_Test.ao_0x);
+        nhanVat.macItem(Item_Test.quan_0x);
 
         hud = new HUD(game, nhanVat);
 
