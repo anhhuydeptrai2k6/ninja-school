@@ -4,6 +4,7 @@ import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -127,6 +128,11 @@ public class Trang_Bi {
     }
 
     public void xuLyClick() {
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)){
+            daThoat = true;
+        }
+
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 

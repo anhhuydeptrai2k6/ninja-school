@@ -122,6 +122,10 @@ public class Ve_Hanh_Trang {
 
     public void xuLyPhim(){
 
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)){
+            daThoat = true;
+        }
+
         hudItem.xuLyKeo();
 
         if(hudItem.isDangMo()){
