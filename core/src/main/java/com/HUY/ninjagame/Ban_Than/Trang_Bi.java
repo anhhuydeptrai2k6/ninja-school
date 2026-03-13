@@ -206,7 +206,7 @@ public class Trang_Bi {
 
                 Item item = items[row][col];
                 if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 3, slot.y + 3, slot.width - 6, slot.height - 6);
+                    batch.draw(item.getIcon(), slot.x + 6, slot.y + 6, slot.width - 12, slot.height - 12);
                 }
             }
         }
@@ -234,7 +234,7 @@ public class Trang_Bi {
 
             Item item = itemsPhuKien[i];
             if(item != null){
-                batch.draw(item.getIcon(), slot.x + 3, slot.y + 3, slot.width - 6, slot.height - 6);
+                batch.draw(item.getIcon(), slot.x + 6, slot.y + 6, slot.width - 12, slot.height - 12);
             }
         }
 
@@ -249,19 +249,28 @@ public class Trang_Bi {
         font.draw(batch, layout, textX, textY);
     }
 
-    public boolean equipItem(Item item){
+    public Item equipItem(Item item){
 
         for(int row=0; row<ROWS; row++){
             for(int col=0; col<COLS; col++){
 
                 if(trangBiTypes[row][col] == item.getLoaiTrangBi()){
-                    items[row][col] = item;
-                    return true;
-                }
 
+                    Item oldItem = items[row][col];
+                    items[row][col] = item;
+                    return oldItem;
+                }
             }
         }
 
-        return false;
+        for(int i=0;i<phuKien;i++){
+            if(phuKienTypes[i] == item.getLoaiTrangBi()){
+                Item old = itemsPhuKien[i];
+                itemsPhuKien[i] = item;
+                return old;
+            }
+        }
+
+        return item;
     }
 }

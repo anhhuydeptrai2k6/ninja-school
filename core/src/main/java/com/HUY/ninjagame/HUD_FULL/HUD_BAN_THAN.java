@@ -53,8 +53,8 @@ public class HUD_BAN_THAN {
         nutThuong = new Texture("anh_nen/nutvuong_up.png");
         nutSang = new Texture("anh_nen/nutvuong_down.png");
 
-        hanhTrang = new Ve_Hanh_Trang();
         trangBi = new Trang_Bi(nhanVat);
+        hanhTrang = new Ve_Hanh_Trang(trangBi);
 
         nut = new Rectangle[tenNut.length];
 
@@ -182,6 +182,8 @@ public class HUD_BAN_THAN {
         xuLyKeo();
 
         if (hienHanhTrang) {
+
+            hanhTrang.xuLyPhim();
             hanhTrang.xuLyClick();
 
             if (hanhTrang.isDaThoat()) {

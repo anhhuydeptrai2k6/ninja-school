@@ -1,7 +1,10 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.HUD_FULL.HUD_Item;
 import com.HUY.ninjagame.Item.Item;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -33,8 +36,13 @@ public class Ve_Hanh_Trang {
     private boolean daThoat = false;
 
     private Item[][] items;
+    private HUD_Item hudItem;
 
-    public Ve_Hanh_Trang() {
+    private Trang_Bi trangBi;
+
+    public Ve_Hanh_Trang(Trang_Bi trangBi) {
+        this.trangBi = trangBi;
+
         hanhTrang = new Texture("ruongdo/hanhtrang.jpg");
         oThuong = new Texture("ruongdo/obinhthuong.png");
         oSang = new Texture("ruongdo/osang.png");
@@ -68,9 +76,15 @@ public class Ve_Hanh_Trang {
         }
 
         items = new Item[ROWS][COLS];
+        items[0][0] = Item_Test.ao_9x;
+
+        hudItem = new HUD_Item();
     }
 
     public void xuLyClick() {
+
+        if (hudItem.isDangMo()) return;
+
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
@@ -99,7 +113,74 @@ public class Ve_Hanh_Trang {
                     if (slots[row][col].contains(mouseX, mouseY)) {
                         selectedRow = row;
                         selectedCol = col;
+                        return;
                     }
+                }
+            }
+        }
+    }
+
+    public void xuLyPhim(){
+
+        hudItem.xuLyKeo();
+
+        if(hudItem.isDangMo()){
+
+            int action = hudItem.xuLyPhim();
+
+            if(action == -1){
+                int mouseX = Gdx.input.getX();
+                int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+                action = hudItem.xuLyClick(mouseX, mouseY);
+            }
+
+            if(action != -1){
+                xuLyAction(action);
+                hudItem.dong();
+            }
+            return;
+        }
+
+        Item item = getSelectedItem();
+
+        if(item != null){
+            if(Gdx.input.isKeyJustPressed(Input.Keys.F1) || Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
+                hudItem.mo();
+            }
+        }
+    }
+
+    private void xuLyAction(int action){
+        Item item = getSelectedItem();
+        if(item == null) return;
+
+        switch(action){
+            case 0:
+
+                Item old = trangBi.equipItem(item);
+
+                if(old != item){
+                    removeSelectedItem();
+                    if(old != null) addItem(old);
+                }
+
+                break;
+
+            case 1:
+                removeSelectedItem();
+                break;
+
+            case 2:
+                break;
+        }
+    }
+
+    public void addItem(Item item){
+        for(int row=0; row<ROWS; row++){
+            for(int col=0; col<COLS; col++){
+                if(items[row][col] == null){
+                    items[row][col] = item;
+                    return;
                 }
             }
         }
@@ -140,10 +221,12 @@ public class Ve_Hanh_Trang {
 
                 Item item = items[row][col];
                 if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 4, slot.y + 4, slot.width - 8, slot.height - 8);
+                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 20, slot.height - 20);
                 }
             }
         }
+
+        hudItem.ve(batch);
     }
 
     public Item getSelectedItem(){
