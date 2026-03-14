@@ -17,6 +17,10 @@ public class Tao_Nhan_Vat {
     private float hoatAnhDungIm = -1;
     private float hoatAnhThat;
 
+    private int dauFrame = 0;
+    private float timeNhun = 0f;
+    private float[] dauOffset = {0f, 2f, 0f, -2f, 0f};
+
     private Item aoDangMac;
     private Item quanDangMac;
 
@@ -29,6 +33,7 @@ public class Tao_Nhan_Vat {
     public void capNhat(float delta){
         timeDoiFrame += delta;
         timeDoiHoatAnh += delta;
+        timeNhun += delta;
 
         if (timeDoiFrame >= 0.1f){
             frame++;
@@ -40,6 +45,14 @@ public class Tao_Nhan_Vat {
             timeDoiHoatAnh = 0;
             if (hoatAnhDungIm == -1) hoatAnhDungIm = 1;
             else hoatAnhDungIm = -1;
+        }
+
+        if(timeNhun >= 0.1f){
+            timeNhun = 0;
+            dauFrame++;
+
+            if(dauFrame >= dauOffset.length)
+                dauFrame = 0;
         }
     }
 
@@ -137,10 +150,16 @@ public class Tao_Nhan_Vat {
 
         float dauX = flip ? -1f : 2f;
         float dauY = 42f;
+        float dauDiChuyen = 0f;
+        if (trangthai == TRANGTHAI.DI_CHUYEN) {
+            dauDiChuyen = dauOffset[dauFrame];
+            dauX = flip ? -6f : 5f;
+            dauY = 40f;
+        }
 
         veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
         veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
-        veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY,1, flip);
+        veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY + dauDiChuyen,1, flip);
     }
     public void veNhanVat(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
         if (texture == null) return;

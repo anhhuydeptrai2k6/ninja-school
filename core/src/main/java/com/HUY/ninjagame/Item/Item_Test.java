@@ -45,7 +45,7 @@ public class Item_Test {
             LoaiTrangBi.AO,
             "nhanvat/nam/set9x/than",
             new Offset_Trang_Phuc(-2f,18f,1f),
-            new Offset_Trang_Phuc(3f,18f,1.1f),
+            new Offset_Trang_Phuc(0f,18f,1.1f),
             new Offset_Trang_Phuc(4.5f,17f,1.2f),
             new Offset_Trang_Phuc(-3f,31f,1.1f)
         );
