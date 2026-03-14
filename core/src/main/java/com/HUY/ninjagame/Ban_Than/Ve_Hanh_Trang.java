@@ -82,12 +82,10 @@ public class Ve_Hanh_Trang {
         addItem(Item_Test.ao_0x);
         addItem(Item_Test.quan_0x);
 
-        hudItem = new HUD_Item();
+        hudItem = new HUD_Item(new String[]{"Sử dụng", "Bỏ ra đất", "Sắp xếp"});
     }
 
     public void xuLyClick() {
-
-        if (hudItem.isDangMo()) return;
 
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
@@ -109,6 +107,8 @@ public class Ve_Hanh_Trang {
             bamThoat = false;
             thoat = -1;
         }
+
+        if (hudItem.isDangMo()) return;
 
         if (Gdx.input.justTouched()) {
             for (int row = 0; row < ROWS; row++) {
@@ -168,8 +168,8 @@ public class Ve_Hanh_Trang {
                 Item old = trangBi.equipItem(item);
 
                 if(old != item){
-                    removeSelectedItem();
                     if(old != null) addItem(old);
+                    removeSelectedItem();
                 }
 
                 break;
@@ -229,7 +229,7 @@ public class Ve_Hanh_Trang {
 
                 Item item = items[row][col];
                 if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 20, slot.height - 25);
+                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 25, slot.height - 25);
                 }
             }
         }

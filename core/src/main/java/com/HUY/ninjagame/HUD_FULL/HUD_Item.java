@@ -15,7 +15,7 @@ public class HUD_Item {
 
     private Rectangle[] nut;
 
-    private String[] tenNut = {"Sử dụng", "Bỏ ra đất", "Sắp xếp"};
+    private String[] tenNut;
 
     private int nutDuocChon = 0;
 
@@ -29,7 +29,10 @@ public class HUD_Item {
     private boolean dangKeo = false;
     private float xBanDau;
 
-    public HUD_Item() {
+    public HUD_Item(String[] tenNut) {
+
+        this.tenNut = tenNut;
+
         layout = new GlyphLayout();
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
@@ -37,7 +40,12 @@ public class HUD_Item {
 
         parameter.size = 14;
         parameter.color = Color.GOLD;
-        parameter.characters = "Sử dụng Bỏ ra đất Sắp xếp";
+
+        String chars = "";
+        for(String s : tenNut){
+            chars += s + " ";
+        }
+        parameter.characters = chars;
 
         font = generator.generateFont(parameter);
         generator.dispose();
@@ -50,8 +58,8 @@ public class HUD_Item {
         float w = 110;
         float h = 110;
         float khoangCach = 8;
-        float tongChieuDai = tenNut.length * w + (tenNut.length - 1) * khoangCach;
-        float x = (Gdx.graphics.getWidth() - tongChieuDai) / 2f;
+        float tong = tenNut.length * w + (tenNut.length - 1) * khoangCach;
+        float x = (Gdx.graphics.getWidth() - tong) / 2f;
         float y = 0;
 
         for (int i = 0; i < nut.length; i++){
@@ -95,7 +103,7 @@ public class HUD_Item {
     }
 
     public int xuLyClick(float x, float y){
-        if (!dangMo || Gdx.input.justTouched()) return -1;
+        if (!dangMo || !Gdx.input.justTouched()) return -1;
 
         for (int i = 0; i < nut.length; i++){
             if (x >= nut[i].x + offsetX && x <= nut[i].x + nut[i].width + offsetX && y >= nut[i].y && y <= nut[i].y + nut[i].height){

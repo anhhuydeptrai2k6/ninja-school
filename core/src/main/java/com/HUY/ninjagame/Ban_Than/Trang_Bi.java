@@ -1,6 +1,8 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.HUD_FULL.HUD_Item;
 import com.HUY.ninjagame.Item.Item;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
@@ -48,12 +50,16 @@ public class Trang_Bi {
     private Item[][] items;
     private Item[] itemsPhuKien;
 
+    private HUD_Item hudItem;
+    private Ve_Hanh_Trang hanhTrang;
+
     private Tao_Nhan_Vat nhanVat;
 
 
-    public Trang_Bi(Tao_Nhan_Vat nhanVat) {
+    public Trang_Bi(Tao_Nhan_Vat nhanVat, Ve_Hanh_Trang hanhTrang) {
 
         this.nhanVat = nhanVat;
+        this.hanhTrang = hanhTrang;
 
         trangBi = new Texture("tinhnang/trangbi.png");
         oThuong = new Texture("tinhnang/oden_up.png");
@@ -125,13 +131,11 @@ public class Trang_Bi {
 
         items = new Item[ROWS][COLS];
         itemsPhuKien = new Item[phuKien];
+
+        hudItem = new HUD_Item(new String[]{"Cất vào \nhành trang"});
     }
 
     public void xuLyClick() {
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)){
-            daThoat = true;
-        }
 
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
@@ -154,22 +158,92 @@ public class Trang_Bi {
             thoat = -1;
         }
 
+        if (hudItem.isDangMo()) return;
+
         if (Gdx.input.justTouched()) {
+
             for (int row = 0; row < ROWS; row++) {
                 for (int col = 0; col < COLS; col++) {
 
                     if (slots[row][col].contains(mouseX, mouseY)) {
                         selectedRow = row;
                         selectedCol = col;
+                        return;
                     }
                 }
             }
+
             for (int i = 0; i < phuKien; i++) {
                 if (slotPhuKien[i].contains(mouseX, mouseY)) {
                     selectedRow = -2;
                     selectedCol = i;
+                    return;
                 }
             }
+        }
+    }
+
+    public void xuLyPhim(){
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)){
+            daThoat = true;
+        }
+
+        hudItem.xuLyKeo();
+
+        if(hudItem.isDangMo()){
+
+            int action = hudItem.xuLyPhim();
+
+            if(action == -1){
+                int mouseX = Gdx.input.getX();
+                int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+                action = hudItem.xuLyClick(mouseX, mouseY);
+            }
+
+            if(action != -1){
+                xuLyAction(action);
+                hudItem.dong();
+            }
+            return;
+        }
+
+        Item item = getSelectedItem();
+
+        if(item != null){
+            if(Gdx.input.isKeyJustPressed(Input.Keys.F1) || Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
+                hudItem.mo();
+            }
+        }
+    }
+
+    private void xuLyAction(int action){
+
+        Item item = getSelectedItem();
+        if(item == null) return;
+
+        if(action == 0){
+
+            LoaiTrangBi loaiTrangBi = null;
+
+            if(selectedRow >=0){
+                loaiTrangBi = trangBiTypes[selectedRow][selectedCol];
+                items[selectedRow][selectedCol] = null;
+            }
+            else if(selectedRow == -2){
+                loaiTrangBi = phuKienTypes[selectedCol];
+                itemsPhuKien[selectedCol] = null;
+            }
+
+            if(loaiTrangBi == LoaiTrangBi.AO){
+                nhanVat.macItem(Item_Test.ao_0x);
+            }
+
+            if(loaiTrangBi == LoaiTrangBi.QUAN){
+                nhanVat.macItem(Item_Test.quan_0x);
+            }
+
+            hanhTrang.addItem(item);
         }
     }
 
@@ -179,6 +253,19 @@ public class Trang_Bi {
             return true;
         }
         return false;
+    }
+
+    public Item getSelectedItem(){
+
+        if(selectedRow >=0){
+            return items[selectedRow][selectedCol];
+        }
+
+        if(selectedRow == -2){
+            return itemsPhuKien[selectedCol];
+        }
+
+        return null;
     }
 
     public void ve(Batch batch) {
@@ -212,7 +299,7 @@ public class Trang_Bi {
 
                 Item item = items[row][col];
                 if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 6, slot.y + 6, slot.width - 12, slot.height - 17);
+                    batch.draw(item.getIcon(), slot.x + 8, slot.y + 8, slot.width - 18, slot.height - 18);
                 }
             }
         }
@@ -240,7 +327,7 @@ public class Trang_Bi {
 
             Item item = itemsPhuKien[i];
             if(item != null){
-                batch.draw(item.getIcon(), slot.x + 6, slot.y + 6, slot.width - 12, slot.height - 17);
+                batch.draw(item.getIcon(), slot.x + 8, slot.y + 8, slot.width - 18, slot.height - 18);
             }
         }
 
@@ -253,6 +340,8 @@ public class Trang_Bi {
         float textY = nutThoat.y + (nutThoat.height + layout.height) / 2f;
 
         font.draw(batch, layout, textX, textY);
+
+        hudItem.ve(batch);
     }
 
     public Item equipItem(Item item){
@@ -284,5 +373,9 @@ public class Trang_Bi {
         }
 
         return item;
+    }
+
+    public void setHanhTrang(Ve_Hanh_Trang hanhTrang){
+        this.hanhTrang = hanhTrang;
     }
 }
