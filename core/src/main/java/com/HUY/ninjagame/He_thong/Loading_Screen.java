@@ -51,6 +51,10 @@ public class Loading_Screen implements Screen {
         game.assetManager.load("map/langtone/tone_One_Way.png", Texture.class);
         game.assetManager.load("map/langtone/tone_Background_SauNV.png", Texture.class);
         game.assetManager.load("map/langtone/tone_Background_TruocNV.png", Texture.class);
+
+        game.assetManager.load("map/vach_ichidai/vach_ichidai_Dat_Cung.png", Texture.class);
+        game.assetManager.load("map/vach_ichidai/vach_ichidai_One_Way.png", Texture.class);
+        game.assetManager.load("map/vach_ichidai/vach_ichidai.png", Texture.class);
     }
 
     @Override
