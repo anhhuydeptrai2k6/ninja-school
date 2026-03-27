@@ -31,7 +31,9 @@ public class BackGround {
         if (I == 1){
             renderer.begin(ShapeRenderer.ShapeType.Filled);
             renderer.setColor(0/255f, 200/255f, 240/255f, 1f);
-            renderer.rect(0, 150, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            float rectX = camera.position.x - Gdx.graphics.getWidth() / 2f;
+            float rectY = camera.position.y - Gdx.graphics.getHeight() / 2f + 150;
+            renderer.rect(rectX, rectY, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
             renderer.end();
 
             a1 -= 10 * delta;
@@ -45,17 +47,39 @@ public class BackGround {
             if (a4 <= -204) a4 += 204;
 
             batch.begin();
-            for ( int i = 0; i <= (mapW / may.getWidth()) + 3; i++){
-                batch.draw(may, a1 + i * 180, 200, 180, 120 );
+            // Vẽ may
+            float left = camera.position.x - Gdx.graphics.getWidth() / 2f;
+            float right = camera.position.x + Gdx.graphics.getWidth() / 2f;
+            float tileWidth = 180;
+            float startX = left - ((left - a1) % tileWidth);
+            if (startX > left) startX -= tileWidth;
+            float worldY = camera.position.y + (200 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(may, x, worldY, tileWidth, 120);
             }
-            for ( int i = 0; i <= (mapW / nui.getWidth()) + 3; i++){
-                batch.draw(nui, a2 + i * 204, 160, 204, 100 );
+            // Vẽ nui
+            tileWidth = 204;
+            startX = left - ((left - a2) % tileWidth);
+            if (startX > left) startX -= tileWidth;
+            worldY = camera.position.y + (160 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(nui, x, worldY, tileWidth, 100);
             }
-            for ( int i = 0; i <= (mapW / ruong.getWidth()) + 3; i++){
-                batch.draw(ruong, a3 + i * 204, 100, 204, 90 );
+            // Vẽ ruong
+            tileWidth = 204;
+            startX = left - ((left - a3) % tileWidth);
+            if (startX > left) startX -= tileWidth;
+            worldY = camera.position.y + (100 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(ruong, x, worldY, tileWidth, 90);
             }
-            for (int i = 0; i <= (mapW / cay.getWidth()) + 3; i++){
-                batch.draw(cay, a4 + i *204 , 0, 204, 120);
+            // Vẽ cay
+            tileWidth = 204;
+            startX = left - ((left - a4) % tileWidth);
+            if (startX > left) startX -= tileWidth;
+            worldY = camera.position.y + (0 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(cay, x, worldY, tileWidth, 120);
             }
             batch.end();
         }
@@ -63,24 +87,45 @@ public class BackGround {
         if (I == 2){
             renderer.begin(ShapeRenderer.ShapeType.Filled);
             renderer.setColor(93/255f, 175/255f, 239/255f, 1f);
-            renderer.rect(0, 150, 11328 / 2f, 1536 / 2f);
+            float rectX = camera.position.x - Gdx.graphics.getWidth() / 2f;
+            float rectY = camera.position.y - Gdx.graphics.getHeight() / 2f + 150;
+            renderer.rect(rectX, rectY, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
             renderer.end();
 
             batch.begin();
-            for (int i = 0; i <= (mapW / nuiTuyetCao.getWidth()) + 3; i++){
-                batch.draw(nuiTuyetCao, i * 130, 330, 130, 140);
+            float left = camera.position.x - Gdx.graphics.getWidth() / 2f;
+            float right = camera.position.x + Gdx.graphics.getWidth() / 2f;
+            // nuiTuyetCao
+            float tileWidth = 130;
+            float startX = left - (left % tileWidth);
+            float worldY = camera.position.y + (330 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(nuiTuyetCao, x, worldY, tileWidth, 140);
             }
-            for (int i = 0; i <= (mapW / nhieuNha.getWidth()) + 3; i++){
-                batch.draw(nhieuNha, i * 385, 300, 385, 65);
+            // nhieuNha
+            tileWidth = 385;
+            startX = left - (left % tileWidth);
+            worldY = camera.position.y + (300 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(nhieuNha, x, worldY, tileWidth, 65);
             }
-            for (int i = 0; i <= (mapW / buiCayTo.getWidth()) + 3; i++){
-                batch.draw(buiCayTo, i * 50, 240, 50, 60);
+            // buiCayTo
+            tileWidth = 50;
+            startX = left - (left % tileWidth);
+            worldY = camera.position.y + (240 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(buiCayTo, x, worldY, tileWidth, 60);
             }
-            for (int i = 0; i <= (mapW / buiCayNho.getWidth()) + 3; i++){
-                batch.draw(buiCayNho, i * 50, 120, 50, 120);
+            // buiCayNho (2 hàng)
+            tileWidth = 50;
+            startX = left - (left % tileWidth);
+            worldY = camera.position.y + (120 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(buiCayNho, x, worldY, tileWidth, 120);
             }
-            for (int i = 0; i <= (mapW / buiCayNho.getWidth()) + 3; i++){
-                batch.draw(buiCayNho, i * 50, 0, 50, 120);
+            worldY = camera.position.y + (0 - Gdx.graphics.getHeight() / 2f);
+            for (float x = startX; x < right; x += tileWidth) {
+                batch.draw(buiCayNho, x, worldY, tileWidth, 120);
             }
             batch.end();
         }
