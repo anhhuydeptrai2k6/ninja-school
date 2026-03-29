@@ -7,7 +7,7 @@ import com.badlogic.gdx.math.Rectangle;
 public class Va_Cham {
     public void Va_Cham_Tren(Di_Chuyen nhanvat, Rectangle dat){
         Rectangle nhanVat = nhanvat.getRectNhanVat();
-        if (nhanvat.getvY() <= 0 && nhanVat.getY() >= dat.y + dat.height - 8 && nhanVat.getY() <= dat.y + dat.height && nhanVat.overlaps(dat)){
+        if (nhanvat.getvY() <= 0 && nhanVat.getY() >= dat.y + dat.height - 5 && nhanVat.getY() <= dat.y + dat.height && nhanVat.overlaps(dat)){
             nhanvat.setY(dat.y + dat.height);
             nhanvat.setvY(0);
             nhanvat.setDangDungDat(true);
@@ -16,7 +16,7 @@ public class Va_Cham {
     }
     public void Va_Cham_Duoi(Di_Chuyen nhanvat, Rectangle dat){
         Rectangle nhanVat = nhanvat.getRectNhanVat();
-        if (nhanvat.getvY() > 0 && nhanVat.y + nhanVat.height < dat.y + 8 && nhanVat.y + nhanVat.height >= dat.y - 8 && nhanVat.overlaps(dat)){
+        if (nhanvat.getvY() > 0 && nhanVat.y + nhanVat.height < dat.y + 5 && nhanVat.y + nhanVat.height >= dat.y - 5 && nhanVat.overlaps(dat)){
             nhanvat.setY(dat.y - nhanVat.height);
             nhanvat.setvY(0);
         }
@@ -38,11 +38,7 @@ public class Va_Cham {
 
         float matDat = dat.y + dat.height;
 
-        if (nhanvat.getvY() <= 0
-            && yHienTai >= matDat
-            && nhanVat.y <= matDat
-            && nhanVat.x + nhanVat.width > dat.x + 5
-            && nhanVat.x < dat.x + dat.width - 5){
+        if (nhanvat.getvY() <= 0 && yHienTai >= matDat && nhanVat.y <= matDat && nhanVat.x + nhanVat.width > dat.x + 5 && nhanVat.x < dat.x + dat.width - 5){
 
             nhanvat.setY(matDat);
             nhanvat.setvY(0);

@@ -16,7 +16,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.ScreenUtils;
 
@@ -98,7 +97,7 @@ public class ChonNhanVat implements Screen {
             for (int i = 0; i< chonnhanvat.length; i++){
                 if (chonnhanvat[i].contains(mouseX, mouseY)){
                     nhanvatchon = i;
-                    if (i == 0) game.setScreen(new Loading_Screen(game, new Vach_Ichidai(game)));
+                    if (i == 0) game.setScreen(new Loading_Screen(game, new Tone(game)));
                     break;
                 }else nhanvatchon = -1;
 

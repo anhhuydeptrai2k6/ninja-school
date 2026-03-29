@@ -15,8 +15,9 @@ public class Gioi_Han_Map {
     public void setGioiHan(Di_Chuyen nhanVat){
         float x = nhanVat.getX();
         float y = nhanVat.getY();
-        float w = 84f / 2f;
-        float h = 160f / 2f;
+
+        float w = nhanVat.getRectNhanVat().width;
+        float h = nhanVat.getRectNhanVat().height;
 
         x = MathUtils.clamp(x, 0, mapW - w);
         y = MathUtils.clamp(y, 0, mapH - h);

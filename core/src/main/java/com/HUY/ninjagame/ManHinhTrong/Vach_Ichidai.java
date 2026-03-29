@@ -1,13 +1,17 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.QuanLyCamera;
 import com.HUY.ninjagame.He_thong.Thaotac;
+import com.HUY.ninjagame.He_thong.Chuyen_Map;
+import com.HUY.ninjagame.He_thong.Loading_Screen;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Va_Cham;
 import com.badlogic.gdx.Gdx;
@@ -40,6 +44,9 @@ public class Vach_Ichidai implements Screen {
     private Texture ichidai;
     private BackGround backGround;
 
+    private ArrayList<Chuyen_Map> dsCong = new ArrayList<>();
+    private boolean dangChuyenMap = false;
+
     private float mapW;
     private float mapH;
 
@@ -49,7 +56,10 @@ public class Vach_Ichidai implements Screen {
 
     public Vach_Ichidai(MainGame game) {
         this.game = game;
-        this.duLieuNguoiChoi = new DuLieuNguoiChoi();
+        this.duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
+        if (this.duLieuNguoiChoi == null) {
+            this.duLieuNguoiChoi = new DuLieuNguoiChoi();
+        }
     }
 
     @Override
@@ -73,13 +83,23 @@ public class Vach_Ichidai implements Screen {
 
         vaCham = new Va_Cham();
 
+        Rectangle cua = new Rectangle(1344, 240, 1, 96);
+
         dsDat = new ArrayList<>();
         for (Rectangle datCung : Lay_Vung_Dat.getRectangle("map/vach_ichidai/vach_ichidai_Dat_Cung.png")){
+
+            if (cua.contains(datCung.x + datCung.width / 2, datCung.y)){
+                continue;
+            }
+
             dsDat.add(new Vung_Dat(datCung, Loai_Dat.DATCUNG));
         }
         for (Rectangle oneWay : Lay_Vung_Dat.getRectangle("map/vach_ichidai/vach_ichidai_One_Way.png")){
             dsDat.add(new Vung_Dat(oneWay, Loai_Dat.ONEWAY));
         }
+
+        dsCong.clear();
+        dsCong.add(new Chuyen_Map(cua, new Tone(game), 4, 384));
 
         nhanVat = new Tao_Nhan_Vat(diChuyen);
         nhanVat.macItem(Item_Test.ao_0x);
@@ -105,6 +125,15 @@ public class Vach_Ichidai implements Screen {
             vaCham.Xet_Va_Cham(diChuyen, dat);
         }
 
+        Rectangle hitboxNV = new Rectangle(diChuyen.getX(), diChuyen.getY(), 32, 48);
+
+        for(Chuyen_Map cong : dsCong){
+            if(hitboxNV.overlaps(cong.vungChuyenMap)){
+                chuyenMap(cong);
+                break;
+            }
+        }
+
         batch.setProjectionMatrix(camera.combined);
 
         backGround.veBackground(batch, camera, 2, delta, ichidai.getWidth());
@@ -115,6 +144,19 @@ public class Vach_Ichidai implements Screen {
         batch.end();
 
         hud.ve();
+    }
+
+    private void chuyenMap(Chuyen_Map cong){
+        if(dangChuyenMap) return;
+
+        if(diChuyen.getTrangthai() == TRANGTHAI.DUNG_YEN) return;
+
+        dangChuyenMap = true;
+
+        duLieuNguoiChoi.setX(cong.spawnX);
+        duLieuNguoiChoi.setY(cong.spawnY);
+
+        game.setScreen(new Loading_Screen(game, cong.mapTiepTheo));
     }
 
     @Override
