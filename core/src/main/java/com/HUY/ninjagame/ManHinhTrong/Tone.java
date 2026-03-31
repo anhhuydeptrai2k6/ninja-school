@@ -4,6 +4,7 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.*;
+import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
@@ -102,9 +103,22 @@ public class Tone implements Screen {
         dsCong.clear();
         dsCong.add(new Chuyen_Map(cua, new Vach_Ichidai(game), 1314, 240));
 
-        nhanVat = new Tao_Nhan_Vat(diChuyen);
-        nhanVat.macItem(Item_Test.ao_0x);
-        nhanVat.macItem(Item_Test.quan_0x);
+        nhanVat = DuLieuHeThong.getNhanVat();
+        if (nhanVat == null) {
+            nhanVat = new Tao_Nhan_Vat(diChuyen);
+            DuLieuHeThong.setNhanVat(nhanVat);
+        } else {
+            nhanVat.setDiChuyen(diChuyen);
+        }
+
+        if (duLieuNguoiChoi.getAoId() != null) {
+            Item ao = Item_Test.getItem(duLieuNguoiChoi.getAoId());
+            if (ao != null) nhanVat.macItem(ao);
+        }
+        if (duLieuNguoiChoi.getQuanId() != null) {
+            Item quan = Item_Test.getItem(duLieuNguoiChoi.getQuanId());
+            if (quan != null) nhanVat.macItem(quan);
+        }
 
         hud = new HUD(game, nhanVat);
 

@@ -1,6 +1,8 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.Item.Item;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
 import com.badlogic.gdx.graphics.Texture;
@@ -28,6 +30,34 @@ public class Tao_Nhan_Vat {
         this.diChuyen = diChuyen;
 
         this.trangPhuc = new Trang_Phuc();
+
+        // Equip default outfit to prevent rendering errors (without saving to DuLieuNguoiChoi)
+        equipItemWithoutSaving(Item_Test.ao_0x);
+        equipItemWithoutSaving(Item_Test.quan_0x);
+    }
+
+    public void setDiChuyen(Di_Chuyen diChuyen) {
+        this.diChuyen = diChuyen;
+    }
+
+    // Equip item without saving to persistent data (for default/internal use)
+    private void equipItemWithoutSaving(Item item){
+
+        if(item.getLoaiTrangBi() == LoaiTrangBi.AO){
+
+            if(aoDangMac == item) return;
+
+            aoDangMac = item;
+            trangPhuc.thayAo(item.getPathTrangPhuc());
+        }
+
+        if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
+
+            if(quanDangMac == item) return;
+
+            quanDangMac = item;
+            trangPhuc.thayQuan(item.getPathTrangPhuc());
+        }
     }
 
     public void capNhat(float delta){
@@ -64,6 +94,7 @@ public class Tao_Nhan_Vat {
 
             aoDangMac = item;
             trangPhuc.thayAo(item.getPathTrangPhuc());
+            DuLieuHeThong.getDuLieuNguoiChoi().setAoId(item.getId());
         }
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
@@ -72,6 +103,7 @@ public class Tao_Nhan_Vat {
 
             quanDangMac = item;
             trangPhuc.thayQuan(item.getPathTrangPhuc());
+            DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(item.getId());
         }
     }
 
@@ -234,6 +266,6 @@ public class Tao_Nhan_Vat {
 
         veNhanVatUI(batch, veChan, x + chanX, y + chanY, chanScale, flip);
         veNhanVatUI(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
-        veNhanVatUI(batch, veDau, x + dauX, y + + hoatAnhThat + dauY, scaleUI, flip);
+        veNhanVatUI(batch, veDau, x + dauX, y + hoatAnhThat + dauY, scaleUI, flip);
     }
 }

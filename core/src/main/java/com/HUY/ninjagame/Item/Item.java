@@ -55,4 +55,8 @@ public class Item {
     public String getPathTrangPhuc() {
         return pathTrangPhuc;
     }
+
+    public String getId() {
+        return id;
+    }
 }

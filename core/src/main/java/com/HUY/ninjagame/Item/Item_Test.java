@@ -4,6 +4,8 @@ import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Offset_Trang_Phuc;
 import com.badlogic.gdx.graphics.Texture;
 
+import java.util.HashMap;
+
 public class Item_Test {
 
     public static Item ao_0x;
@@ -11,6 +13,8 @@ public class Item_Test {
 
     public static Item ao_9x;
     public static Item quan_9x;
+
+    public static HashMap<String, Item> items = new HashMap<>();
 
     public static void load(){
 
@@ -61,5 +65,14 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f)
         );
+
+        items.put(ao_0x.getId(), ao_0x);
+        items.put(quan_0x.getId(), quan_0x);
+        items.put(ao_9x.getId(), ao_9x);
+        items.put(quan_9x.getId(), quan_9x);
+    }
+
+    public static Item getItem(String id) {
+        return items.get(id);
     }
 }

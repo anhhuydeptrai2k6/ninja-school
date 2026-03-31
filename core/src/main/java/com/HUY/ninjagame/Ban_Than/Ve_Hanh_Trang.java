@@ -194,6 +194,17 @@ public class Ve_Hanh_Trang {
         }
     }
 
+    public void removeItem(Item item){
+        for(int row=0; row<ROWS; row++){
+            for(int col=0; col<COLS; col++){
+                if(items[row][col] == item){
+                    items[row][col] = null;
+                    return;
+                }
+            }
+        }
+    }
+
     public boolean isDaThoat() {
         if (daThoat) {
             daThoat = false;

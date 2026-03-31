@@ -3,11 +3,15 @@ package com.HUY.ninjagame.DuLieu;
 public class DuLieuNguoiChoi {
     private float x;
     private float y;
+    private String aoId;
+    private String quanId;
 
 
     public DuLieuNguoiChoi(){
         this.x = DuLieuHeThong.getUserTraVe().x;
         this.y = DuLieuHeThong.getUserTraVe().y;
+        this.aoId = null;
+        this.quanId = null;
 
         DuLieuHeThong.setDuLieuNguoiChoi(this);
     }
@@ -26,5 +30,21 @@ public class DuLieuNguoiChoi {
 
     public void setY(float y) {
         this.y = y;
+    }
+
+    public String getAoId() {
+        return aoId;
+    }
+
+    public void setAoId(String aoId) {
+        this.aoId = aoId;
+    }
+
+    public String getQuanId() {
+        return quanId;
+    }
+
+    public void setQuanId(String quanId) {
+        this.quanId = quanId;
     }
 }

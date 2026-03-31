@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.HUD_FULL.HUD_Item;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
@@ -133,6 +134,23 @@ public class Trang_Bi {
         itemsPhuKien = new Item[phuKien];
 
         hudItem = new HUD_Item(new String[]{"Cất vào \nhành trang"});
+
+        // Load equipped items
+        String aoId = DuLieuHeThong.getDuLieuNguoiChoi().getAoId();
+        if (aoId != null) {
+            Item ao = Item_Test.getItem(aoId);
+            if (ao != null) {
+                equipItem(ao);
+            }
+        }
+
+        String quanId = DuLieuHeThong.getDuLieuNguoiChoi().getQuanId();
+        if (quanId != null) {
+            Item quan = Item_Test.getItem(quanId);
+            if (quan != null) {
+                equipItem(quan);
+            }
+        }
     }
 
     public void xuLyClick() {
@@ -236,11 +254,15 @@ public class Trang_Bi {
             }
 
             if(loaiTrangBi == LoaiTrangBi.AO){
-                nhanVat.macItem(Item_Test.ao_0x);
+                Item defaultAo = Item_Test.getItem("ao_0x");
+                nhanVat.macItem(defaultAo);
+                DuLieuHeThong.getDuLieuNguoiChoi().setAoId(null);
             }
 
             if(loaiTrangBi == LoaiTrangBi.QUAN){
-                nhanVat.macItem(Item_Test.quan_0x);
+                Item defaultQuan = Item_Test.getItem("quan_0x");
+                nhanVat.macItem(defaultQuan);
+                DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(null);
             }
 
             hanhTrang.addItem(item);
@@ -377,5 +399,23 @@ public class Trang_Bi {
 
     public void setHanhTrang(Ve_Hanh_Trang hanhTrang){
         this.hanhTrang = hanhTrang;
+
+        if (this.hanhTrang != null) {
+            String aoId = DuLieuHeThong.getDuLieuNguoiChoi().getAoId();
+            if (aoId != null) {
+                Item ao = Item_Test.getItem(aoId);
+                if (ao != null) {
+                    hanhTrang.removeItem(ao);
+                }
+            }
+
+            String quanId = DuLieuHeThong.getDuLieuNguoiChoi().getQuanId();
+            if (quanId != null) {
+                Item quan = Item_Test.getItem(quanId);
+                if (quan != null) {
+                    hanhTrang.removeItem(quan);
+                }
+            }
+        }
     }
 }
