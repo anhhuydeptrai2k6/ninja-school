@@ -81,6 +81,7 @@ public class Vach_Ichidai implements Screen {
 
         diChuyen = new Di_Chuyen();
         diChuyen.setToaDoNhanVat(duLieuNguoiChoi.getX(), duLieuNguoiChoi.getY());
+        diChuyen.setDangLat(duLieuNguoiChoi.isDangLat());
 
         vaCham = new Va_Cham();
 

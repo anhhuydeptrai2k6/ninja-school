@@ -5,6 +5,7 @@ public class DuLieuNguoiChoi {
     private float y;
     private String aoId;
     private String quanId;
+    private boolean dangLat;
 
 
     public DuLieuNguoiChoi(){
@@ -12,6 +13,7 @@ public class DuLieuNguoiChoi {
         this.y = DuLieuHeThong.getUserTraVe().y;
         this.aoId = null;
         this.quanId = null;
+        this.dangLat = false;
 
         DuLieuHeThong.setDuLieuNguoiChoi(this);
     }
@@ -46,5 +48,13 @@ public class DuLieuNguoiChoi {
 
     public void setQuanId(String quanId) {
         this.quanId = quanId;
+    }
+
+    public boolean isDangLat() {
+        return dangLat;
+    }
+
+    public void setDangLat(boolean dangLat) {
+        this.dangLat = dangLat;
     }
 }

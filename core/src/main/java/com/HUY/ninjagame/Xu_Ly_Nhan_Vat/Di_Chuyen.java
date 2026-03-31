@@ -31,11 +31,13 @@ public class Di_Chuyen {
         vX = tocDoDiChuyen;
         flipX = false;
         if (dangDungDat) trangthai = TRANGTHAI.DI_CHUYEN;
+        DuLieuHeThong.getDuLieuNguoiChoi().setDangLat(flipX);
     }
     public void Sang_Trai(){
         vX = -tocDoDiChuyen;
         flipX = true;
         if (dangDungDat) trangthai = TRANGTHAI.DI_CHUYEN;
+        DuLieuHeThong.getDuLieuNguoiChoi().setDangLat(flipX);
     }
     public void Nhay(){
         if (dangDungDat && !dangNhay){
@@ -125,5 +127,9 @@ public class Di_Chuyen {
     }
     public Rectangle getRectNhanVat(){
         return new Rectangle(x, y, rong, cao);
+    }
+    public void setDangLat(boolean dangLat){
+        this.flipX = dangLat;
+        DuLieuHeThong.getDuLieuNguoiChoi().setDangLat(dangLat);
     }
 }
