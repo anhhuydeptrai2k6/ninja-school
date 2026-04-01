@@ -34,6 +34,8 @@ public class MainGame extends Game {
             userLuu.x = duLieuNguoiChoi.getX();
             userLuu.y = duLieuNguoiChoi.getY();
             userLuu.username = DuLieuHeThong.getUserTraVe().username;
+            userLuu.mapId = DuLieuNguoiChoi.getMapId();
+            System.out.println(userLuu.mapId);
             ApiService.SaveGame(userLuu);
         }
     }

@@ -78,6 +78,9 @@ public class ApiService {
                 float y = jsonObject.get("y").getAsFloat();
                 userTraVe.y = y;
 
+                String mapId = jsonObject.get("mapId").getAsString();
+                userTraVe.mapId = mapId;
+
                 return userTraVe;
 
             }
@@ -99,6 +102,7 @@ public class ApiService {
             jsonObject.addProperty("username", userTraVe.username);
             jsonObject.addProperty("x", (int) userTraVe.x);
             jsonObject.addProperty("y", (int) userTraVe.y);
+            jsonObject.addProperty("mapId", userTraVe.mapId);
 
             String jsonInput = gson.toJson(jsonObject);
             URL url = new URL(BASE_URL + "/auth/save-game");

@@ -7,5 +7,7 @@ public class UserTraVe {
     public float x;
     public float y;
 
+    public String mapId;
+
 
 }

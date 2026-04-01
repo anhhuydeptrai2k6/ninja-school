@@ -6,6 +6,7 @@ public class DuLieuNguoiChoi {
     private String aoId;
     private String quanId;
     private boolean dangLat;
+    private static String mapId;
 
 
     public DuLieuNguoiChoi(){
@@ -14,6 +15,7 @@ public class DuLieuNguoiChoi {
         this.aoId = null;
         this.quanId = null;
         this.dangLat = false;
+        this.mapId = DuLieuHeThong.getUserTraVe().mapId;
 
         DuLieuHeThong.setDuLieuNguoiChoi(this);
     }
@@ -56,5 +58,14 @@ public class DuLieuNguoiChoi {
 
     public void setDangLat(boolean dangLat) {
         this.dangLat = dangLat;
+    }
+
+    public void setMapId(String mapIdd) {
+        mapId = mapIdd;
+        System.out.println(mapId);
+    }
+
+    public static String getMapId() {
+        return mapId;
     }
 }

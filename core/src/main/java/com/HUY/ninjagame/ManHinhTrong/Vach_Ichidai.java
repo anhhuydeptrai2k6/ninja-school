@@ -55,11 +55,14 @@ public class Vach_Ichidai implements Screen {
 
     private DuLieuNguoiChoi duLieuNguoiChoi;
 
-    public Vach_Ichidai(MainGame game) {
+    public Vach_Ichidai(MainGame game, boolean isLuuMap) {
         this.game = game;
         this.duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
         if (this.duLieuNguoiChoi == null) {
             this.duLieuNguoiChoi = new DuLieuNguoiChoi();
+        }
+        if (isLuuMap) {
+            this.duLieuNguoiChoi.setMapId("Vach_Ichidai");
         }
     }
 
@@ -101,7 +104,7 @@ public class Vach_Ichidai implements Screen {
         }
 
         dsCong.clear();
-        dsCong.add(new Chuyen_Map(cua, new Tone(game), 4, 384));
+        dsCong.add(new Chuyen_Map(cua, new Tone(game, false), 4, 384));
 
         nhanVat = DuLieuHeThong.getNhanVat();
         if (nhanVat == null) {
@@ -171,7 +174,7 @@ public class Vach_Ichidai implements Screen {
         duLieuNguoiChoi.setX(cong.spawnX);
         duLieuNguoiChoi.setY(cong.spawnY);
 
-        game.setScreen(new Loading_Screen(game, cong.mapTiepTheo));
+        game.setScreen(new Loading_Screen(game, new Tone(game, true)));
     }
 
     @Override

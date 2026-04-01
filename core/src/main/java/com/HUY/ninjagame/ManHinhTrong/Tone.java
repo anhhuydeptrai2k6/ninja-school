@@ -53,11 +53,14 @@ public class Tone implements Screen {
 
     private DuLieuNguoiChoi duLieuNguoiChoi;
 
-    public Tone(MainGame game){
+    public Tone(MainGame game, boolean isLuuMap) {
         this.game = game;
         this.duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
         if (this.duLieuNguoiChoi == null) {
             this.duLieuNguoiChoi = new DuLieuNguoiChoi();
+        }
+        if (isLuuMap) {
+            this.duLieuNguoiChoi.setMapId("Tone");
         }
     }
 
@@ -102,7 +105,7 @@ public class Tone implements Screen {
         }
 
         dsCong.clear();
-        dsCong.add(new Chuyen_Map(cua, new Vach_Ichidai(game), 1314, 240));
+        dsCong.add(new Chuyen_Map(cua, new Vach_Ichidai(game, false), 1314, 240));
 
         nhanVat = DuLieuHeThong.getNhanVat();
         if (nhanVat == null) {
@@ -173,7 +176,7 @@ public class Tone implements Screen {
         duLieuNguoiChoi.setX(cong.spawnX);
         duLieuNguoiChoi.setY(cong.spawnY);
 
-        game.setScreen(new Loading_Screen(game, cong.mapTiepTheo));
+        game.setScreen(new Loading_Screen(game, new Vach_Ichidai(game, true)));
     }
     @Override
     public void resume() {}
