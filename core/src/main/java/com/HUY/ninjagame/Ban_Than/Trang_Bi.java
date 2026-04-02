@@ -269,9 +269,15 @@ public class Trang_Bi {
         }
     }
 
+    private void resetSelect(){
+        selectedRow = -1;
+        selectedCol = -1;
+    }
+
     public boolean isDaThoat() {
         if (daThoat) {
             daThoat = false;
+            resetSelect();
             return true;
         }
         return false;

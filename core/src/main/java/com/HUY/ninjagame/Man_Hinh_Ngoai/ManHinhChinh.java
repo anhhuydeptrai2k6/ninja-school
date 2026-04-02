@@ -99,10 +99,10 @@ public class ManHinhChinh implements Screen  {
         nutdangnhap = new Rectangle[4];
         float nutWidth = 616 / 2f * 1.05f;
         float nutHeight = 134 / 2f * 1.05f;
-        float nutX = 350;
-        float nutY = 320;
+        float nutX = 350f;
+        float nutY = 320f;
         for (int i = 0; i < nutdangnhap.length; i++){
-            nutdangnhap[i] = new Rectangle(nutX, nutY - i * 70, nutWidth, nutHeight);
+            nutdangnhap[i] = new Rectangle(nutX, nutY - i * 70f, nutWidth, nutHeight);
         }
 
         omaychuthuong = new Texture("anh_nen/nutvuong_up.png");
@@ -111,7 +111,7 @@ public class ManHinhChinh implements Screen  {
         maychu = new Rectangle[11];
         ymaychu = new float[11];
         for (int i = 0; i < maychu.length; i++){
-            maychu[i] = new Rectangle(0 + i * 115, 0, 110, 110);
+            maychu[i] = new Rectangle(0 + i * 115f, 0, 110, 110);
             ymaychu[i] = -100;
         }
     }
@@ -266,7 +266,7 @@ public class ManHinhChinh implements Screen  {
                 }
                 float Xhientai = Gdx.input.getX();
                 float deltaX = Xbandau - Xhientai;
-                offsetX -= deltaX * 0.6;
+                offsetX -= deltaX * 0.6f;
                 offsettargetX = offsetX;
                 Xbandau = Xhientai;
             }else {
