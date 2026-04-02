@@ -9,5 +9,8 @@ public class UserTraVe {
 
     public String mapId;
 
+    public String aoId;
+    public String quanId;
+
 
 }

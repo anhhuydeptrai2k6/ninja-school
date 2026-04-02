@@ -3,8 +3,8 @@ package com.HUY.ninjagame.DuLieu;
 public class DuLieuNguoiChoi {
     private float x;
     private float y;
-    private String aoId;
-    private String quanId;
+    private static String aoId;
+    private static String quanId;
     private boolean dangLat;
     private static String mapId;
 
@@ -12,10 +12,10 @@ public class DuLieuNguoiChoi {
     public DuLieuNguoiChoi(){
         this.x = DuLieuHeThong.getUserTraVe().x;
         this.y = DuLieuHeThong.getUserTraVe().y;
-        this.aoId = null;
-        this.quanId = null;
+        aoId = DuLieuHeThong.getUserTraVe().aoId;
+        quanId = DuLieuHeThong.getUserTraVe().quanId;
         this.dangLat = false;
-        this.mapId = DuLieuHeThong.getUserTraVe().mapId;
+        mapId = DuLieuHeThong.getUserTraVe().mapId;
 
         DuLieuHeThong.setDuLieuNguoiChoi(this);
     }
@@ -36,20 +36,20 @@ public class DuLieuNguoiChoi {
         this.y = y;
     }
 
-    public String getAoId() {
+    public static String getAoId() {
         return aoId;
     }
 
-    public void setAoId(String aoId) {
-        this.aoId = aoId;
+    public void setAoId(String aoIdd) {
+        aoId = aoIdd;
     }
 
-    public String getQuanId() {
+    public static String getQuanId() {
         return quanId;
     }
 
-    public void setQuanId(String quanId) {
-        this.quanId = quanId;
+    public void setQuanId(String quanIdd) {
+        quanId = quanIdd;
     }
 
     public boolean isDangLat() {
@@ -62,7 +62,6 @@ public class DuLieuNguoiChoi {
 
     public void setMapId(String mapIdd) {
         mapId = mapIdd;
-        System.out.println(mapId);
     }
 
     public static String getMapId() {

@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
+import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
@@ -32,8 +33,8 @@ public class Tao_Nhan_Vat {
         this.trangPhuc = new Trang_Phuc();
 
         // Equip default outfit to prevent rendering errors (without saving to DuLieuNguoiChoi)
-        equipItemWithoutSaving(Item_Test.ao_0x);
-        equipItemWithoutSaving(Item_Test.quan_0x);
+        equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().aoId));
+        equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().quanId));
     }
 
     public void setDiChuyen(Di_Chuyen diChuyen) {
