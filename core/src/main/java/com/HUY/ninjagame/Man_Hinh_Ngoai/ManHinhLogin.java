@@ -22,33 +22,33 @@ import com.badlogic.gdx.utils.ScreenUtils;
 
 public class ManHinhLogin implements Screen {
 
-    final MainGame game;
+    private final MainGame game;
 
-    SpriteBatch batch;
-    OrthographicCamera camera;
-    Texture ninja, khungdangnhap;
-    BackGround backGround;
+    private SpriteBatch batch;
+    private OrthographicCamera camera;
+    private Texture ninja, khungdangnhap;
+    private BackGround backGround;
 
-    Texture otaikhoanthuong;
-    Texture otaikhoansang;
-    Rectangle[] otaikhoan;
-    int oduocchon = 0;
-    Texture oOKtruoc, oOKsau;
-    Rectangle nutok;
-    int chonnutok = -1;
+    private Texture otaikhoanthuong;
+    private Texture otaikhoansang;
+    private Rectangle[] otaikhoan;
+    private int oduocchon = 0;
+    private Texture oOKtruoc, oOKsau;
+    private Rectangle nutok;
+    private int chonnutok = -1;
 
-    BitmapFont fonttruoc, fontsau, fontonho;
-    GlyphLayout layout;
-    String[] chutrongkhung = {"Tài khoản", "Mật khẩu"};
-    String chuok = "OK";
+    private BitmapFont fonttruoc, fontsau, fontonho;
+    private GlyphLayout layout;
+    private String[] chutrongkhung = {"Tài khoản", "Mật khẩu"};
+    private String chuok = "OK";
 
     boolean bamok = false;
 
-    Texture oDKtruoc, oDKsau;
-    Rectangle nutDK;
-    int chonNutDK = -1;
-    String chuDK = "Đăng ký";
-    boolean bamDK = false;
+    private Texture oDKtruoc, oDKsau;
+    private Rectangle nutDK;
+    private int chonNutDK = -1;
+    private String chuDK = "Đăng ký";
+    private boolean bamDK = false;
 
     private String[] taiKhoan = {"", ""};
 

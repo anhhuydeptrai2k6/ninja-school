@@ -1,6 +1,7 @@
 package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
 import com.HUY.ninjagame.Chon_Nhan_Vat.ChonNhanVat;
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.badlogic.gdx.Gdx;
@@ -20,38 +21,38 @@ import com.badlogic.gdx.math.Rectangle;
 public class ManHinhChinh implements Screen  {
 
 
-    final MainGame game;
+    private final MainGame game;
 
-    SpriteBatch batch;
-    OrthographicCamera camera;
-    Texture ninja;
-    BackGround backGround;
+    private SpriteBatch batch;
+    private OrthographicCamera camera;
+    private Texture ninja;
+    private BackGround backGround;
 
-    Texture nutdangnhapthuong, nutdangnhapsang;
-    Rectangle[] nutdangnhap;
-    int nutduocchon = -1;
+    private Texture nutdangnhapthuong, nutdangnhapsang;
+    private Rectangle[] nutdangnhap;
+    private int nutduocchon = -1;
 
-    BitmapFont font, chumaychu;
-    GlyphLayout layout;
-    String[] chutrennut = {"Chơi tiếp", "Chơi mới", "Đổi tài khoản", "Máy Chủ : "};
+    private BitmapFont font, chumaychu;
+    private GlyphLayout layout;
+    private String[] chutrennut = new String[4];
 
-    Texture omaychuthuong, omaychusang;
-    Rectangle[] maychu;
-    int chonmaychu = -1;
-    String[] tenmaychu = {"Daisho", "Tekkan", "Fukiya", "Sensha", "Sanzu", "Tone", "Bokken", "Shuriken", "Tessen", "Kunai", "Katana"};
+    private Texture omaychuthuong, omaychusang;
+    private Rectangle[] maychu;
+    private int chonmaychu = -1;
+    private String[] tenmaychu = {"Daisho", "Tekkan", "Fukiya", "Sensha", "Sanzu", "Tone", "Bokken", "Shuriken", "Tessen", "Kunai", "Katana"};
 
-    boolean hiendanhsach = false;
-    boolean hienmaychu = false;
-    float time;
-    int somaychu;
-    float[] ymaychu;
+    private boolean hiendanhsach = false;
+    private boolean hienmaychu = false;
+    private float time;
+    private int somaychu;
+    private float[] ymaychu;
 
-    boolean dangkeo = false;
-    float Xbandau = 0;
-    float offsetX = 0;
-    float offsettargetX = 0;
+    private boolean dangkeo = false;
+    private float Xbandau = 0;
+    private float offsetX = 0;
+    private float offsettargetX = 0;
 
-    boolean vuakeo = false;
+    private boolean vuakeo = false;
 
 
     public ManHinhChinh (MainGame game){
@@ -137,7 +138,13 @@ public class ManHinhChinh implements Screen  {
             for (int i = 0; i < nutdangnhap.length; i++){
                 if (nutdangnhap[i].contains(mouseX, mouseY)){
                     nutduocchon = i;
-                    if (i == 1) game.setScreen(new ChonNhanVat(game));
+                    if (i == 0) {
+                        if (DuLieuHeThong.getUserTraVe() != null) {
+                            game.setScreen(new ChonNhanVat(game));
+                        } else {
+                            game.setScreen(new ManHinhLogin(game));
+                        }
+                    };
                     if (i == 2) game.setScreen(new ManHinhLogin(game));
                     if (i == 3){
                         hiendanhsach = true;
@@ -184,7 +191,13 @@ public class ManHinhChinh implements Screen  {
             }
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
-            if (nutduocchon == 1) game.setScreen(new ChonNhanVat(game));
+            if (nutduocchon == 0) {
+                if (DuLieuHeThong.getUserTraVe() != null) {
+                    game.setScreen(new ChonNhanVat(game));
+                } else {
+                    game.setScreen(new ManHinhLogin(game));
+                }
+            };
             if (nutduocchon == 2) game.setScreen(new ManHinhLogin(game));
             if (nutduocchon == 3){
                 hiendanhsach = true;
@@ -218,6 +231,16 @@ public class ManHinhChinh implements Screen  {
                 offsettargetX = minkeo;
             }
         }
+
+        if (DuLieuHeThong.getUserTraVe() != null){
+            chutrennut[0] = "Chơi tiếp: " + DuLieuHeThong.getUserTraVe().username;
+        } else {
+            chutrennut[0] = "Chơi tiếp";
+        }
+
+        chutrennut[1] = "Chơi mới";
+        chutrennut[2] = "Đổi tài khoản";
+        chutrennut[3] = "Máy Chủ : ";
 
         batch.begin();
         for (int i = 0; i < nutdangnhap.length; i++){

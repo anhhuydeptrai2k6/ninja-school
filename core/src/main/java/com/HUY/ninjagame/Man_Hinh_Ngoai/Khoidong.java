@@ -9,11 +9,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 public class Khoidong implements Screen {
-    SpriteBatch batch;
-    Texture khoidong;
-    OrthographicCamera camera;
-    float time;
-    final MainGame game;
+    private SpriteBatch batch;
+    private Texture khoidong;
+    private OrthographicCamera camera;
+    private float time;
+    private final MainGame game;
 
    public Khoidong(MainGame game){
        this.game = game;

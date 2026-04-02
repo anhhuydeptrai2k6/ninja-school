@@ -32,7 +32,6 @@ public class Tao_Nhan_Vat {
 
         this.trangPhuc = new Trang_Phuc();
 
-        // Equip default outfit to prevent rendering errors (without saving to DuLieuNguoiChoi)
         equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().aoId));
         equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().quanId));
     }
@@ -41,7 +40,6 @@ public class Tao_Nhan_Vat {
         this.diChuyen = diChuyen;
     }
 
-    // Equip item without saving to persistent data (for default/internal use)
     private void equipItemWithoutSaving(Item item){
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.AO){

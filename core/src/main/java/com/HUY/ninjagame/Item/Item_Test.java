@@ -50,7 +50,7 @@ public class Item_Test {
             "nhanvat/nam/set9x/than",
             new Offset_Trang_Phuc(-2f,18f,1f),
             new Offset_Trang_Phuc(0f,18f,1.1f),
-            new Offset_Trang_Phuc(4.5f,17f,1.2f),
+            new Offset_Trang_Phuc(0f,23f,1.2f),
             new Offset_Trang_Phuc(-3f,31f,1.1f)
         );
 
@@ -62,7 +62,7 @@ public class Item_Test {
             "nhanvat/nam/set9x/chan",
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
-            new Offset_Trang_Phuc(0,0f,1f),
+            new Offset_Trang_Phuc(0,6f,1f),
             new Offset_Trang_Phuc(0,0f,1f)
         );
 

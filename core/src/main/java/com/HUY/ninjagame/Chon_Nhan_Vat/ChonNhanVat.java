@@ -22,28 +22,27 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 public class ChonNhanVat implements Screen {
-    final MainGame game;
+    private final MainGame game;
 
-    SpriteBatch batch;
-    OrthographicCamera camera;
-    BackGround backGround;
+    private SpriteBatch batch;
+    private OrthographicCamera camera;
+    private BackGround backGround;
 
-    Texture chonnhanvatthuong;
-    Texture chonnhanvatsang;
-    Rectangle[] chonnhanvat;
-    int nhanvatchon = 0;
+    private Texture chonnhanvatthuong;
+    private Texture chonnhanvatsang;
+    private Rectangle[] chonnhanvat;
+    private int nhanvatchon = 0;
 
+    private BitmapFont fontten, thoat;
+    private String tenAD = "admin";
+    private GlyphLayout layout;
 
-    BitmapFont fontten, thoat;
-    String tenAD = "admin";
-    GlyphLayout layout;
-
-    Rectangle nutthoat;
-    Texture nutthoatthuong;
-    Texture nutthoatsang;
-    int chonnutthoat = -1;
-    String tenthoat = "Thoát";
-    boolean nhanthoat = false;
+    private Rectangle nutthoat;
+    private Texture nutthoatthuong;
+    private Texture nutthoatsang;
+    private int chonnutthoat = -1;
+    private String tenthoat = "Thoát";
+    private boolean nhanthoat = false;
 
     public ChonNhanVat(MainGame game){
         this.game = game;
