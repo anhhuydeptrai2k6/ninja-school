@@ -3,8 +3,8 @@ package com.HUY.ninjagame.Trang_Bi;
 public enum ThuCuoi {
     YEN("Yên"),
     DAY_CUONG("Dây\ncương"),
-    GIAP_THU("áo\ngiáp"),
-    TRANG_SUC("trang\nsức");
+    GIAP_THU("Áo\ngiáp"),
+    TRANG_SUC("Trang\nsức");
 
     private final String displayName;
 
