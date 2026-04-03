@@ -160,6 +160,9 @@ public class HUD {
                 else if (hudBanThan.isHienTrangBi()){
                     hudBanThan.clickTrongTrangBi(x, y);
                 }
+                else if (hudBanThan.isHienThuCuoi()){
+                    hudBanThan.clickTrongThuCuoi(x, y);
+                }
                 else {
                     if (hudBanThan.clickTrung(x, y)){
                         hudBanThan.xuLyClick(x, y);

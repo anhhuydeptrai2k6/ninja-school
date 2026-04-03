@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.HUD_FULL;
 
+import com.HUY.ninjagame.Ban_Than.Thu_Cuoi;
 import com.HUY.ninjagame.Ban_Than.Trang_Bi;
 import com.HUY.ninjagame.Ban_Than.Ve_Hanh_Trang;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
@@ -35,6 +36,9 @@ public class HUD_BAN_THAN {
     private Trang_Bi trangBi;
     private boolean hienTrangBi = false;
 
+    private Thu_Cuoi thuCuoi;
+    private boolean hienThuCuoi = false;
+
     private Tao_Nhan_Vat nhanVat;
 
     public HUD_BAN_THAN(Tao_Nhan_Vat nhanVat){
@@ -54,6 +58,7 @@ public class HUD_BAN_THAN {
         nutSang = new Texture("anh_nen/nutvuong_down.png");
 
         trangBi = new Trang_Bi(nhanVat, null);
+        thuCuoi = new Thu_Cuoi();
         hanhTrang = new Ve_Hanh_Trang(trangBi);
         trangBi.setHanhTrang(hanhTrang);
 
@@ -80,6 +85,7 @@ public class HUD_BAN_THAN {
         dangMo = false;
         hienHanhTrang = false;
         hienTrangBi = false;
+        hienThuCuoi = false;
     }
 
     public boolean isDangMo(){
@@ -105,13 +111,16 @@ public class HUD_BAN_THAN {
                 case 4:
                     hienTrangBi = true;
                     break;
+                case 5:
+                    hienThuCuoi = true;
+                    break;
             }
         }
     }
 
     public boolean clickTrung(float x, float y){
         if (!dangMo) return false;
-        if (hienHanhTrang || hienTrangBi) return false;
+        if (hienHanhTrang || hienTrangBi || hienThuCuoi) return false;
         for (Rectangle rectangle : nut){
             if (x >= rectangle.x + offsetX && x <= rectangle.x + rectangle.width + offsetX && y >= rectangle.y && y <= rectangle.y + rectangle.height) return true;
         }
@@ -119,7 +128,7 @@ public class HUD_BAN_THAN {
     }
 
     public void xuLyClick(float x, float y){
-        if (!dangMo || hienHanhTrang || hienTrangBi) return;
+        if (!dangMo || hienHanhTrang || hienTrangBi || hienThuCuoi) return;
 
         for (int i = 0; i < nut.length; i++){
             if (x >= nut[i].x + offsetX && x <= nut[i].x + nut[i].width + offsetX && y >= nut[i].y && y <= nut[i].y + nut[i].height){
@@ -143,6 +152,14 @@ public class HUD_BAN_THAN {
 
     public void clickTrongTrangBi(float x, float y){
         trangBi.xuLyClick();
+    }
+
+    public boolean isHienThuCuoi(){
+        return hienThuCuoi;
+    }
+
+    public void clickTrongThuCuoi(float x, float y){
+        thuCuoi.xuLyClick();
     }
 
 
@@ -200,13 +217,22 @@ public class HUD_BAN_THAN {
                 hienTrangBi = false;
             }
         }
+
+        if (hienThuCuoi) {
+            thuCuoi.xuLyClick();
+            thuCuoi.xuLyPhim();
+
+            if (thuCuoi.isDaThoat()) {
+                hienThuCuoi = false;
+            }
+        }
     }
 
 
     public void ve(SpriteBatch batch){
         if (!dangMo) return;
 
-        if (!hienHanhTrang && !hienTrangBi){
+        if (!hienHanhTrang && !hienTrangBi && !hienThuCuoi) {
             for (int i = 0; i < nut.length; i++){
                 Texture texture = (i == nutDuocChon) ? nutSang : nutThuong;
                 batch.draw(texture, nut[i].x + offsetX, nut[i].y, nut[i].width, nut[i].height);
@@ -219,5 +245,6 @@ public class HUD_BAN_THAN {
         }
         if (hienHanhTrang) hanhTrang.ve(batch);
         if (hienTrangBi) trangBi.ve(batch);
+        if (hienThuCuoi) thuCuoi.ve(batch);
     }
 }
