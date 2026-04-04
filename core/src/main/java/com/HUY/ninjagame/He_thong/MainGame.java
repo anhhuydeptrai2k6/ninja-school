@@ -4,6 +4,7 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.Khoidong;
+import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
 import com.HUY.ninjagame.network.ApiService;
 import com.HUY.ninjagame.network.DTO.UserTraVe;
 import com.badlogic.gdx.Game;
@@ -21,6 +22,7 @@ public class MainGame extends Game {
     public void create() {
 
         Item_Test.load();
+        Xu_Ly_Thu_Cuoi.load();
 
         setScreen(new Khoidong(this));
     }

@@ -59,7 +59,7 @@ public class HUD_BAN_THAN {
 
         trangBi = new Trang_Bi(nhanVat, null);
         thuCuoi = new Thu_Cuoi();
-        hanhTrang = new Ve_Hanh_Trang(trangBi);
+        hanhTrang = new Ve_Hanh_Trang(trangBi, thuCuoi, nhanVat);
         trangBi.setHanhTrang(hanhTrang);
 
         nut = new Rectangle[tenNut.length];

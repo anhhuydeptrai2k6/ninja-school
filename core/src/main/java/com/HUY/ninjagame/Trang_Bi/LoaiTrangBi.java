@@ -16,7 +16,8 @@ public enum LoaiTrangBi {
     NINJA_YOROI("ninja\nyoroi"),
     GIA_TOC("gia\ntộc"),
     MAT("mắt"),
-    BI_KIP("bí\nkíp");
+    BI_KIP("bí\nkíp"),
+    THU_CUOI("thú\ncưỡi");
 
     private final String displayName;
 

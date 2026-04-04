@@ -14,6 +14,8 @@ public class Item_Test {
     public static Item ao_9x;
     public static Item quan_9x;
 
+    public static Item soi_trang;
+
     public static HashMap<String, Item> items = new HashMap<>();
 
     public static void load(){
@@ -27,7 +29,8 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,15f,1f),
             new Offset_Trang_Phuc(1f,17f,1.16f),
             new Offset_Trang_Phuc(0,17f,1f),
-            new Offset_Trang_Phuc(-3f,28f,1.1f)
+            new Offset_Trang_Phuc(-3f,28f,1.1f),
+            null
         );
 
         quan_0x = new Item(
@@ -39,7 +42,8 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
-            new Offset_Trang_Phuc(0,0f,1f)
+            new Offset_Trang_Phuc(0,0f,1f),
+            null
         );
 
         ao_9x = new Item(
@@ -51,7 +55,8 @@ public class Item_Test {
             new Offset_Trang_Phuc(-2f,18f,1f),
             new Offset_Trang_Phuc(0f,18f,1.1f),
             new Offset_Trang_Phuc(0f,23f,1.2f),
-            new Offset_Trang_Phuc(-3f,31f,1.1f)
+            new Offset_Trang_Phuc(-3f,31f,1.1f),
+            null
         );
 
         quan_9x = new Item(
@@ -63,13 +68,25 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,6f,1f),
-            new Offset_Trang_Phuc(0,0f,1f)
+            new Offset_Trang_Phuc(0,0f,1f),
+            null
+        );
+
+        soi_trang = new Item(
+            "soi_trang",
+            "Xích nhãn ngân lang",
+            new Texture("item/thu_cuoi/soi_trang/icon.png"),
+            LoaiTrangBi.THU_CUOI,
+            null,
+            null,null,null,null,
+            "soi"
         );
 
         items.put(ao_0x.getId(), ao_0x);
         items.put(quan_0x.getId(), quan_0x);
         items.put(ao_9x.getId(), ao_9x);
         items.put(quan_9x.getId(), quan_9x);
+        items.put(soi_trang.getId(), soi_trang);
     }
 
     public static Item getItem(String id) {

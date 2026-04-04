@@ -1,11 +1,11 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
-import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
@@ -27,6 +27,8 @@ public class Tao_Nhan_Vat {
     private Item aoDangMac;
     private Item quanDangMac;
 
+    private Thu_Cuoi thuCuoi;
+
     public Tao_Nhan_Vat(Di_Chuyen diChuyen){
         this.diChuyen = diChuyen;
 
@@ -34,6 +36,8 @@ public class Tao_Nhan_Vat {
 
         equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().aoId));
         equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().quanId));
+
+        cuoiThu("soi_trang");
     }
 
     public void setDiChuyen(Di_Chuyen diChuyen) {
@@ -104,10 +108,34 @@ public class Tao_Nhan_Vat {
             trangPhuc.thayQuan(item.getPathTrangPhuc());
             DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(item.getId());
         }
+
+        if(item.getLoaiTrangBi() == LoaiTrangBi.THU_CUOI){
+
+            if(thuCuoi != null && thuCuoi.getId().equals(item.getIdThuCuoi())){
+                xuongThu();
+            } else {
+                cuoiThu(item.getIdThuCuoi());
+            }
+        }
+    }
+
+    public boolean dangCuoiThu() {
+        return thuCuoi != null;
+    }
+
+    public void cuoiThu(String id){
+        this.thuCuoi = Xu_Ly_Thu_Cuoi.get(id);
+    }
+
+    public void xuongThu(){
+        this.thuCuoi = null;
     }
 
     public void ve(Batch batch){
         TRANGTHAI trangthai = diChuyen.getTrangthai();
+        if (dangCuoiThu() && trangthai == TRANGTHAI.LON_NGUOI) {
+            trangthai = TRANGTHAI.NHAY;
+        }
         boolean flip = diChuyen.getDangLat();
 
         float x = diChuyen.getX();
@@ -121,19 +149,37 @@ public class Tao_Nhan_Vat {
             case DUNG_YEN:
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanDungIm;
-                veChan = trangPhuc.chanDungIm;
+                if (dangCuoiThu()) {
+                    veDau = trangPhuc.dauDiChuyen;
+                    veThan = trangPhuc.thanDiChuyen[2];
+                    veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime());
+                } else {
+                    veChan = trangPhuc.chanDungIm;
+                }
                 hoatAnhThat = hoatAnhDungIm;
                 break;
             case DI_CHUYEN:
                 veDau = trangPhuc.dauDiChuyen;
                 veThan = trangPhuc.thanDiChuyen[frame];
-                veChan = trangPhuc.chanDiChuyen[frame];
+                if (dangCuoiThu()) {
+                    veDau = trangPhuc.dauDiChuyen;
+                    veThan = trangPhuc.thanDiChuyen[2];
+                    veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime());
+                } else {
+                    veChan = trangPhuc.chanDiChuyen[frame];
+                }
                 hoatAnhThat = 0;
                 break;
             case NHAY:
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanNhay;
-                veChan = trangPhuc.chanNhay;
+                if (dangCuoiThu()) {
+                    veDau = trangPhuc.dauDiChuyen;
+                    veThan = trangPhuc.thanDiChuyen[2];
+                    veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime());
+                } else {
+                    veChan = trangPhuc.chanNhay;
+                }
                 hoatAnhThat = 0;
                 break;
             case LON_NGUOI:
@@ -145,7 +191,13 @@ public class Tao_Nhan_Vat {
             case ROI:
                 veDau = trangPhuc.dauDungIm;
                 veThan = trangPhuc.thanRoi;
-                veChan = trangPhuc.chanRoi;
+                if (dangCuoiThu()) {
+                    veDau = trangPhuc.dauDiChuyen;
+                    veThan = trangPhuc.thanDiChuyen[2];
+                    veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime());
+                } else {
+                    veChan = trangPhuc.chanRoi;
+                }
                 hoatAnhThat = 0;
                 break;
         }
@@ -188,9 +240,31 @@ public class Tao_Nhan_Vat {
             dauY = 40f;
         }
 
-        veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
-        veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
-        veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY + dauDiChuyen,1, flip);
+        if (dangCuoiThu()) {
+
+            float thuX = x + chanX;
+            float thuY = y + chanY + thuCuoi.getThuY(trangthai);
+
+            veNhanVat(batch, veChan, thuX, thuY, chanScale, flip);
+
+            float baseX = thuX - thuCuoi.getMountX();
+            float baseY = thuY - thuCuoi.getMountY();
+
+            float finalThanX = thanX + thuCuoi.getThanX(trangthai);
+            float finalThanY = thanY + thuCuoi.getThanY(trangthai);
+
+            float finalDauX = dauX + thuCuoi.getDauX(trangthai);
+            float finalDauY = dauY + thuCuoi.getDauY(trangthai);
+
+            veNhanVat(batch, veThan, baseX + finalThanX, baseY + finalThanY + hoatAnhThat, thanScale, flip);
+
+            veNhanVat(batch, veDau, baseX + finalDauX, baseY + finalDauY + dauDiChuyen + hoatAnhThat, 1, flip);
+        } else {
+
+            veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
+            veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
+            veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY + dauDiChuyen,1, flip);
+        }
     }
     public void veNhanVat(Batch batch, Texture texture, float x, float y, float scale, boolean flip){
         if (texture == null) return;

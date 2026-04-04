@@ -3,6 +3,8 @@ package com.HUY.ninjagame.Ban_Than;
 import com.HUY.ninjagame.HUD_FULL.HUD_Item;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
+import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -39,9 +41,13 @@ public class Ve_Hanh_Trang {
     private HUD_Item hudItem;
 
     private Trang_Bi trangBi;
+    private Thu_Cuoi thuCuoi;
+    private Tao_Nhan_Vat nhanVat;
 
-    public Ve_Hanh_Trang(Trang_Bi trangBi) {
+    public Ve_Hanh_Trang(Trang_Bi trangBi, Thu_Cuoi thuCuoi, Tao_Nhan_Vat nhanVat) {
         this.trangBi = trangBi;
+        this.nhanVat = nhanVat;
+        this.thuCuoi = thuCuoi;
 
         hanhTrang = new Texture("ruongdo/hanhtrang.jpg");
         oThuong = new Texture("ruongdo/obinhthuong.png");
@@ -81,6 +87,7 @@ public class Ve_Hanh_Trang {
         addItem(Item_Test.quan_9x);
         addItem(Item_Test.ao_0x);
         addItem(Item_Test.quan_0x);
+        addItem(Item_Test.soi_trang);
 
         hudItem = new HUD_Item(new String[]{"Sử dụng", "Bỏ ra đất", "Sắp xếp"});
     }
@@ -165,11 +172,20 @@ public class Ve_Hanh_Trang {
         switch(action){
             case 0:
 
-                Item old = trangBi.equipItem(item);
 
-                if(old != item){
-                    if(old != null) addItem(old);
-                    removeSelectedItem();
+                if(item.getLoaiTrangBi() == LoaiTrangBi.THU_CUOI){
+
+                    thuCuoi.equipThu(item, nhanVat);
+                    return;
+
+                } else {
+
+                    Item old = trangBi.equipItem(item);
+
+                    if(old != item){
+                        if(old != null) addItem(old);
+                        removeSelectedItem();
+                    }
                 }
 
                 break;

@@ -1,9 +1,13 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.HUD_FULL.HUD_Item;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Trang_Bi.ThuCuoi;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
+import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -49,6 +53,8 @@ public class Thu_Cuoi {
     private int thoat = -1;
     private boolean bamThoat = false;
     private boolean daThoat = false;
+
+    private String idThuDangChon;
 
     public Thu_Cuoi(){
         thuCuoi = new Texture("tinhnang/thucuoi.png");
@@ -99,6 +105,8 @@ public class Thu_Cuoi {
         }
 
         oThuCuoi = new Rectangle(290, 245, WIDTH, HEIGHT);
+
+        idThuDangChon = "soi_trang";
     }
 
     public void xuLyClick() {
@@ -169,6 +177,22 @@ public class Thu_Cuoi {
         return false;
     }
 
+    public void equipThu(Item item, Tao_Nhan_Vat nv){
+
+        if(item.getLoaiTrangBi() != LoaiTrangBi.THU_CUOI)
+            return;
+
+        String id = item.getIdThuCuoi();
+
+        if(idThuDangChon != null && idThuDangChon.equals(id)){
+            idThuDangChon = null;
+            nv.xuongThu();
+        } else {
+            idThuDangChon = id;
+            nv.cuoiThu(id);
+        }
+    }
+
     public void ve(Batch batch) {
         batch.draw(thuCuoi, (Gdx.graphics.getWidth() / 2f) - (thuCuoi.getWidth() / 2f), (Gdx.graphics.getHeight() / 2f) - (thuCuoi.getHeight() / 2f));
 
@@ -202,6 +226,25 @@ public class Thu_Cuoi {
 
         Texture veOThuCuoi = (chonThuCuoi) ? odenviento_down : odenviento_up;
         batch.draw(veOThuCuoi, oThuCuoi.x, oThuCuoi.y, WIDTH, HEIGHT);
+
+        if(idThuDangChon != null){
+
+            com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Thu_Cuoi thu = Xu_Ly_Thu_Cuoi.get(idThuDangChon);
+
+            if(thu != null){
+                Texture frame = thu.getFrame(TRANGTHAI.DUNG_YEN, Gdx.graphics.getDeltaTime());
+
+                float scale = 0.6f;
+
+                float w = frame.getWidth() * scale;
+                float h = frame.getHeight() * scale;
+
+                float drawX = oThuCuoi.x + (WIDTH - w) / 2f;
+                float drawY = oThuCuoi.y + (HEIGHT - h) / 2f;
+
+                batch.draw(frame, drawX, drawY, w, h);
+            }
+        }
 
         String text = "Đóng";
         layout.setText(font, text);
