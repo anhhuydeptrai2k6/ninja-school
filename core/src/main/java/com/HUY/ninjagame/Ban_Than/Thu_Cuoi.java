@@ -264,11 +264,24 @@ public class Thu_Cuoi {
         );
 
         if (thuCuoiItem != null) {
-            batch.draw(thuCuoiItem.getIcon(),
-                oThuCuoi.x + 10,
-                oThuCuoi.y + 10,
-                WIDTH - 20,
-                HEIGHT - 20);
+
+            String id = thuCuoiItem.getIdThuCuoi();
+            com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Thu_Cuoi thu = com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi.get(id);
+
+            if (thu != null) {
+
+                Texture frame = thu.getFrame(com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI.DUNG_YEN, Gdx.graphics.getDeltaTime());
+
+                float scale = 0.5f;
+
+                float w = frame.getWidth() * scale;
+                float h = frame.getHeight() * scale;
+
+                float x = oThuCuoi.x + (WIDTH - w) / 2f;
+                float y = oThuCuoi.y + (HEIGHT - h) / 2f;
+
+                batch.draw(frame, x, y, w, h);
+            }
         }
 
         layout.setText(font, "Đóng");
