@@ -17,7 +17,11 @@ public enum LoaiTrangBi {
     GIA_TOC("gia\ntộc"),
     MAT("mắt"),
     BI_KIP("bí\nkíp"),
-    THU_CUOI("thú\ncưỡi");
+    THU_CUOI("thú\ncưỡi"),
+    YEN("Yên"),
+    DAY_CUONG("Dây\ncương"),
+    GIAP_THU("Áo\ngiáp"),
+    TRANG_SUC("Trang\nsức");
 
     private final String displayName;
 

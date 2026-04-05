@@ -170,13 +170,18 @@ public class Ve_Hanh_Trang {
         if(item == null) return;
 
         switch(action){
+
             case 0:
+                LoaiTrangBi loai = item.getLoaiTrangBi();
 
+                if(loai == LoaiTrangBi.THU_CUOI || loai == LoaiTrangBi.GIAP_THU || loai == LoaiTrangBi.DAY_CUONG || loai == LoaiTrangBi.YEN || loai == LoaiTrangBi.TRANG_SUC){
 
-                if(item.getLoaiTrangBi() == LoaiTrangBi.THU_CUOI){
+                    Item oldThu = thuCuoi.equipItem(item, nhanVat);
 
-                    thuCuoi.equipThu(item, nhanVat);
-                    return;
+                    if(oldThu != item){
+                        if(oldThu != null) addItem(oldThu);
+                        removeSelectedItem();
+                    }
 
                 } else {
 
