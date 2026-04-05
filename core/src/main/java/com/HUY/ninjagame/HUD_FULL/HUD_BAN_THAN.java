@@ -159,7 +159,7 @@ public class HUD_BAN_THAN {
     }
 
     public void clickTrongThuCuoi(float x, float y){
-        thuCuoi.xuLyClick();
+        thuCuoi.xuLyClick(nhanVat);
     }
 
 
@@ -219,7 +219,7 @@ public class HUD_BAN_THAN {
         }
 
         if (hienThuCuoi) {
-            thuCuoi.xuLyClick();
+            thuCuoi.xuLyClick(nhanVat);
             thuCuoi.xuLyPhim();
 
             if (thuCuoi.isDaThoat()) {

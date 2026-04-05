@@ -129,6 +129,12 @@ public class Ve_Hanh_Trang {
                 }
             }
         }
+
+        Item itemCat = thuCuoi.layItemDaCat();
+        if(itemCat != null){
+            addItem(itemCat);
+            resetSelect();
+        }
     }
 
     public void xuLyPhim(){

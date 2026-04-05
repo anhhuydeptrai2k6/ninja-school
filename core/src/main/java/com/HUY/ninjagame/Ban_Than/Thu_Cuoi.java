@@ -52,6 +52,13 @@ public class Thu_Cuoi {
     private boolean bamThoat = false;
     private boolean daThoat = false;
 
+    private Texture nutCatTruoc, nutCatSau;
+    private Rectangle nutCat;
+
+    private int cat = -1;
+    private boolean bamCat = false;
+    private Item itemDaCat = null;
+
     public Thu_Cuoi() {
 
         bg = new Texture("tinhnang/thucuoi.png");
@@ -71,7 +78,7 @@ public class Thu_Cuoi {
 
         p.size = 20;
         p.color = Color.GOLD;
-        p.characters = "Đ ó n g";
+        p.characters = "Đ ó n g C ấ t v à o t ú i";
         font = gen.generateFont(p);
 
         p.size = 15;
@@ -109,29 +116,30 @@ public class Thu_Cuoi {
 
         itemsPhuKien = new Item[ROWS][COLS];
         thuCuoiItem = null;
+
+        nutCatTruoc = new Texture("anh_nen/nutnho_up.png");
+        nutCatSau = new Texture("anh_nen/nutnho_down.png");
+
+        nutCat = new Rectangle(10, 0, 130, 40);
     }
 
 
-    public void xuLyClick() {
+    public void xuLyClick(Tao_Nhan_Vat nv) {
 
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
         if (Gdx.input.justTouched()) {
-            if (nutThoat.contains(mouseX, mouseY)) bamThoat = true;
-        }
 
-        if (bamThoat && Gdx.input.isTouched()) {
-            thoat = nutThoat.contains(mouseX, mouseY) ? 0 : -1;
-        }
+            if (nutThoat.contains(mouseX, mouseY)) {
+                bamThoat = true;
+                return;
+            }
 
-        if (bamThoat && !Gdx.input.isTouched()) {
-            if (nutThoat.contains(mouseX, mouseY) || Gdx.input.isKeyJustPressed(Input.Keys.F2)) daThoat = true;
-            bamThoat = false;
-            thoat = -1;
-        }
-
-        if (Gdx.input.justTouched()) {
+            if (coTheCat() && nutCat.contains(mouseX, mouseY)) {
+                bamCat = true;
+                return;
+            }
 
             for (int r = 0; r < ROWS; r++) {
                 for (int c = 0; c < COLS; c++) {
@@ -148,10 +156,72 @@ public class Thu_Cuoi {
                 selectedCol = -1;
             }
         }
+
+        if (bamThoat && Gdx.input.isTouched()) {
+            thoat = nutThoat.contains(mouseX, mouseY) ? 0 : -1;
+        }
+
+        if (bamThoat && !Gdx.input.isTouched()) {
+            if (nutThoat.contains(mouseX, mouseY)) daThoat = true;
+            bamThoat = false;
+            thoat = -1;
+        }
+
+        if (bamCat && Gdx.input.isTouched()) {
+            cat = nutCat.contains(mouseX, mouseY) ? 0 : -1;
+        }
+
+        if (bamCat && !Gdx.input.isTouched()) {
+            if (nutCat.contains(mouseX, mouseY)) {
+                itemDaCat = xuLyCat(nv);
+            }
+            bamCat = false;
+            cat = -1;
+        }
     }
 
     public void xuLyPhim() {
         if (Gdx.input.isKeyJustPressed(Input.Keys.F2)) daThoat = true;
+    }
+
+    private Item xuLyCat(Tao_Nhan_Vat nv) {
+
+        if (selectedRow == -1 && selectedCol == -1) {
+
+            if (thuCuoiItem == null) return null;
+
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    if (itemsPhuKien[r][c] != null) {
+                        return null;
+                    }
+                }
+            }
+
+            Item old = thuCuoiItem;
+            thuCuoiItem = null;
+
+            idThuDangChon = null;
+            nv.xuongThu();
+
+            return old;
+        }
+
+        if (selectedRow >= 0) {
+
+            Item old = itemsPhuKien[selectedRow][selectedCol];
+            itemsPhuKien[selectedRow][selectedCol] = null;
+
+            return old;
+        }
+
+        return null;
+    }
+
+    public Item layItemDaCat() {
+        Item temp = itemDaCat;
+        itemDaCat = null;
+        return temp;
     }
 
     public boolean isDaThoat() {
@@ -199,36 +269,25 @@ public class Thu_Cuoi {
         return item;
     }
 
-    public Item removeSelected(Tao_Nhan_Vat nv) {
-
-        if (selectedRow == -1 && selectedCol == -1) {
-
-            Item old = thuCuoiItem;
-            thuCuoiItem = null;
-
-            if (old != null) {
-                idThuDangChon = null;
-                nv.xuongThu();
-            }
-
-            return old;
-        }
-
-        if (selectedRow >= 0) {
-            Item old = itemsPhuKien[selectedRow][selectedCol];
-            itemsPhuKien[selectedRow][selectedCol] = null;
-            return old;
-        }
-
-        return null;
-    }
-
     public Item getSelectedItem() {
 
         if (selectedRow == -1 && selectedCol == -1) return thuCuoiItem;
         if (selectedRow >= 0) return itemsPhuKien[selectedRow][selectedCol];
 
         return null;
+    }
+
+    private boolean coTheCat() {
+
+        if (selectedRow == -1 && selectedCol == -1) {
+            return thuCuoiItem != null;
+        }
+
+        if (selectedRow >= 0) {
+            return itemsPhuKien[selectedRow][selectedCol] != null;
+        }
+
+        return false;
     }
 
     public void ve(Batch batch) {
@@ -286,5 +345,13 @@ public class Thu_Cuoi {
 
         layout.setText(font, "Đóng");
         font.draw(batch, layout, nutThoat.x + (nutThoat.width - layout.width) / 2f, nutThoat.y + (nutThoat.height + layout.height) / 2f);
+
+        if (coTheCat()) {
+            Texture nutt = (cat == 0) ? nutCatSau : nutCatTruoc;
+            batch.draw(nutt, nutCat.x, nutCat.y, nutCat.width, nutCat.height);
+
+            layout.setText(font, "Cất vào túi");
+            font.draw(batch, layout, nutCat.x + (nutCat.width - layout.width) / 2f, nutCat.y + (nutCat.height + layout.height) / 2f);
+        }
     }
 }
