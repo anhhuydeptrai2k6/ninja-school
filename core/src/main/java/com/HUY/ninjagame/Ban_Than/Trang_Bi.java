@@ -135,7 +135,6 @@ public class Trang_Bi {
 
         hudItem = new HUD_Item(new String[]{"Cất vào \nhành trang"});
 
-        // Load equipped items
         String aoId = DuLieuHeThong.getDuLieuNguoiChoi().getAoId();
         if (aoId != null) {
             Item ao = Item_Test.getItem(aoId);

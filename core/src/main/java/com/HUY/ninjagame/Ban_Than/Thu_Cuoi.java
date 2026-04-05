@@ -22,6 +22,7 @@ public class Thu_Cuoi {
 
     private BitmapFont font;
     private BitmapFont fontPhuKien;
+    private BitmapFont fontTenThuCuoi;
     private GlyphLayout layout;
 
     private static final int ROWS = 2;
@@ -78,13 +79,18 @@ public class Thu_Cuoi {
         p.characters = "Y ê n D â y c ư ơ g Á o G i á p T r a n g s ứ c";
         fontPhuKien = gen.generateFont(p);
 
+        p.size = 20;
+        p.color = Color.WHITE;
+        p.characters = "X í c h n h ã n g â n l a n g T ê n t h ú c ư ỡ i";
+        fontTenThuCuoi = gen.generateFont(p);
+
         gen.dispose();
 
         loaiSlotPhuKien = new LoaiTrangBi[ROWS][COLS];
-        loaiSlotPhuKien[0][0] = LoaiTrangBi.GIAP_THU;
-        loaiSlotPhuKien[0][1] = LoaiTrangBi.DAY_CUONG;
-        loaiSlotPhuKien[1][0] = LoaiTrangBi.YEN;
-        loaiSlotPhuKien[1][1] = LoaiTrangBi.TRANG_SUC;
+        loaiSlotPhuKien[0][0] = LoaiTrangBi.TRANG_SUC;
+        loaiSlotPhuKien[0][1] = LoaiTrangBi.YEN;
+        loaiSlotPhuKien[1][0] = LoaiTrangBi.GIAP_THU;
+        loaiSlotPhuKien[1][1] = LoaiTrangBi.DAY_CUONG;
 
         phuKien = new Rectangle[ROWS][COLS];
 
@@ -227,9 +233,7 @@ public class Thu_Cuoi {
 
     public void ve(Batch batch) {
 
-        batch.draw(bg,
-            (Gdx.graphics.getWidth() / 2f) - (bg.getWidth() / 2f),
-            (Gdx.graphics.getHeight() / 2f) - (bg.getHeight() / 2f));
+        batch.draw(bg, (Gdx.graphics.getWidth() / 2f) - (bg.getWidth() / 2f), (Gdx.graphics.getHeight() / 2f) - (bg.getHeight() / 2f));
 
         Texture nut = (thoat == 0) ? nutThoatSau : nutThoatTruoc;
         batch.draw(nut, nutThoat.x, nutThoat.y, nutThoat.width, nutThoat.height);
@@ -239,29 +243,21 @@ public class Thu_Cuoi {
 
                 Rectangle slot = phuKien[r][c];
 
-                batch.draw((r == selectedRow && c == selectedCol) ? oDown : oUp,
-                    slot.x, slot.y, slot.width, slot.height);
+                batch.draw((r == selectedRow && c == selectedCol) ? oDown : oUp, slot.x, slot.y, slot.width, slot.height);
 
                 String text = loaiSlotPhuKien[r][c].getDisplayName();
                 layout.setText(fontPhuKien, text);
 
-                fontPhuKien.draw(batch, layout,
-                    slot.x + (slot.width - layout.width) / 2f,
-                    slot.y + (slot.height + layout.height) / 2f);
+                fontPhuKien.draw(batch, layout, slot.x + (slot.width - layout.width) / 2f, slot.y + (slot.height + layout.height) / 2f);
 
                 Item item = itemsPhuKien[r][c];
                 if (item != null) {
-                    batch.draw(item.getIcon(),
-                        slot.x + 6, slot.y + 6,
-                        slot.width - 12, slot.height - 12);
+                    batch.draw(item.getIcon(), slot.x + 6, slot.y + 6, slot.width - 12, slot.height - 12);
                 }
             }
         }
 
-        batch.draw(
-            (selectedRow == -1 && selectedCol == -1) ? oToDown : oToUp,
-            oThuCuoi.x, oThuCuoi.y, WIDTH, HEIGHT
-        );
+        batch.draw((selectedRow == -1 && selectedCol == -1) ? oToDown : oToUp, oThuCuoi.x, oThuCuoi.y, WIDTH, HEIGHT);
 
         if (thuCuoiItem != null) {
 
@@ -284,9 +280,11 @@ public class Thu_Cuoi {
             }
         }
 
+        String key = (thuCuoiItem == null) ? "Tên thú cưỡi" : thuCuoiItem.getTen();
+        layout.setText(fontTenThuCuoi, key);
+        fontTenThuCuoi.draw(batch, layout, oThuCuoi.x + (WIDTH - layout.width) / 2f, oThuCuoi.y + HEIGHT + layout.height + 20);
+
         layout.setText(font, "Đóng");
-        font.draw(batch, layout,
-            nutThoat.x + (nutThoat.width - layout.width) / 2f,
-            nutThoat.y + (nutThoat.height + layout.height) / 2f);
+        font.draw(batch, layout, nutThoat.x + (nutThoat.width - layout.width) / 2f, nutThoat.y + (nutThoat.height + layout.height) / 2f);
     }
 }
