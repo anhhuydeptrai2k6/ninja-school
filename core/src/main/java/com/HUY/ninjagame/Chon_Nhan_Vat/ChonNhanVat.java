@@ -3,11 +3,15 @@ package com.HUY.ninjagame.Chon_Nhan_Vat;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.Loading_Screen;
+import com.HUY.ninjagame.Item.Item;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.ManHinhTrong.Tone;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.ManHinhTrong.Vach_Ichidai;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
+import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
@@ -44,6 +48,9 @@ public class ChonNhanVat implements Screen {
     private String tenthoat = "Thoát";
     private boolean nhanthoat = false;
 
+    private Tao_Nhan_Vat nhanVat;
+    private Di_Chuyen diChuyen;
+
     public ChonNhanVat(MainGame game){
         this.game = game;
     }
@@ -55,6 +62,20 @@ public class ChonNhanVat implements Screen {
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         backGround = new BackGround();
 
+        diChuyen = new Di_Chuyen();
+        nhanVat = new Tao_Nhan_Vat(diChuyen);
+
+        String aoId = DuLieuHeThong.getDuLieuNguoiChoi().getAoId();
+        if (aoId != null) {
+            Item ao = Item_Test.getItem(aoId);
+            if (ao != null) nhanVat.macItem(ao);
+        }
+
+        String quanId = DuLieuHeThong.getDuLieuNguoiChoi().getQuanId();
+        if (quanId != null) {
+            Item quan = Item_Test.getItem(quanId);
+            if (quan != null) nhanVat.macItem(quan);
+        }
 
         chonnhanvatthuong = new Texture("anh_nen/chonnhanvat_up.png");
         chonnhanvatsang = new Texture("anh_nen/chonnhanvat_down.png");
@@ -123,7 +144,13 @@ public class ChonNhanVat implements Screen {
             }else {
                 batch.draw(chonnhanvatthuong, chonnhanvat[i].x, chonnhanvat[i].y, chonnhanvat[i].width, chonnhanvat[i].height);
             }
-            if (i == 0){
+            if (i == 0 && nhanVat != null){
+
+                float centerX = chonnhanvat[i].x + chonnhanvat[i].width / 2f;
+                float centerY = chonnhanvat[i].y + chonnhanvat[i].height / 2f;
+
+                nhanVat.vePreview(batch, centerX, centerY, 1f);
+
                 layout.setText(fontten, tenAD);
                 float textX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
                 float textY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 35;
