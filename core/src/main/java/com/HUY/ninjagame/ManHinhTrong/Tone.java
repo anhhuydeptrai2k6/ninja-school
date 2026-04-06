@@ -6,6 +6,7 @@ import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.*;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
+import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
@@ -50,6 +51,8 @@ public class Tone implements Screen {
     private float mapH;
 
     private HUD hud;
+
+    private offsetAdminHuyQuang npcAdminHuyQuang;
 
     private DuLieuNguoiChoi duLieuNguoiChoi;
 
@@ -124,6 +127,9 @@ public class Tone implements Screen {
             if (quan != null) nhanVat.macItem(quan);
         }
 
+        npcAdminHuyQuang.load();
+        npcAdminHuyQuang = new offsetAdminHuyQuang(4128, 480);
+
         hud = new HUD(game, nhanVat);
 
         thaotac = new Thaotac(diChuyen, hud);
@@ -137,6 +143,7 @@ public class Tone implements Screen {
         diChuyen.Cap_Nhat(delta);
         gioiHanMap.setGioiHan(diChuyen);
         nhanVat.capNhat(delta);
+        npcAdminHuyQuang.update(delta);
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
         camera.update();
 
@@ -159,6 +166,7 @@ public class Tone implements Screen {
 
         batch.begin();
         batch.draw(toneSauNV, 0,0, mapW, mapH);
+        npcAdminHuyQuang.ve(batch);
         nhanVat.ve(batch);
         batch.draw(toneTruocNV, 0,0, mapW, mapH);
         batch.end();
