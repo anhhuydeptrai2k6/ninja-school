@@ -17,7 +17,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.ScreenUtils;
 
@@ -309,7 +308,7 @@ public class ManHinhLogin implements Screen {
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
             if (nutDK.contains(mouseX, mouseY)){
-                Gdx.net.openURI("http://localhost:63343/WebNinja/src/html/DangKy_DangNhap.html");
+                game.setScreen(new ManHinhRegister(game));
             }
             chonNutDK = -1;
             bamDK = false;
