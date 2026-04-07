@@ -140,18 +140,21 @@ public class HUD {
                     hudTinNhan.xuLyClick(x, y);
                 }
                 else dongHUD();
+                return;
             }
             else if (hudTinhNang.isDangMo()){
                 if (hudTinhNang.clickTrung(x, y)){
                     hudTinhNang.xuLyClick(x, y);
                 }
                 else dongHUD();
+                return;
             }
             else if (hudTongHop.isDangMo()){
                 if (hudTongHop.clickTrung(x, y)){
                     hudTongHop.xuLyClick(x, y);
                 }
                 else dongHUD();
+                return;
             }
             else if (hudBanThan.isDangMo()){
                 if (hudBanThan.isHienHanhTrang()){
@@ -169,12 +172,14 @@ public class HUD {
                     }
                     else dongHUD();
                 }
+                return;
             }
             else if (menuHud.isDangMo()){
                 if (menuHud.clickTrongMenu(x, y)){
                     menuHud.xuLyClick(x, y);
                 }
                 else dongHUD();
+                return;
             }
             else {
                 if (nutMenu.contains(x, y)){
@@ -183,50 +188,70 @@ public class HUD {
             }
         }
 
+        MENU_EVENT menuEvent = menuHud.getMenuEvent();
+        if (menuEvent != MENU_EVENT.NONE){
+            if (menuEvent == MENU_EVENT.BAN_THAN){
+                dongHUD();
+                hudBanThan.mo();
+                menuHud.resetMenuEvent();
+            }
+            else if (menuEvent == MENU_EVENT.TONG_HOP){
+                dongHUD();
+                hudTongHop.mo();
+                menuHud.resetMenuEvent();
+            }
+            else if (menuEvent == MENU_EVENT.TINH_NANG){
+                dongHUD();
+                hudTinhNang.mo();
+                menuHud.resetMenuEvent();
+            }
+            else if (menuEvent == MENU_EVENT.TIN_NHAN){
+                dongHUD();
+                hudTinNhan.mo();
+                menuHud.resetMenuEvent();
+            }
+            else if (menuEvent == MENU_EVENT.THOAT){
+                menuThoat.thucHien();
+                menuHud.resetMenuEvent();
+            }
+            return;
+        }
+
         if (hudTinNhan.isDangMo()){
             hudTinNhan.xuLyPhim();
             hudTinNhan.xuLyKeo();
+            return;
         } else if (hudTinhNang.isDangMo()){
             hudTinhNang.xuLyPhim();
             hudTinhNang.xuLyKeo();
+            return;
         } else if (hudTongHop.isDangMo()){
             hudTongHop.xuLyPhim();
             hudTongHop.xuLyKeo();
+            return;
         } else if (menuHud.isDangMo()){
             menuHud.xuLyPhim();
             menuHud.xuLyKeo();
             menuHud.update(Gdx.graphics.getDeltaTime());
-        }
-
-        MENU_EVENT menuEvent = menuHud.getMenuEvent();
-
-        if (menuEvent == MENU_EVENT.BAN_THAN){
-            dongHUD();
-            hudBanThan.mo();
-            menuHud.resetMenuEvent();
-        }
-
-        if (menuEvent == MENU_EVENT.TONG_HOP){
-            dongHUD();
-            hudTongHop.mo();
-            menuHud.resetMenuEvent();
-        }
-
-        if (menuEvent == MENU_EVENT.TINH_NANG){
-            dongHUD();
-            hudTinhNang.mo();
-            menuHud.resetMenuEvent();
-        }
-
-        if (menuEvent == MENU_EVENT.TIN_NHAN){
-            dongHUD();
-            hudTinNhan.mo();
-            menuHud.resetMenuEvent();
-        }
-
-        if (menuEvent == MENU_EVENT.THOAT){
-            menuThoat.thucHien();
-            menuHud.resetMenuEvent();
+            return;
+        } else if (hudBanThan.isDangMo()){
+            if (hudBanThan.isHienHanhTrang()){
+                hudBanThan.xuLyPhim();
+                hudBanThan.xuLyKeo();
+            }
+            else if (hudBanThan.isHienTrangBi()){
+                hudBanThan.xuLyPhim();
+                hudBanThan.xuLyKeo();
+            }
+            else if (hudBanThan.isHienThuCuoi()){
+                hudBanThan.xuLyPhim();
+                hudBanThan.xuLyKeo();
+            }
+            else {
+                hudBanThan.xuLyPhim();
+                hudBanThan.xuLyKeo();
+            }
+            return;
         }
     }
 

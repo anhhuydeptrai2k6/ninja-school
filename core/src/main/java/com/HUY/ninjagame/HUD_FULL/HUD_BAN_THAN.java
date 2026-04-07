@@ -94,6 +94,7 @@ public class HUD_BAN_THAN {
 
     public void xuLyPhim(){
         if (!dangMo) return;
+        if (hienHanhTrang || hienTrangBi || hienThuCuoi) return;  // Không xử lý phím khi đang ở sub-HUD
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)){
             nutDuocChon--;
@@ -165,6 +166,7 @@ public class HUD_BAN_THAN {
 
     public void xuLyKeo(){
         if (!dangMo) return;
+        if (hienHanhTrang || hienTrangBi || hienThuCuoi) return;
 
         float w = 110f;
         float khoangCach = 8f;
@@ -196,7 +198,6 @@ public class HUD_BAN_THAN {
     public void update() {
         if (!dangMo) return;
 
-        xuLyPhim();
         xuLyKeo();
 
         if (hienHanhTrang) {
