@@ -15,8 +15,7 @@ public class offsetAdminHuyQuang {
     private static Texture[] dau = new Texture[3];
     private static Texture than;
     private static Texture chan;
-    private static Texture[] haoQuang = new Texture[4];
-    private static Texture[] danhHieu = new Texture[4];
+    private static Texture[] haoQuang = new Texture[5];
 
     private static BitmapFont font;
     private static String ten = "Admin Huy Quang";
@@ -33,7 +32,6 @@ public class offsetAdminHuyQuang {
     private float timeDauAnim = 0f;
 
     private int haoQuangFrame = 0;
-    private int danhHieuFrame = 0;
 
     public static void load() {
         dau[0] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/dau_dung_im_1.png");
@@ -45,15 +43,14 @@ public class offsetAdminHuyQuang {
         haoQuang[1] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_2.png");
         haoQuang[2] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_3.png");
         haoQuang[3] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_4.png");
-        danhHieu[0] = new Texture("danh_hieu/de_nhat_1.png");
-        danhHieu[1] = new Texture("danh_hieu/de_nhat_2.png");
-        danhHieu[2] = new Texture("danh_hieu/de_nhat_3.png");
-        danhHieu[3] = new Texture("danh_hieu/de_nhat_4.png");
+        haoQuang[4] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_5.png");
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 15;
+        parameter.size = 14;
         parameter.color = Color.GOLD;
+        parameter.borderWidth = 0.5f;
+        parameter.borderColor = Color.GOLD;
         parameter.characters = "Admin Huy Quang";
         font = generator.generateFont(parameter);
         generator.dispose();
@@ -82,11 +79,9 @@ public class offsetAdminHuyQuang {
             timeDauAnim = 0;
             dauAnimFrame++;
             haoQuangFrame++;
-            danhHieuFrame++;
 
             if(dauAnimFrame >= dau.length) dauAnimFrame = 0;
             if(haoQuangFrame >= haoQuang.length) haoQuangFrame = 0;
-            if(danhHieuFrame >= danhHieu.length) danhHieuFrame = 0;
         }
     }
 
@@ -96,11 +91,10 @@ public class offsetAdminHuyQuang {
         float nhunThan = thanOffset[dauFrame];
 
         layout.setText(font, ten);
-        float textX = x + 16f - layout.width / 2f;
-        float textY = y + 110f;
+        float textX = x + 18f - layout.width / 2f;
+        float textY = y + 100f;
 
-        batch.draw(haoQuang[haoQuangFrame], x - 25f, y, haoQuang[haoQuangFrame].getWidth() / 2f, haoQuang[haoQuangFrame].getHeight() / 2f);
-        batch.draw(danhHieu[danhHieuFrame], x - 55f, y + 100f, danhHieu[danhHieuFrame].getWidth() / 2.5f, danhHieu[danhHieuFrame].getHeight() / 2.5f);
+        batch.draw(haoQuang[haoQuangFrame], x - 6f, y, haoQuang[haoQuangFrame].getWidth(), haoQuang[haoQuangFrame].getHeight());
         font.draw(batch, ten, textX, textY);
         batch.draw(chan, x + 8f, y);
         batch.draw(than, x, y + 4f + nhunThan);

@@ -3,6 +3,7 @@ package com.HUY.ninjagame.Man_Hinh_Ngoai;
 import com.HUY.ninjagame.Chon_Nhan_Vat.ChonNhanVat;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.MainGame;
+import com.HUY.ninjagame.He_thong.Toast;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -10,7 +11,6 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.Color;
@@ -54,6 +54,10 @@ public class ManHinhChinh implements Screen  {
 
     private boolean vuakeo = false;
 
+    private Toast toast;
+    private boolean bamChoiTiep = false;
+    private boolean bamChoiMoi = false;
+
 
     public ManHinhChinh (MainGame game){
         this.game = game;
@@ -65,6 +69,8 @@ public class ManHinhChinh implements Screen  {
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        toast = new Toast("", false);
 
         backGround = new BackGround();
 
@@ -124,10 +130,53 @@ public class ManHinhChinh implements Screen  {
 
         backGround.veBackground(batch, camera, 1, delta, Gdx.graphics.getWidth());
 
+        if (DuLieuHeThong.getUserTraVe() != null){
+            chutrennut[0] = "Chơi tiếp: " + DuLieuHeThong.getUserTraVe().username;
+        } else {
+            chutrennut[0] = "Chơi tiếp";
+        }
+
+        chutrennut[1] = "Chơi mới";
+        chutrennut[2] = "Đổi tài khoản";
+        chutrennut[3] = "Máy Chủ : ";
+
         batch.begin();
+
         batch.draw(ninja, 380, 380, 280, 150);
+
+        for (int i = 0; i < nutdangnhap.length; i++){
+            if (i == nutduocchon){
+                batch.draw(nutdangnhapsang, nutdangnhap[i].x, nutdangnhap[i].y, nutdangnhap[i].width, nutdangnhap[i].height);
+            } else {
+                batch.draw(nutdangnhapthuong, nutdangnhap[i].x, nutdangnhap[i].y, nutdangnhap[i].width, nutdangnhap[i].height);
+            }
+
+            layout.setText(font, chutrennut[i]);
+            float textX = nutdangnhap[i].x + (nutdangnhap[i].width - layout.width) / 2;
+            float textY = nutdangnhap[i].y + (nutdangnhap[i].height + layout.height) / 2 - 7;
+            font.draw(batch, layout, textX, textY);
+        }
         batch.end();
 
+        if (toast != null && toast.isHienThongBao()) {
+            batch.begin();
+            toast.ve(batch);
+            batch.end();
+            toast.xuLyClick();
+            toast.xuLyKeyPress();
+            return;
+        }
+
+        if (toast == null || !toast.isHienThongBao()) {
+            if (bamChoiTiep) {
+                game.setScreen(new ManHinhLogin(game));
+                bamChoiTiep = false;
+            }
+            if (bamChoiMoi) {
+                game.setScreen(new ManHinhRegister(game));
+                bamChoiMoi = false;
+            }
+        }
 
         if (Gdx.input.justTouched() && !dangkeo){
             int mouseX = Gdx.input.getX();
@@ -142,9 +191,14 @@ public class ManHinhChinh implements Screen  {
                         if (DuLieuHeThong.getUserTraVe() != null) {
                             game.setScreen(new ChonNhanVat(game));
                         } else {
-                            game.setScreen(new ManHinhLogin(game));
+                            toast = new Toast("Bạn cần đăng nhập để tiếp tục chơi !", true);
+                            bamChoiTiep = true;
                         }
-                    };
+                    }
+                    if (i == 1) {
+                        toast = new Toast("Bạn cần đăng ký tài khoản để lưu giữ tiến trình chơi !", true);
+                        bamChoiMoi = true;
+                    }
                     if (i == 2) game.setScreen(new ManHinhLogin(game));
                     if (i == 3){
                         hiendanhsach = true;
@@ -231,31 +285,6 @@ public class ManHinhChinh implements Screen  {
                 offsettargetX = minkeo;
             }
         }
-
-        if (DuLieuHeThong.getUserTraVe() != null){
-            chutrennut[0] = "Chơi tiếp: " + DuLieuHeThong.getUserTraVe().username;
-        } else {
-            chutrennut[0] = "Chơi tiếp";
-        }
-
-        chutrennut[1] = "Chơi mới";
-        chutrennut[2] = "Đổi tài khoản";
-        chutrennut[3] = "Máy Chủ : ";
-
-        batch.begin();
-        for (int i = 0; i < nutdangnhap.length; i++){
-            if (i == nutduocchon){
-                batch.draw(nutdangnhapsang, nutdangnhap[i].x, nutdangnhap[i].y, nutdangnhap[i].width, nutdangnhap[i].height);
-            } else {
-                batch.draw(nutdangnhapthuong, nutdangnhap[i].x, nutdangnhap[i].y, nutdangnhap[i].width, nutdangnhap[i].height);
-            }
-
-            layout.setText(font, chutrennut[i]);
-            float textX = nutdangnhap[i].x + (nutdangnhap[i].width - layout.width) / 2;
-            float textY = nutdangnhap[i].y + (nutdangnhap[i].height + layout.height) / 2 - 7;
-            font.draw(batch, layout, textX, textY);
-        }
-        batch.end();
 
         if (hiendanhsach){
 
