@@ -2,6 +2,7 @@ package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.MainGame;
+import com.HUY.ninjagame.He_thong.Toast;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.HUY.ninjagame.network.ApiService;
 import com.HUY.ninjagame.network.DTO.UserTraVe;
@@ -52,6 +53,8 @@ public class ManHinhLogin implements Screen {
 
     private String[] taiKhoan = {"", ""};
 
+    private Toast toast;
+
     public ManHinhLogin(MainGame game){
         this.game = game;
     }
@@ -61,6 +64,8 @@ public class ManHinhLogin implements Screen {
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        toast = new Toast("", false);
 
         backGround = new BackGround();
 
@@ -153,32 +158,10 @@ public class ManHinhLogin implements Screen {
         backGround.veBackground(batch, camera, 1, delta, Gdx.graphics.getWidth());
 
         batch.begin();
+
         batch.draw(khungdangnhap, 315, 195, 380, 180);
         batch.draw(ninja, 380, 360, 280, 150);
-        batch.end();
 
-        if (Gdx.input.justTouched()){
-            int mouseX = Gdx.input.getX();
-            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-
-            for (int i = 0; i < otaikhoan.length; i++){
-                if (otaikhoan[i].contains(mouseX, mouseY)){
-                    oduocchon = i;
-                    break;
-                }else oduocchon = -1;
-            }
-        }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
-            if (oduocchon < otaikhoan.length - 1){
-                oduocchon++;
-            }else oduocchon = 0;
-        }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
-            if (oduocchon > 0){
-                oduocchon--;
-            }else oduocchon = otaikhoan.length - 1;
-        }
-        batch.begin();
         for (int i = 0; i<otaikhoan.length; i++){
             if (i == oduocchon){
                 batch.draw(otaikhoansang, otaikhoan[i].x, otaikhoan[i].y, otaikhoan[i].width, otaikhoan[i].height);
@@ -212,7 +195,62 @@ public class ManHinhLogin implements Screen {
 
             fontVe.draw(batch, layout, textX, textY);
         }
+
+        for (int i = 0; i< 1; i++){
+            if (i == chonnutok){
+                batch.draw(oOKsau, nutok.x, nutok.y, nutok.width, nutok.height);
+            }else batch.draw(oOKtruoc, nutok.x, nutok.y, nutok.width, nutok.height);
+        }
+        if (chonNutDK == 0){
+            batch.draw(oDKsau, nutDK.x, nutDK.y, nutDK.width, nutDK.height);
+        } else {
+            batch.draw(oDKtruoc, nutDK.x, nutDK.y, nutDK.width, nutDK.height);
+        }
+
+        layout.setText(fontonho, chuok);
+        float textX = nutok.x + (nutok.width - layout.width) / 2;
+        float textY = nutok.y + (nutok.height + layout.height) / 2 - 2;
+        fontonho.draw(batch, layout, textX, textY);
+
+        layout.setText(fontonho, chuDK);
+        float dkTextX = nutDK.x + (nutDK.width - layout.width) / 2;
+        float dkTextY = nutDK.y + (nutDK.height + layout.height) / 2 - 2;
+        fontonho.draw(batch, layout, dkTextX, dkTextY);
         batch.end();
+
+        if (toast != null && toast.isHienThongBao()){
+
+            batch.begin();
+            toast.ve(batch);
+            batch.end();
+
+            toast.xuLyClick();
+            toast.xuLyKeyPress();
+
+            return;
+        }
+
+        if (Gdx.input.justTouched()){
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            for (int i = 0; i < otaikhoan.length; i++){
+                if (otaikhoan[i].contains(mouseX, mouseY)){
+                    oduocchon = i;
+                    break;
+                }else oduocchon = -1;
+            }
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
+            if (oduocchon < otaikhoan.length - 1){
+                oduocchon++;
+            }else oduocchon = 0;
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
+            if (oduocchon > 0){
+                oduocchon--;
+            }else oduocchon = otaikhoan.length - 1;
+        }
 
         if (Gdx.input.justTouched()){
             int mouseX = Gdx.input.getX();
@@ -240,6 +278,9 @@ public class ManHinhLogin implements Screen {
                     DuLieuHeThong.setUserTraVe(userTraVe);
                     game.setScreen(new ManHinhChinh(game));
                 }
+                else {
+                    toast = new Toast("Tài khoản hoặc mật khẩu không chính xác!", true);
+                }
             }else chonnutok = -1;
             bamok = false;
         }
@@ -248,6 +289,9 @@ public class ManHinhLogin implements Screen {
             if (userTraVe != null){
                 DuLieuHeThong.setUserTraVe(userTraVe);
                 game.setScreen(new ManHinhChinh(game));
+            }
+            else {
+                toast = new Toast("Tài khoản hoặc mật khẩu không chính xác!", true);
             }
         }
 
@@ -270,28 +314,6 @@ public class ManHinhLogin implements Screen {
             chonNutDK = -1;
             bamDK = false;
         }
-        batch.begin();
-        for (int i = 0; i< 1; i++){
-            if (i == chonnutok){
-                batch.draw(oOKsau, nutok.x, nutok.y, nutok.width, nutok.height);
-            }else batch.draw(oOKtruoc, nutok.x, nutok.y, nutok.width, nutok.height);
-        }
-        if (chonNutDK == 0){
-            batch.draw(oDKsau, nutDK.x, nutDK.y, nutDK.width, nutDK.height);
-        } else {
-            batch.draw(oDKtruoc, nutDK.x, nutDK.y, nutDK.width, nutDK.height);
-        }
-
-        layout.setText(fontonho, chuok);
-        float textX = nutok.x + (nutok.width - layout.width) / 2;
-        float textY = nutok.y + (nutok.height + layout.height) / 2 - 2;
-        fontonho.draw(batch, layout, textX, textY);
-
-        layout.setText(fontonho, chuDK);
-        float dkTextX = nutDK.x + (nutDK.width - layout.width) / 2;
-        float dkTextY = nutDK.y + (nutDK.height + layout.height) / 2 - 2;
-        fontonho.draw(batch, layout, dkTextX, dkTextY);
-        batch.end();
     }
     @Override
     public void resume() {}

@@ -23,6 +23,7 @@ public class MainGame extends Game {
 
         Item_Test.load();
         Xu_Ly_Thu_Cuoi.load();
+        Toast.loadAssets();
 
         setScreen(new Khoidong(this));
     }
