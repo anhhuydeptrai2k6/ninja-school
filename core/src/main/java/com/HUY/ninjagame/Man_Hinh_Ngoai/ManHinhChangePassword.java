@@ -217,12 +217,9 @@ public class ManHinhChangePassword implements Screen {
 
                 if (input[0].equals("") || input[1].equals("") || input[2].equals("") || input[3].equals("")) {
                     toast = new Toast("Vui lòng điền đầy đủ thông tin!", true);
-                } else
-
-                if (input[1].equals(input[2])) {
+                } else if (input[1].equals(input[2])) {
                     toast = new Toast("Mật khẩu mới phải khác mật khẩu cũ!", true);
-                }
-                if (!input[2].equals(input[3])) {
+                } else if (!input[2].equals(input[3])) {
                     toast = new Toast("Mật khẩu không khớp !", true);
                 } else {
                     boolean success = ApiService.DoiMatKhau(input[0], input[1], input[2]);
