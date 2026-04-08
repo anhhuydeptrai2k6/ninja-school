@@ -38,6 +38,12 @@ public class ManHinhRegister implements Screen {
     private boolean bamDK = false;
     private String chuDK = "Đăng ký";
 
+    private Texture oDoiTruoc, oDoiSau;
+    private Rectangle nutDoi;
+    private int chonNutDoi = -1;
+    private boolean bamDoi = false;
+    private String chuDoi = "Đổi mật khẩu";
+
     private BitmapFont fonttruoc, fontsau, fontonho;
     private GlyphLayout layout;
 
@@ -83,7 +89,7 @@ public class ManHinhRegister implements Screen {
 
         parameter.size = 20;
         parameter.color = Color.WHITE;
-        parameter.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "àáạảãâăđêôơư ậ ẩ Đ";
+        parameter.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "àáạảãâăđêôơư ậ ẩ Đ ổ";
         fonttruoc = generator.generateFont(parameter);
 
         parameter.size = 16;
@@ -98,6 +104,10 @@ public class ManHinhRegister implements Screen {
         oDKtruoc = new Texture("anh_nen/nutnho_up.png");
         oDKsau = new Texture("anh_nen/nutnho_down.png");
         nutDK = new Rectangle(880, 0, 130, 40);
+
+        oDoiTruoc = new Texture("anh_nen/nutnho_up.png");
+        oDoiSau = new Texture("anh_nen/nutnho_down.png");
+        nutDoi = new Rectangle(0, 0, 130, 40);
 
         Gdx.input.setInputProcessor(new InputAdapter() {
             public boolean keyTyped(char character) {
@@ -176,6 +186,17 @@ public class ManHinhRegister implements Screen {
         float y = nutDK.y + (nutDK.height + layout.height) / 2 - 2;
         fontonho.draw(batch, layout, x, y);
 
+        if (chonNutDoi == 0) {
+            batch.draw(oDoiSau, nutDoi.x, nutDoi.y, nutDoi.width, nutDoi.height);
+        } else {
+            batch.draw(oDoiTruoc, nutDoi.x, nutDoi.y, nutDoi.width, nutDoi.height);
+        }
+
+        layout.setText(fontonho, chuDoi);
+        float tx = nutDoi.x + (nutDoi.width - layout.width) / 2;
+        float ty = nutDoi.y + (nutDoi.height + layout.height) / 2 - 2;
+        fontonho.draw(batch, layout, tx, ty);
+
         batch.end();
 
         if (toast != null && toast.isHienThongBao()) {
@@ -208,9 +229,14 @@ public class ManHinhRegister implements Screen {
                 bamDK = true;
                 chonNutDK = 0;
             }
+
+            if (nutDoi.contains(mx, my)) {
+                bamDoi = true;
+                chonNutDoi = 0;
+            }
         }
 
-        if (bamDK && !Gdx.input.isTouched()) {
+        if (bamDK && !Gdx.input.isTouched() && !bamDoi) {
             int mx = Gdx.input.getX();
             int my = Gdx.graphics.getHeight() - Gdx.input.getY();
 
@@ -235,6 +261,17 @@ public class ManHinhRegister implements Screen {
 
             chonNutDK = -1;
             bamDK = false;
+        }
+
+        if (bamDoi && Gdx.input.isTouched() && !bamDK) {
+            int mx = Gdx.input.getX();
+            int my = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+            if (nutDoi.contains(mx, my)) {
+                chonNutDoi = -1;
+                bamDoi = false;
+                game.setScreen(new ManHinhChangePassword(game));
+            }
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) {

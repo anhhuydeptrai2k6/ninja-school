@@ -100,6 +100,28 @@ public class ApiService {
         return null;
     }
 
+    public static boolean DoiMatKhau(String username, String oldPassword, String newPassword){
+        try {
+            URL url = new URL(BASE_URL + "/auth/change-password");
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("PUT");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+
+            String jsonInput = String.format("{\"username\":\"%s\",\"oldPassword\":\"%s\",\"newPassword\":\"%s\"}", username, oldPassword, newPassword);
+
+            try (OutputStream outputStream = connection.getOutputStream()){
+                byte[] input = jsonInput.getBytes("utf-8");
+                outputStream.write(input, 0, input.length);
+            }
+            return connection.getResponseCode() == 200;
+        }
+        catch (Exception e){
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public static boolean SaveGame(UserTraVe userTraVe){
         try {
             Gson gson = new Gson();
