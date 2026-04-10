@@ -7,6 +7,9 @@ public class DuLieuNguoiChoi {
     private static String quanId;
     private boolean dangLat;
     private static String mapId;
+    private int yen;
+    private int xu;
+    private int luong;
 
 
     public DuLieuNguoiChoi(){
@@ -16,6 +19,9 @@ public class DuLieuNguoiChoi {
         quanId = DuLieuHeThong.getUserTraVe().quanId;
         this.dangLat = false;
         mapId = DuLieuHeThong.getUserTraVe().mapId;
+        this.yen = DuLieuHeThong.getUserTraVe().yen;
+        this.xu = DuLieuHeThong.getUserTraVe().xu;
+        this.luong = DuLieuHeThong.getUserTraVe().luong;
 
         DuLieuHeThong.setDuLieuNguoiChoi(this);
     }
@@ -66,5 +72,71 @@ public class DuLieuNguoiChoi {
 
     public static String getMapId() {
         return mapId;
+    }
+
+    public int getYen() {
+        return yen;
+    }
+
+    public void setYen(int yen) {
+        this.yen = yen;
+    }
+
+    public boolean truYen(int soLuong){
+        if (soLuong > yen){
+            return false;
+        }
+        else {
+            yen -= soLuong;
+            return true;
+        }
+    }
+
+    public void congYen(int soLuong){
+        yen += soLuong;
+    }
+
+    public int getXu() {
+        return xu;
+    }
+
+    public void setXu(int xu) {
+        this.xu = xu;
+    }
+
+    public boolean truXu(int soLuong){
+        if (soLuong > xu){
+            return false;
+        }
+        else {
+            xu -= soLuong;
+            return true;
+        }
+    }
+
+    public void congXu(int soLuong){
+        xu += soLuong;
+    }
+
+    public int getLuong() {
+        return luong;
+    }
+
+    public void setLuong(int luong) {
+        this.luong = luong;
+    }
+
+    public boolean truLuong(int soLuong){
+        if (soLuong > luong){
+            return false;
+        }
+        else {
+            luong -= soLuong;
+            return true;
+        }
+    }
+
+    public void congLuong(int soLuong){
+        luong += soLuong;
     }
 }

@@ -1,5 +1,7 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
+import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.HUD_FULL.HUD_Item;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
@@ -14,6 +16,8 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Rectangle;
+
+import java.text.DecimalFormat;
 
 public class Ve_Hanh_Trang {
     private Texture hanhTrang;
@@ -44,6 +48,11 @@ public class Ve_Hanh_Trang {
     private Thu_Cuoi thuCuoi;
     private Tao_Nhan_Vat nhanVat;
 
+    private DuLieuNguoiChoi duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
+    private BitmapFont fontTien;
+    private BitmapFont fontLuong;
+    private DecimalFormat decimalFormat = new DecimalFormat("#,###");
+
     public Ve_Hanh_Trang(Trang_Bi trangBi, Thu_Cuoi thuCuoi, Tao_Nhan_Vat nhanVat) {
         this.trangBi = trangBi;
         this.nhanVat = nhanVat;
@@ -64,6 +73,24 @@ public class Ve_Hanh_Trang {
         parameter.color = Color.GOLD;
         parameter.characters = "Đóng";
         font = generator.generateFont(parameter);
+
+        parameter.size = 16;
+        parameter.color = Color.WHITE;
+        parameter.borderWidth = 0.5f;
+        parameter.borderColor = Color.WHITE;
+        parameter.characters = "Yên: 0123456789 Xu: 0123456789 .";
+        fontTien = generator.generateFont(parameter);
+
+        parameter.size = 16;
+        parameter.color = Color.GOLD;
+        parameter.borderWidth = 0.5f;
+        parameter.borderColor = Color.GOLD;
+        parameter.characters = "Lượng: 0123456789 .";
+        fontLuong = generator.generateFont(parameter);
+
+        decimalFormat.setGroupingSize(3);
+        decimalFormat.setGroupingUsed(true);
+
         generator.dispose();
 
         slots = new Rectangle[ROWS][COLS];
@@ -277,6 +304,21 @@ public class Ve_Hanh_Trang {
                 }
             }
         }
+
+        float bgX = (Gdx.graphics.getWidth() / 2f) - (hanhTrang.getWidth() / 2f);
+        float bgY = (Gdx.graphics.getHeight() / 2f) - (hanhTrang.getHeight() / 2f);
+
+        String yenText = "Yên: " + decimalFormat.format(duLieuNguoiChoi.getYen());
+        String xuText = "Xu: " + decimalFormat.format(duLieuNguoiChoi.getXu());
+        String luongText = "Lượng: " + decimalFormat.format(duLieuNguoiChoi.getLuong());
+
+        layout.setText(fontTien, yenText);
+        fontTien.draw(batch, layout, bgX + hanhTrang.getWidth() - layout.width - 15f, bgY + 45f);
+
+        fontTien.draw(batch, xuText, bgX + 15f, bgY + 45f);
+
+        layout.setText(fontLuong, luongText);
+        fontLuong.draw(batch, layout, bgX + hanhTrang.getWidth() / 2f - layout.width / 2f - 10f, bgY + 20f);
 
         hudItem.ve(batch);
     }

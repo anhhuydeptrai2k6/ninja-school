@@ -12,5 +12,7 @@ public class UserTraVe {
     public String aoId;
     public String quanId;
 
-
+    public int yen;
+    public int xu;
+    public int luong;
 }
