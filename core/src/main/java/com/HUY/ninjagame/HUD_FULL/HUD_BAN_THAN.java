@@ -58,9 +58,10 @@ public class HUD_BAN_THAN {
         nutSang = new Texture("anh_nen/nutvuong_down.png");
 
         trangBi = new Trang_Bi(nhanVat, null);
-        thuCuoi = new Thu_Cuoi();
+        thuCuoi = new Thu_Cuoi(null);
         hanhTrang = new Ve_Hanh_Trang(trangBi, thuCuoi, nhanVat);
         trangBi.setHanhTrang(hanhTrang);
+        thuCuoi.setHanhTrang(hanhTrang);
 
         nut = new Rectangle[tenNut.length];
 

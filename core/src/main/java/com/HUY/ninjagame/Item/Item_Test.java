@@ -29,8 +29,7 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,15f,1f),
             new Offset_Trang_Phuc(1f,17f,1.16f),
             new Offset_Trang_Phuc(0,17f,1f),
-            new Offset_Trang_Phuc(-3f,28f,1.1f),
-            null
+            new Offset_Trang_Phuc(-3f,28f,1.1f)
         );
 
         quan_0x = new Item(
@@ -42,8 +41,7 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
-            new Offset_Trang_Phuc(0,0f,1f),
-            null
+            new Offset_Trang_Phuc(0,0f,1f)
         );
 
         ao_9x = new Item(
@@ -55,8 +53,7 @@ public class Item_Test {
             new Offset_Trang_Phuc(-2f,18f,1f),
             new Offset_Trang_Phuc(0f,18f,1.1f),
             new Offset_Trang_Phuc(0f,23f,1.2f),
-            new Offset_Trang_Phuc(-3f,31f,1.1f),
-            null
+            new Offset_Trang_Phuc(-3f,31f,1.1f)
         );
 
         quan_9x = new Item(
@@ -68,8 +65,7 @@ public class Item_Test {
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,6f,1f),
-            new Offset_Trang_Phuc(0,0f,1f),
-            null
+            new Offset_Trang_Phuc(0,0f,1f)
         );
 
         soi_trang = new Item(
@@ -78,8 +74,7 @@ public class Item_Test {
             new Texture("item/thu_cuoi/soi_trang/icon.png"),
             LoaiTrangBi.THU_CUOI,
             null,
-            null,null,null,null,
-            "soi"
+            null,null,null,null
         );
 
         items.put(ao_0x.getId(), ao_0x);

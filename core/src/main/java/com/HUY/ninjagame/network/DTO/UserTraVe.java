@@ -11,6 +11,7 @@ public class UserTraVe {
 
     public String aoId;
     public String quanId;
+    public String thuCuoiId;
 
     public int yen;
     public int xu;

@@ -81,11 +81,23 @@ public class ApiService {
                 String mapId = jsonObject.get("mapId").getAsString();
                 userTraVe.mapId = mapId;
 
-                String aoId = jsonObject.get("aoId").getAsString();
+                String aoId = null;
+                if (jsonObject.has("aoId") && !jsonObject.get("aoId").isJsonNull()) {
+                    aoId = jsonObject.get("aoId").getAsString();
+                }
                 userTraVe.aoId = aoId;
 
-                String quanId = jsonObject.get("quanId").getAsString();
+                String quanId = null;
+                if (jsonObject.has("quanId") && !jsonObject.get("quanId").isJsonNull()) {
+                    quanId = jsonObject.get("quanId").getAsString();
+                }
                 userTraVe.quanId = quanId;
+
+                String thuCuoiId = null;
+                if (jsonObject.has("thuCuoiId") && !jsonObject.get("thuCuoiId").isJsonNull()) {
+                    thuCuoiId = jsonObject.get("thuCuoiId").getAsString();
+                }
+                userTraVe.thuCuoiId = thuCuoiId;
 
                 int yen = jsonObject.get("yen").getAsInt();
                 userTraVe.yen = yen;
@@ -142,6 +154,7 @@ public class ApiService {
             jsonObject.addProperty("mapId", userTraVe.mapId);
             jsonObject.addProperty("aoId", userTraVe.aoId);
             jsonObject.addProperty("quanId", userTraVe.quanId);
+            jsonObject.addProperty("thuCuoiId", userTraVe.thuCuoiId);
             jsonObject.addProperty("yen", userTraVe.yen);
             jsonObject.addProperty("xu", userTraVe.xu);
             jsonObject.addProperty("luong", userTraVe.luong);

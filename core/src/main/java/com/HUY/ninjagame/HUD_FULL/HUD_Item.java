@@ -38,8 +38,10 @@ public class HUD_Item {
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
 
-        parameter.size = 14;
+        parameter.size = 15;
         parameter.color = Color.GOLD;
+        parameter.borderWidth = 0.5f;
+        parameter.borderColor = Color.GOLD;
 
         String chars = "";
         for(String s : tenNut){

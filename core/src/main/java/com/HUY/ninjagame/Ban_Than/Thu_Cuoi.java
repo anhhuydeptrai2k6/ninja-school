@@ -1,8 +1,11 @@
 package com.HUY.ninjagame.Ban_Than;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.Item.Item;
+import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
+import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -59,7 +62,10 @@ public class Thu_Cuoi {
     private boolean bamCat = false;
     private Item itemDaCat = null;
 
-    public Thu_Cuoi() {
+    private Ve_Hanh_Trang hanhTrang;
+
+    public Thu_Cuoi(Ve_Hanh_Trang hanhTrang) {
+        this.hanhTrang = hanhTrang;
 
         bg = new Texture("tinhnang/thucuoi.png");
         oUp = new Texture("tinhnang/odenvien_up.png");
@@ -121,6 +127,14 @@ public class Thu_Cuoi {
         nutCatSau = new Texture("anh_nen/nutnho_down.png");
 
         nutCat = new Rectangle(10, 0, 130, 40);
+
+        String id = DuLieuHeThong.getDuLieuNguoiChoi().getThuCuoiId();
+        if (id != null) {
+            Item item = Item_Test.getItem(id);
+            if (item != null){
+                equipItem(item, null);
+            }
+        }
     }
 
 
@@ -203,6 +217,7 @@ public class Thu_Cuoi {
 
             idThuDangChon = null;
             nv.xuongThu();
+            DuLieuHeThong.getDuLieuNguoiChoi().setThuCuoiId(null);
 
             return old;
         }
@@ -242,10 +257,15 @@ public class Thu_Cuoi {
             Item old = thuCuoiItem;
             thuCuoiItem = item;
 
-            String id = item.getIdThuCuoi();
+            String id = item.getId();
             if (id != null) {
                 idThuDangChon = id;
-                nv.cuoiThu(id);
+
+                if (nv != null) {
+                    nv.cuoiThu(id);
+                }
+
+                DuLieuHeThong.getDuLieuNguoiChoi().setThuCuoiId(id);
             }
 
             return old;
@@ -290,6 +310,20 @@ public class Thu_Cuoi {
         return false;
     }
 
+    public void setHanhTrang(Ve_Hanh_Trang hanhTrang){
+        this.hanhTrang = hanhTrang;
+
+        if (this.hanhTrang != null) {
+            String thuId = DuLieuHeThong.getDuLieuNguoiChoi().getThuCuoiId();
+            if (thuId != null) {
+                Item thu = Item_Test.getItem(thuId);
+                if (thu != null){
+                    hanhTrang.removeItem(thu);
+                }
+            }
+        }
+    }
+
     public void ve(Batch batch) {
 
         batch.draw(bg, (Gdx.graphics.getWidth() / 2f) - (bg.getWidth() / 2f), (Gdx.graphics.getHeight() / 2f) - (bg.getHeight() / 2f));
@@ -320,8 +354,13 @@ public class Thu_Cuoi {
 
         if (thuCuoiItem != null) {
 
-            String id = thuCuoiItem.getIdThuCuoi();
-            com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Thu_Cuoi thu = com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi.get(id);
+            String itemId = DuLieuHeThong.getDuLieuNguoiChoi().getThuCuoiId();
+            Item item = Item_Test.getItem(itemId);
+
+            com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Thu_Cuoi thu = null;
+            if (item != null) {
+                thu = Xu_Ly_Thu_Cuoi.get(item.getId());
+            }
 
             if (thu != null) {
 

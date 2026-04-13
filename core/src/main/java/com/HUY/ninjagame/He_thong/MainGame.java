@@ -21,8 +21,8 @@ public class MainGame extends Game {
     @Override
     public void create() {
 
-        Item_Test.load();
         Xu_Ly_Thu_Cuoi.load();
+        Item_Test.load();
         Toast.loadAssets();
 
         setScreen(new Khoidong(this));
@@ -40,6 +40,10 @@ public class MainGame extends Game {
             userLuu.mapId = DuLieuNguoiChoi.getMapId();
             userLuu.aoId = DuLieuNguoiChoi.getAoId();
             userLuu.quanId = DuLieuNguoiChoi.getQuanId();
+            userLuu.thuCuoiId = DuLieuNguoiChoi.getThuCuoiId();
+            userLuu.yen = duLieuNguoiChoi.getYen();
+            userLuu.xu = duLieuNguoiChoi.getXu();
+            userLuu.luong = duLieuNguoiChoi.getLuong();
             ApiService.SaveGame(userLuu);
         }
     }

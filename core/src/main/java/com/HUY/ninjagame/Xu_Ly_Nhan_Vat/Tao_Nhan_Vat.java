@@ -34,10 +34,28 @@ public class Tao_Nhan_Vat {
 
         this.trangPhuc = new Trang_Phuc();
 
-        equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().aoId));
-        equipItemWithoutSaving(Item_Test.getItem(DuLieuHeThong.getUserTraVe().quanId));
+        String aoId = DuLieuHeThong.getUserTraVe().aoId;
+        String quanId = DuLieuHeThong.getUserTraVe().quanId;
 
-        cuoiThu("soi_trang");
+        Item ao = Item_Test.getItem(aoId);
+        Item quan = Item_Test.getItem(quanId);
+
+        if (ao == null) {
+            ao = Item_Test.getItem("ao_0x");
+        }
+        if (quan == null) {
+            quan = Item_Test.getItem("quan_0x");
+        }
+
+        equipItemWithoutSaving(ao);
+        equipItemWithoutSaving(quan);
+
+        String itemId = DuLieuHeThong.getUserTraVe().thuCuoiId;
+        Item item = Item_Test.getItem(itemId);
+
+        if(item != null){
+            cuoiThu(item.getId());
+        }
     }
 
     public void setDiChuyen(Di_Chuyen diChuyen) {
@@ -45,6 +63,7 @@ public class Tao_Nhan_Vat {
     }
 
     private void equipItemWithoutSaving(Item item){
+        if (item == null) return;
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.AO){
 
@@ -90,6 +109,7 @@ public class Tao_Nhan_Vat {
     }
 
     public void macItem(Item item){
+        if (item == null) return;
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.AO){
 
@@ -111,11 +131,12 @@ public class Tao_Nhan_Vat {
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.THU_CUOI){
 
-            if(thuCuoi != null && thuCuoi.getId().equals(item.getIdThuCuoi())){
+            if(thuCuoi != null && thuCuoi.getId().equals(item.getId())){
                 xuongThu();
             } else {
-                cuoiThu(item.getIdThuCuoi());
+                cuoiThu(item.getId());
             }
+            DuLieuHeThong.getDuLieuNguoiChoi().setThuCuoiId(thuCuoi != null ? thuCuoi.getId() : null);
         }
     }
 
@@ -124,11 +145,15 @@ public class Tao_Nhan_Vat {
     }
 
     public void cuoiThu(String id){
-        this.thuCuoi = Xu_Ly_Thu_Cuoi.get(id);
+        Thu_Cuoi thu = Xu_Ly_Thu_Cuoi.get(id);
+        if (thu != null) {
+            this.thuCuoi = thu;
+        }
     }
 
     public void xuongThu(){
         this.thuCuoi = null;
+        frame = 0;
     }
 
     public void ve(Batch batch){

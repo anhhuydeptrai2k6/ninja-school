@@ -11,10 +11,10 @@ public class Xu_Ly_Thu_Cuoi {
     public static HashMap<String, Thu_Cuoi> list = new HashMap<>();
 
     public static void load() {
-        list.put("soi", taoThu("soi", "Xích nhãn ngân lang", "item/thu_cuoi/soi_trang", 2, 3, 10f, 13f));
+        list.put("soi_trang", taoThu("Xích nhãn ngân lang", "item/thu_cuoi/soi_trang", 2, 3, 10f, 13f, "soi_trang"));
     }
 
-    private static Thu_Cuoi taoThu(String id, String ten, String path, int frameDung,int frameChay, float offsetThan, float offsetDau){
+    private static Thu_Cuoi taoThu(String ten, String path, int frameDung,int frameChay, float offsetThan, float offsetDau, String id){
 
         Texture[] dungYen = new Texture[frameDung];
         for(int i = 0; i < frameDung; i++){

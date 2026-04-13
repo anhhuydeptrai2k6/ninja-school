@@ -11,14 +11,13 @@ public class Item {
     private Texture icon;
     private LoaiTrangBi loaiTrangBi;
     private String pathTrangPhuc;
-    private String idThuCuoi;
 
     private Offset_Trang_Phuc dungYen;
     private Offset_Trang_Phuc diChuyen;
     private Offset_Trang_Phuc nhay;
     private Offset_Trang_Phuc roi;
 
-    public Item(String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, String pathTrangPhuc, Offset_Trang_Phuc dungYen, Offset_Trang_Phuc diChuyen, Offset_Trang_Phuc nhay, Offset_Trang_Phuc roi, String idThuCuoi) {
+    public Item(String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, String pathTrangPhuc, Offset_Trang_Phuc dungYen, Offset_Trang_Phuc diChuyen, Offset_Trang_Phuc nhay, Offset_Trang_Phuc roi) {
 
         this.id = id;
         this.ten = ten;
@@ -30,8 +29,6 @@ public class Item {
         this.diChuyen = diChuyen;
         this.nhay = nhay;
         this.roi = roi;
-
-        this.idThuCuoi = idThuCuoi;
     }
 
     public Offset_Trang_Phuc getOffset(TRANGTHAI tt){
@@ -61,9 +58,5 @@ public class Item {
 
     public String getId() {
         return id;
-    }
-
-    public String getIdThuCuoi() {
-        return idThuCuoi;
     }
 }
