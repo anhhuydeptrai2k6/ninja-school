@@ -377,7 +377,7 @@ public class Ve_Hanh_Trang {
 
                 Item item = items[row][col];
                 if (item != null) {
-                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 20, slot.height - 20);
+                    batch.draw(item.getIcon(), slot.x + 14f, slot.y + 14f, slot.width - 30f, slot.height - 30f);
                 }
             }
         }

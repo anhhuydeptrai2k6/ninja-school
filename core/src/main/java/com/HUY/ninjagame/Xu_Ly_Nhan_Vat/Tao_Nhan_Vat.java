@@ -60,6 +60,12 @@ public class Tao_Nhan_Vat {
 
     public void setDiChuyen(Di_Chuyen diChuyen) {
         this.diChuyen = diChuyen;
+
+        if (thuCuoi != null) {
+            diChuyen.setTocDoDiChuyen(400f);
+        } else {
+            diChuyen.setTocDoDiChuyen(320f);
+        }
     }
 
     private void equipItemWithoutSaving(Item item){

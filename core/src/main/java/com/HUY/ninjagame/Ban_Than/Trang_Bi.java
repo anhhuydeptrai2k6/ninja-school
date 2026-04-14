@@ -326,7 +326,7 @@ public class Trang_Bi {
 
                 Item item = items[row][col];
                 if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 8, slot.y + 8, slot.width - 18, slot.height - 18);
+                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 22f, slot.height - 22f);
                 }
             }
         }
@@ -354,7 +354,7 @@ public class Trang_Bi {
 
             Item item = itemsPhuKien[i];
             if(item != null){
-                batch.draw(item.getIcon(), slot.x + 8, slot.y + 8, slot.width - 18, slot.height - 18);
+                batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 22f, slot.height - 22f);
             }
         }
 
