@@ -10,6 +10,7 @@ import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -24,13 +25,29 @@ public class Ve_Hanh_Trang {
     private Texture oThuong;
     private Texture oSang;
 
-    private static int ROWS = 5;
+    private static int ROWS = 6;
     private static int COLS = 6;
     private static float SLOT_SIZE = 56;
 
     private Rectangle[][] slots;
     private int selectedRow = -1;
     private int selectedCol = -1;
+
+    private static int VIEW_ROWS = 5;
+    private float viewX = 208;
+    private float viewY = 379 - (4 * SLOT_SIZE);
+    private float viewWidth = 6 * SLOT_SIZE;
+    private float viewHeight = 5 * SLOT_SIZE;
+
+    private Rectangle viewRect;
+
+    private float offsetY = 0;
+    private float offsetTargetY = 0;
+    private float Ybandau = 0;
+    private boolean dangKeo = false;
+
+    private float startX;
+    private float startY;
 
     private Texture nutThoatTruoc, nutThoatSau;
     private Rectangle nutThoat;
@@ -93,10 +110,12 @@ public class Ve_Hanh_Trang {
 
         generator.dispose();
 
+        viewRect = new Rectangle(viewX, viewY, viewWidth, viewHeight);
+
         slots = new Rectangle[ROWS][COLS];
 
-        float startX = 208;
-        float startY = 379;
+        startX = 208;
+        startY = 379;
 
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
@@ -151,11 +170,48 @@ public class Ve_Hanh_Trang {
                 for (int col = 0; col < COLS; col++) {
 
                     if (slots[row][col].contains(mouseX, mouseY)) {
+                        if (!viewRect.contains(mouseX, mouseY)) continue;
                         selectedRow = row;
                         selectedCol = col;
                         return;
                     }
                 }
+            }
+        }
+
+        if (Gdx.input.isTouched()) {
+            if (!dangKeo) {
+                if (!viewRect.contains(mouseX, mouseY)) return;
+                Ybandau = mouseY;
+                dangKeo = true;
+            }
+
+            float deltaY = Ybandau - mouseY;
+            offsetY -= deltaY * 0.6f;
+            offsetTargetY = offsetY;
+
+            Ybandau = mouseY;
+        } else {
+            dangKeo = false;
+
+            // cập nhật slot theo offset hiện tại
+            updateSlot();
+
+            Rectangle firstRow = slots[0][0];
+            Rectangle lastRow = slots[ROWS - 1][0];
+
+            float firstTop = firstRow.y + SLOT_SIZE;
+            float lastBottom = lastRow.y;
+
+            float viewTop = viewRect.y + viewRect.height;
+            float viewBottom = viewRect.y;
+
+            if (firstTop < viewTop) {
+                float delta = viewTop - firstTop;
+                offsetY += delta * 0.1f;
+            } else if (lastBottom > viewBottom) {
+                float delta = lastBottom - viewBottom;
+                offsetY -= delta * 0.1f;
             }
         }
 
@@ -239,6 +295,18 @@ public class Ve_Hanh_Trang {
         }
     }
 
+    private void updateSlot(){
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+
+                float x = startX + col * SLOT_SIZE;
+                float y = startY - row * SLOT_SIZE + offsetY;
+
+                slots[row][col].setPosition(x, y);
+            }
+        }
+    }
+
     public void addItem(Item item){
         for(int row=0; row<ROWS; row++){
             for(int col=0; col<COLS; col++){
@@ -289,6 +357,13 @@ public class Ve_Hanh_Trang {
 
         font.draw(batch, layout, textX, textY);
 
+        updateSlot();
+
+        batch.flush();
+        Gdx.gl.glEnable(GL20.GL_SCISSOR_TEST);
+
+        Gdx.gl.glScissor((int) viewRect.x, (int) viewRect.y, (int) viewRect.width, (int) viewRect.height);
+
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
 
@@ -301,11 +376,14 @@ public class Ve_Hanh_Trang {
                 }
 
                 Item item = items[row][col];
-                if(item != null){
-                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 25, slot.height - 25);
+                if (item != null) {
+                    batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 20, slot.height - 20);
                 }
             }
         }
+
+        batch.flush();
+        Gdx.gl.glDisable(GL20.GL_SCISSOR_TEST);
 
         float bgX = (Gdx.graphics.getWidth() / 2f) - (hanhTrang.getWidth() / 2f);
         float bgY = (Gdx.graphics.getHeight() / 2f) - (hanhTrang.getHeight() / 2f);
