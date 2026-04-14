@@ -15,7 +15,7 @@ public class Xu_Ly_Thu_Cuoi {
         soiTrang.setMountPoint(-4f, 3f);
         soiTrang.setOffset(TRANGTHAI.DUNG_YEN, -6f, 4f, -6f, 5f, 0f, 18f);
         soiTrang.setOffset(TRANGTHAI.DI_CHUYEN, -2f, 6f, -4f, 9f, 0f, 18f);
-        soiTrang.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 1f, 0f, 18f);
+        soiTrang.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 3f, 0f, 18f);
         soiTrang.setOffset(TRANGTHAI.ROI, 0f, -11f, -1f, 1f, 0f, 22f);
         list.put("soi_trang", soiTrang);
 
@@ -23,9 +23,17 @@ public class Xu_Ly_Thu_Cuoi {
         soiDen.setMountPoint(-4f, 3f);
         soiDen.setOffset(TRANGTHAI.DUNG_YEN, -6f, 4f, -6f, 5f, 0f, 18f);
         soiDen.setOffset(TRANGTHAI.DI_CHUYEN, -2f, 6f, -4f, 9f, 0f, 18f);
-        soiDen.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 1f, 0f, 18f);
+        soiDen.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 3f, 0f, 18f);
         soiDen.setOffset(TRANGTHAI.ROI, 0f, -11f, -1f, 1f, 0f, 22f);
         list.put("soi_den", soiDen);
+
+        Thu_Cuoi bachHo = taoThu("Bạch hổ", "item/thu_cuoi/bach_ho", 3, 3, "bach_ho");
+        bachHo.setMountPoint(-4f, 3f);
+        bachHo.setOffset(TRANGTHAI.DUNG_YEN, 0f, 6f, 0f, 8f, 0f, 35f);
+        bachHo.setOffset(TRANGTHAI.DI_CHUYEN, -3f, 8f, -2f, 10f, 0f, 35f);
+        bachHo.setOffset(TRANGTHAI.NHAY, -3f, 3f, -1f, 6f, 0f, 35f);
+        bachHo.setOffset(TRANGTHAI.ROI, -3f, -3f, -2f, 8f, 0f, 35f);
+        list.put("bach_ho", bachHo);
     }
 
     private static Thu_Cuoi taoThu(String ten, String path, int frameDung,int frameChay, String id){

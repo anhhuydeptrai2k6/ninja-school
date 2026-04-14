@@ -113,6 +113,9 @@ public class Di_Chuyen {
     public void setvY(float vY){
         this.vY = vY;
     }
+    public void setTocDoDiChuyen(float tocDoDiChuyen) {
+        this.tocDoDiChuyen = tocDoDiChuyen;
+    }
     public void setDangDungDat(boolean dangDungDat){
         this.dangDungDat = dangDungDat;
     }

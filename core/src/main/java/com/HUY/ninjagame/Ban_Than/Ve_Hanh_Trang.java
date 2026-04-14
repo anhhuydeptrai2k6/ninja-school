@@ -116,6 +116,7 @@ public class Ve_Hanh_Trang {
         addItem(Item_Test.quan_0x);
         addItem(Item_Test.soi_trang);
         addItem(Item_Test.soi_den);
+        addItem(Item_Test.bach_ho);
 
         hudItem = new HUD_Item(new String[]{"Sử dụng", "Bỏ ra đất", "Sắp xếp"});
     }

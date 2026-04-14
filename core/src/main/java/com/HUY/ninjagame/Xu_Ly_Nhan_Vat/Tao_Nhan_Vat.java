@@ -148,12 +148,14 @@ public class Tao_Nhan_Vat {
         Thu_Cuoi thu = Xu_Ly_Thu_Cuoi.get(id);
         if (thu != null) {
             this.thuCuoi = thu;
+            diChuyen.setTocDoDiChuyen(400f);
         }
     }
 
     public void xuongThu(){
         this.thuCuoi = null;
         frame = 0;
+        diChuyen.setTocDoDiChuyen(320f);
     }
 
     public void ve(Batch batch){
