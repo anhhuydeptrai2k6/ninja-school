@@ -15,6 +15,7 @@ public class Item_Test {
     public static Item quan_9x;
 
     public static Item soi_trang;
+    public static Item soi_den;
 
     public static HashMap<String, Item> items = new HashMap<>();
 
@@ -77,11 +78,21 @@ public class Item_Test {
             null,null,null,null
         );
 
+        soi_den = new Item(
+            "soi_den",
+            "Huyết sắc hung lang",
+            new Texture("item/thu_cuoi/soi_den/icon.png"),
+            LoaiTrangBi.THU_CUOI,
+            null,
+            null, null, null, null
+        );
+
         items.put(ao_0x.getId(), ao_0x);
         items.put(quan_0x.getId(), quan_0x);
         items.put(ao_9x.getId(), ao_9x);
         items.put(quan_9x.getId(), quan_9x);
         items.put(soi_trang.getId(), soi_trang);
+        items.put(soi_den.getId(), soi_den);
     }
 
     public static Item getItem(String id) {

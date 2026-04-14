@@ -95,7 +95,7 @@ public class HUD_BAN_THAN {
 
     public void xuLyPhim(){
         if (!dangMo) return;
-        if (hienHanhTrang || hienTrangBi || hienThuCuoi) return;  // Không xử lý phím khi đang ở sub-HUD
+        if (hienHanhTrang || hienTrangBi || hienThuCuoi) return;
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)){
             nutDuocChon--;

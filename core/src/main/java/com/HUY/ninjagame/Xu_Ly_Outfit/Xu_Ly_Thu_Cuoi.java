@@ -11,10 +11,24 @@ public class Xu_Ly_Thu_Cuoi {
     public static HashMap<String, Thu_Cuoi> list = new HashMap<>();
 
     public static void load() {
-        list.put("soi_trang", taoThu("Xích nhãn ngân lang", "item/thu_cuoi/soi_trang", 2, 3, 10f, 13f, "soi_trang"));
+        Thu_Cuoi soiTrang = taoThu("Xích nhãn ngân lang", "item/thu_cuoi/soi_trang", 2, 3, "soi_trang");
+        soiTrang.setMountPoint(-4f, 3f);
+        soiTrang.setOffset(TRANGTHAI.DUNG_YEN, -6f, 4f, -6f, 5f, 0f, 18f);
+        soiTrang.setOffset(TRANGTHAI.DI_CHUYEN, -2f, 6f, -4f, 9f, 0f, 18f);
+        soiTrang.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 1f, 0f, 18f);
+        soiTrang.setOffset(TRANGTHAI.ROI, 0f, -11f, -1f, 1f, 0f, 22f);
+        list.put("soi_trang", soiTrang);
+
+        Thu_Cuoi soiDen = taoThu("Huyết sắc hung lang", "item/thu_cuoi/soi_den", 2, 3, "soi_den");
+        soiDen.setMountPoint(-4f, 3f);
+        soiDen.setOffset(TRANGTHAI.DUNG_YEN, -6f, 4f, -6f, 5f, 0f, 18f);
+        soiDen.setOffset(TRANGTHAI.DI_CHUYEN, -2f, 6f, -4f, 9f, 0f, 18f);
+        soiDen.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 1f, 0f, 18f);
+        soiDen.setOffset(TRANGTHAI.ROI, 0f, -11f, -1f, 1f, 0f, 22f);
+        list.put("soi_den", soiDen);
     }
 
-    private static Thu_Cuoi taoThu(String ten, String path, int frameDung,int frameChay, float offsetThan, float offsetDau, String id){
+    private static Thu_Cuoi taoThu(String ten, String path, int frameDung,int frameChay, String id){
 
         Texture[] dungYen = new Texture[frameDung];
         for(int i = 0; i < frameDung; i++){
@@ -29,16 +43,7 @@ public class Xu_Ly_Thu_Cuoi {
         Texture nhay = new Texture(path + "/nhay.png");
         Texture roi = new Texture(path + "/roi.png");
 
-        Thu_Cuoi thu = new Thu_Cuoi(id, ten, dungYen, chay, nhay, roi);
-
-        thu.setMountPoint(-4f, 3f);
-
-        thu.setOffset(TRANGTHAI.DUNG_YEN,-6f, 4f, -6f, 5f, 0f, 18f);
-        thu.setOffset(TRANGTHAI.DI_CHUYEN, -2f, 6f, -4f, 9f, 0f,18f);
-        thu.setOffset(TRANGTHAI.NHAY, -3f, 0f, -3f, 1f, 0f, 18f);
-        thu.setOffset(TRANGTHAI.ROI, 0f, -11f, -1f, 1f, 0f, 22f);
-
-        return thu;
+        return new Thu_Cuoi(id, ten, dungYen, chay, nhay, roi);
     }
 
     public static Thu_Cuoi get(String id){
