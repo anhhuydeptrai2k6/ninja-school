@@ -1,7 +1,7 @@
 package com.HUY.ninjagame.Ban_Than;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
-import com.HUY.ninjagame.HUD_FULL.HUD_Item;
+import com.HUY.ninjagame.He_thong.Button_Vuong;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
@@ -51,11 +51,10 @@ public class Trang_Bi {
     private Item[][] items;
     private Item[] itemsPhuKien;
 
-    private HUD_Item hudItem;
+    private Button_Vuong hudItem;
     private Ve_Hanh_Trang hanhTrang;
 
     private Tao_Nhan_Vat nhanVat;
-
 
     public Trang_Bi(Tao_Nhan_Vat nhanVat, Ve_Hanh_Trang hanhTrang) {
 
@@ -112,10 +111,8 @@ public class Trang_Bi {
 
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-
                 float x = startX + col * (SLOT_SIZE + SLOT_PADDING_X);
                 float y = startY - row * (SLOT_SIZE + SLOT_PADDING_Y);
-
                 slots[row][col] = new Rectangle(x, y, SLOT_SIZE, SLOT_SIZE);
             }
         }
@@ -133,7 +130,7 @@ public class Trang_Bi {
         items = new Item[ROWS][COLS];
         itemsPhuKien = new Item[phuKien];
 
-        hudItem = new HUD_Item(new String[]{"Cất vào \nhành trang"});
+        hudItem = new Button_Vuong(new String[]{"Cất vào \nhành trang"}, "C ấ t v à o h à n g r ");
 
         String aoId = DuLieuHeThong.getDuLieuNguoiChoi().getAoId();
         if (aoId != null) {
@@ -208,20 +205,22 @@ public class Trang_Bi {
 
         hudItem.xuLyKeo();
 
-        if(hudItem.isDangMo()){
+        if (hudItem.isDangMo()) {
 
             int action = hudItem.xuLyPhim();
 
-            if(action == -1){
+            if (action == -1) {
                 int mouseX = Gdx.input.getX();
                 int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-                action = hudItem.xuLyClick(mouseX, mouseY);
+
+                action = hudItem.xuLyClick(mouseX, mouseY, Gdx.input.justTouched(), Gdx.input.isTouched());
             }
 
-            if(action != -1){
+            if (action != -1) {
                 xuLyAction(action);
                 hudItem.dong();
             }
+
             return;
         }
 

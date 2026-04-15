@@ -160,6 +160,9 @@ public class HUD {
                 if (hudBanThan.isHienHanhTrang()){
                     hudBanThan.clickTrongHanhTrang(x, y);
                 }
+                else if (hudBanThan.isHienThongTin()){
+                    hudBanThan.clickTrongThongTin(x, y);
+                }
                 else if (hudBanThan.isHienTrangBi()){
                     hudBanThan.clickTrongTrangBi(x, y);
                 }
@@ -236,6 +239,10 @@ public class HUD {
             return;
         } else if (hudBanThan.isDangMo()){
             if (hudBanThan.isHienHanhTrang()){
+                hudBanThan.xuLyPhim();
+                hudBanThan.xuLyKeo();
+            }
+            else if (hudBanThan.isHienThongTin()){
                 hudBanThan.xuLyPhim();
                 hudBanThan.xuLyKeo();
             }

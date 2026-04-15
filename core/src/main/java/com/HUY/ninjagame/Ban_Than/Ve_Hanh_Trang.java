@@ -2,7 +2,7 @@ package com.HUY.ninjagame.Ban_Than;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
-import com.HUY.ninjagame.HUD_FULL.HUD_Item;
+import com.HUY.ninjagame.He_thong.Button_Vuong;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
@@ -59,7 +59,7 @@ public class Ve_Hanh_Trang {
     private boolean daThoat = false;
 
     private Item[][] items;
-    private HUD_Item hudItem;
+    private Button_Vuong hudItem;
 
     private Trang_Bi trangBi;
     private Thu_Cuoi thuCuoi;
@@ -137,7 +137,7 @@ public class Ve_Hanh_Trang {
         addItem(Item_Test.soi_den);
         addItem(Item_Test.bach_ho);
 
-        hudItem = new HUD_Item(new String[]{"Sử dụng", "Bỏ ra đất", "Sắp xếp"});
+        hudItem = new Button_Vuong(new String[]{"Sử dụng", "Bỏ ra đất", "Sắp xếp"}, "S ử d ụ n g B ỏ r a đ ấ t S ắ p x ế");
     }
 
     public void xuLyClick() {
@@ -230,20 +230,23 @@ public class Ve_Hanh_Trang {
 
         hudItem.xuLyKeo();
 
-        if(hudItem.isDangMo()){
+        if (hudItem.isDangMo()) {
 
             int action = hudItem.xuLyPhim();
 
-            if(action == -1){
+            if (action == -1) {
+
                 int mouseX = Gdx.input.getX();
                 int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-                action = hudItem.xuLyClick(mouseX, mouseY);
+
+                action = hudItem.xuLyClick(mouseX, mouseY, Gdx.input.justTouched(), Gdx.input.isTouched());
             }
 
-            if(action != -1){
+            if (action != -1) {
                 xuLyAction(action);
                 hudItem.dong();
             }
+
             return;
         }
 
