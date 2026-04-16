@@ -127,7 +127,6 @@ public class Tone implements Screen {
             if (quan != null) nhanVat.macItem(quan);
         }
 
-        npcAdminHuyQuang.load();
         npcAdminHuyQuang = new offsetAdminHuyQuang(4128, 480);
 
         hud = new HUD(game, nhanVat);

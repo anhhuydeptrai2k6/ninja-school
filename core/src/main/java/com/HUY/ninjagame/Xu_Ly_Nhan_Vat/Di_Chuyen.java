@@ -1,7 +1,6 @@
 package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
-import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Rectangle;
@@ -16,6 +15,10 @@ public class Di_Chuyen {
     private float lucNhay = 480f;
     private float trongLuc = -800f;
 
+    private boolean moveLeft = false;
+    private boolean moveRight = false;
+    private float maSatNhay = 0f;
+
     private boolean flipX = false;
     private TRANGTHAI trangthai;
 
@@ -24,17 +27,14 @@ public class Di_Chuyen {
     private boolean vuaChamDat = false;
 
     public void Dung_Im(){
-        vX = 0;
         if (dangDungDat) trangthai = TRANGTHAI.DUNG_YEN;
     }
     public void Sang_Phai(){
-        vX = tocDoDiChuyen;
         flipX = false;
         if (dangDungDat) trangthai = TRANGTHAI.DI_CHUYEN;
         DuLieuHeThong.getDuLieuNguoiChoi().setDangLat(flipX);
     }
     public void Sang_Trai(){
-        vX = -tocDoDiChuyen;
         flipX = true;
         if (dangDungDat) trangthai = TRANGTHAI.DI_CHUYEN;
         DuLieuHeThong.getDuLieuNguoiChoi().setDangLat(flipX);
@@ -55,25 +55,53 @@ public class Di_Chuyen {
     }
 
     public void Cap_Nhat(float delta){
+
+        if (moveLeft) {
+            vX = -tocDoDiChuyen;
+        }
+        if (moveRight) {
+            vX = tocDoDiChuyen;
+        }
+
+        if (!moveLeft && !moveRight) {
+            float fric = dangDungDat ? 2800f : 50f;
+
+            if (vX > 0) {
+                vX -= fric * delta;
+                if (vX < 0) vX = 0;
+            } else if (vX < 0) {
+                vX += fric * delta;
+                if (vX > 0) vX = 0;
+            }
+        }
+
         this.setX(x + vX * delta);
+
         yHienTai = y;
         this.setY(y + vY * delta);
         vY += trongLuc * delta;
 
         if (dangDungDat){
-            if (vX == 0) trangthai = TRANGTHAI.DUNG_YEN;
+            if (Math.abs(vX) < tocDoDiChuyen) trangthai = TRANGTHAI.DUNG_YEN;
             else trangthai = TRANGTHAI.DI_CHUYEN;
-        }else {
+        } else {
             if (vY > 0f){
                 if (vY > lucNhay * 0.6f) trangthai = TRANGTHAI.NHAY;
                 else trangthai = TRANGTHAI.LON_NGUOI;
+            } else {
+                trangthai = TRANGTHAI.ROI;
             }
-            else trangthai = TRANGTHAI.ROI;
         }
+
         if (yHienTai - y > 1f) trangthai = TRANGTHAI.ROI;
+
         if (!vuaChamDat && dangDungDat){
             if (Gdx.input.isKeyPressed(Input.Keys.UP)) Nhay();
+            if (flipX) {
+                vX = -10f;
+            } else vX = 10f;
         }
+
         vuaChamDat = dangDungDat;
     }
 
@@ -134,5 +162,12 @@ public class Di_Chuyen {
     public void setDangLat(boolean dangLat){
         this.flipX = dangLat;
         DuLieuHeThong.getDuLieuNguoiChoi().setDangLat(dangLat);
+    }
+    public void setMoveLeft(boolean value){
+        this.moveLeft = value;
+    }
+
+    public void setMoveRight(boolean value){
+        this.moveRight = value;
     }
 }

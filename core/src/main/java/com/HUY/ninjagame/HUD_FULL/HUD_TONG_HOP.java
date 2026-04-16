@@ -14,14 +14,35 @@ public class HUD_TONG_HOP {
         buttonBar = new Button_Vuong(tenNut, characters);
     }
 
-    public void mo() { buttonBar.mo(); }
-    public void dong() { buttonBar.dong(); }
-    public boolean isDangMo() { return buttonBar.isDangMo(); }
+    public void mo() {
+        buttonBar.mo();
+    }
 
-    public void xuLyPhim() { buttonBar.xuLyPhim(); }
-    public boolean clickTrung(float x, float y) { return buttonBar.clickTrung(x, y); }
-    public void xuLyClick(float x, float y) { buttonBar.xuLyClick(x, y, Gdx.input.justTouched(), Gdx.input.isTouched()); }
-    public void xuLyKeo() { buttonBar.xuLyKeo(); }
+    public void dong() {
+        buttonBar.dong();
+    }
 
-    public void ve(SpriteBatch batch) { buttonBar.ve(batch); }
+    public boolean isDangMo() {
+        return buttonBar.isDangMo();
+    }
+
+    public void xuLyPhim() {
+        buttonBar.xuLyPhim();
+    }
+
+    public boolean clickTrung(float x, float y) {
+        return buttonBar.clickTrung(x, y);
+    }
+
+    public void xuLyClick(float x, float y) {
+        buttonBar.xuLyClick(x, y, Gdx.input.justTouched(), Gdx.input.isTouched());
+    }
+
+    public void xuLyKeo() {
+        buttonBar.xuLyKeo();
+    }
+
+    public void ve(SpriteBatch batch) {
+        buttonBar.ve(batch);
+    }
 }

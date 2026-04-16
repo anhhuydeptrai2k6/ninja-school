@@ -107,17 +107,33 @@ public class HUD_BAN_THAN {
         nutBar.xuLyKeo();
     }
 
-    public boolean isHienHanhTrang() { return hienHanhTrang; }
-    public void clickTrongHanhTrang(float x, float y) { hanhTrang.xuLyClick(); }
+    public boolean isHienHanhTrang() {
+        return hienHanhTrang;
+    }
+    public void clickTrongHanhTrang(float x, float y) {
+        hanhTrang.xuLyClick();
+    }
 
-    public boolean isHienThongTin() { return hienThongTin; }
-    public void clickTrongThongTin(float x, float y) { thongTin.xuLyClick(); }
+    public boolean isHienThongTin() {
+        return hienThongTin;
+    }
+    public void clickTrongThongTin(float x, float y) {
+        thongTin.xuLyClick();
+    }
 
-    public boolean isHienTrangBi() { return hienTrangBi; }
-    public void clickTrongTrangBi(float x, float y) { trangBi.xuLyClick(); }
+    public boolean isHienTrangBi() {
+        return hienTrangBi;
+    }
+    public void clickTrongTrangBi(float x, float y) {
+        trangBi.xuLyClick();
+    }
 
-    public boolean isHienThuCuoi() { return hienThuCuoi; }
-    public void clickTrongThuCuoi(float x, float y) { thuCuoi.xuLyClick(nhanVat); }
+    public boolean isHienThuCuoi() {
+        return hienThuCuoi;
+    }
+    public void clickTrongThuCuoi(float x, float y) {
+        thuCuoi.xuLyClick(nhanVat);
+    }
 
     public void update() {
         if (!dangMo) return;

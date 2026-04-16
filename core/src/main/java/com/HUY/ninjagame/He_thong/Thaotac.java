@@ -26,13 +26,13 @@ public class Thaotac extends InputAdapter {
         switch (keycode) {
             case  Input.Keys.LEFT:
                 nhanVat.Sang_Trai();
-                bamPhimTrai = true;
-                bamPhimPhai = false;
+                nhanVat.setMoveLeft(true);
+                nhanVat.setMoveRight(false);
                 break;
             case  Input.Keys.RIGHT:
                 nhanVat.Sang_Phai();
-                bamPhimPhai = true;
-                bamPhimTrai = false;
+                nhanVat.setMoveRight(true);
+                nhanVat.setMoveLeft(false);
                 break;
             case Input.Keys.UP:
                 if (nhanVat.getTrangthai() != TRANGTHAI.ROI) nhanVat.Nhay();
@@ -45,12 +45,10 @@ public class Thaotac extends InputAdapter {
         if (hud.dangMoMenu()) return true;
         switch (keycode) {
             case  Input.Keys.LEFT:
-                nhanVat.Dung_Im();
-                bamPhimTrai = false;
+                nhanVat.setMoveLeft(false);
                 break;
             case  Input.Keys.RIGHT:
-                nhanVat.Dung_Im();
-                bamPhimPhai = false;
+                nhanVat.setMoveRight(false);
                 break;
         }
         if (bamPhimTrai && !bamPhimPhai) nhanVat.Sang_Trai();

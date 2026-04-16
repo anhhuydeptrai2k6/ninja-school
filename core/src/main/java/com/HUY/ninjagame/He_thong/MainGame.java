@@ -4,6 +4,7 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.Khoidong;
+import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
 import com.HUY.ninjagame.network.ApiService;
 import com.HUY.ninjagame.network.DTO.UserTraVe;
@@ -24,6 +25,7 @@ public class MainGame extends Game {
         Button_Vuong.load();
         Xu_Ly_Thu_Cuoi.load();
         Item_Test.load();
+        offsetAdminHuyQuang.load();
         Toast.loadAssets();
 
         setScreen(new Khoidong(this));
