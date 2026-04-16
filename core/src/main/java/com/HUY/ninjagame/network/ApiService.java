@@ -148,7 +148,7 @@ public class ApiService {
             Gson gson = new Gson();
 
             JsonObject jsonObject = new JsonObject();
-            jsonObject.addProperty("username", userTraVe.username);
+            jsonObject.addProperty("id", userTraVe.id);
             jsonObject.addProperty("x", (int) userTraVe.x);
             jsonObject.addProperty("y", (int) userTraVe.y);
             jsonObject.addProperty("mapId", userTraVe.mapId);

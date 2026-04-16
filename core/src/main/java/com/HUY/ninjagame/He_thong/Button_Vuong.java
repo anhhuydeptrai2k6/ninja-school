@@ -12,7 +12,8 @@ import com.badlogic.gdx.math.Rectangle;
 
 public class Button_Vuong {
 
-    private Texture nutThuong, nutSang;
+    private static Texture nutThuong;
+    private static Texture nutSang;
     private Rectangle[] nut;
     private String[] tenNut;
 
@@ -30,6 +31,14 @@ public class Button_Vuong {
 
     private boolean dangPress = false;
     private int pressIndex = -1;
+
+    public static void load() {
+        if (nutThuong == null)
+            nutThuong = new Texture("anh_nen/nutvuong_up.png");
+
+        if (nutSang == null)
+            nutSang = new Texture("anh_nen/nutvuong_down.png");
+    }
 
     public Button_Vuong(String[] tenNut, String fontCharacters) {
         this.tenNut = tenNut;
@@ -49,8 +58,8 @@ public class Button_Vuong {
         font = generator.generateFont(parameter);
         generator.dispose();
 
-        nutThuong = new Texture("anh_nen/nutvuong_up.png");
-        nutSang = new Texture("anh_nen/nutvuong_down.png");
+        this.nutThuong = Button_Vuong.nutThuong;
+        this.nutSang = Button_Vuong.nutSang;
 
         nut = new Rectangle[tenNut.length];
 

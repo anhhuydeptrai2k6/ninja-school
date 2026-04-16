@@ -51,10 +51,10 @@ public class Thu_Cuoi {
 
         switch (trangthai){
             case DUNG_YEN:
-                return dungYen[(int)(time / 0.5f) % dungYen.length];
+                return dungYen[(int)(time / 0.2f) % dungYen.length];
 
             case DI_CHUYEN:
-                return diChuyen[(int)(time / 0.13f) % diChuyen.length];
+                return diChuyen[(int)(time / 0.1f) % diChuyen.length];
 
             case NHAY:
                 return nhay;

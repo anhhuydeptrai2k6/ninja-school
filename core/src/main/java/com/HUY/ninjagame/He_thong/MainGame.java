@@ -21,6 +21,7 @@ public class MainGame extends Game {
     @Override
     public void create() {
 
+        Button_Vuong.load();
         Xu_Ly_Thu_Cuoi.load();
         Item_Test.load();
         Toast.loadAssets();
@@ -34,6 +35,7 @@ public class MainGame extends Game {
         if (userTraVe != null){
             DuLieuNguoiChoi duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
             UserTraVe userLuu = new UserTraVe();
+            userLuu.id = DuLieuHeThong.getUserTraVe().id;
             userLuu.x = duLieuNguoiChoi.getX();
             userLuu.y = duLieuNguoiChoi.getY();
             userLuu.username = DuLieuHeThong.getUserTraVe().username;

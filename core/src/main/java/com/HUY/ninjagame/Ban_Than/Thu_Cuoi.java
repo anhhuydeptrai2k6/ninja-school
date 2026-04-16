@@ -94,7 +94,7 @@ public class Thu_Cuoi {
 
         p.size = 20;
         p.color = Color.WHITE;
-        p.characters = "X í c h n h ã n g â n l a n g T ê n t h ú c ư ỡ i H u y ế t s ắ h B ạ ổ";
+        p.characters = "X í c h n h ã n g â n l a n g T ê n t h ú c ư ỡ i H u y ế t s ắ h B ạ ổ N L S";
         fontTenThuCuoi = gen.generateFont(p);
 
         gen.dispose();
@@ -364,7 +364,7 @@ public class Thu_Cuoi {
 
             if (thu != null) {
 
-                Texture frame = thu.getFrame(com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI.DUNG_YEN, Gdx.graphics.getDeltaTime());
+                Texture frame = thu.getFrame(com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI.DUNG_YEN, Gdx.graphics.getDeltaTime() * 0.05f);
 
                 float scale = 0.5f;
 

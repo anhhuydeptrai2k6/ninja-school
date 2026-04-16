@@ -72,7 +72,7 @@ public class Item_Test {
 
         soi_trang = new Item(
             "soi_trang",
-            "Xích nhãn ngân lang",
+            "Xích Nhãn Ngân Lang",
             new Texture("item/thu_cuoi/soi_trang/icon.png"),
             LoaiTrangBi.THU_CUOI,
             null,
@@ -81,7 +81,7 @@ public class Item_Test {
 
         soi_den = new Item(
             "soi_den",
-            "Huyết sắc hung lang",
+            "Huyết Sắc Hung Lang",
             new Texture("item/thu_cuoi/soi_den/icon.png"),
             LoaiTrangBi.THU_CUOI,
             null,
@@ -90,7 +90,7 @@ public class Item_Test {
 
         bach_ho = new Item(
             "bach_ho",
-            "Bạch hổ",
+            "Bạch Hổ",
             new Texture("item/thu_cuoi/bach_ho/icon.png"),
             LoaiTrangBi.THU_CUOI,
             null,
