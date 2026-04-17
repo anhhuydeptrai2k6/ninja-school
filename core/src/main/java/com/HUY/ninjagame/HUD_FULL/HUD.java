@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.HUD_FULL;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -24,8 +26,10 @@ public class HUD {
     private Texture o_MP;
     private Texture nuttron_up;
     private BitmapFont font, fontChiSo, fontLevel;
+    private GlyphLayout layout;
     private long HP = 100, MP = 50;
-    private int level = 1;
+    private int level = DuLieuHeThong.getUserTraVe().level;
+    private Rectangle oLevel;
     private float phanTramLevel = 0.0f;
     private String levelReal = String.format("%.2f", phanTramLevel);
     private ShapeRenderer renderer;
@@ -66,6 +70,8 @@ public class HUD {
         fontLevel = generator.generateFont(parameter);
         generator.dispose();
 
+        layout = new GlyphLayout();
+
         HUD = new Texture("anh_nen/HUD.png");
         chat = new Texture("anh_nen/chat.png");
         menu = new Texture("anh_nen/menu.png");
@@ -77,6 +83,7 @@ public class HUD {
 
         menuHud = new MENU_HUD();
         nutMenu = new Rectangle(20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
+        oLevel = new Rectangle(0, Gdx.graphics.getHeight() - 25f, 100f, 100f);
         menuThoat = new MENU_Thoat(game);
         hudBanThan = new HUD_BAN_THAN(nhanVat);
         hudTongHop = new HUD_TONG_HOP();
@@ -113,7 +120,10 @@ public class HUD {
         }
         fontChiSo.draw(batch, HP + "", 123, Gdx.graphics.getHeight() - 19);
         fontChiSo.draw(batch, MP + "", 120, Gdx.graphics.getHeight() - 48);
-        fontLevel.draw(batch, level + "", 46, Gdx.graphics.getHeight() - 25);
+        layout.setText(fontLevel, level + "");
+        float levelX = oLevel.x + (oLevel.width - layout.width) / 2;
+        float levelY = oLevel.y + (oLevel.height + layout.height) / 2 - 60;
+        fontLevel.draw(batch, layout, levelX, levelY);
         fontChiSo.draw(batch, levelReal + "%", 35, Gdx.graphics.getHeight() - 55);
         menuHud.ve(batch);
         hudBanThan.update();

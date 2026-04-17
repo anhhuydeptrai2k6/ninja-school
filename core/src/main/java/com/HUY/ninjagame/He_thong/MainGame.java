@@ -38,6 +38,7 @@ public class MainGame extends Game {
             DuLieuNguoiChoi duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
             UserTraVe userLuu = new UserTraVe();
             userLuu.id = DuLieuHeThong.getUserTraVe().id;
+            userLuu.level = DuLieuHeThong.getUserTraVe().level;
             userLuu.x = duLieuNguoiChoi.getX();
             userLuu.y = duLieuNguoiChoi.getY();
             userLuu.username = DuLieuHeThong.getUserTraVe().username;

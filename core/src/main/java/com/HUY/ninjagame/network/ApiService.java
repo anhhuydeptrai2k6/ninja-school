@@ -69,6 +69,9 @@ public class ApiService {
                 Long id = jsonObject.get("id").getAsLong();
                 userTraVe.id = id;
 
+                int level = jsonObject.get("level").getAsInt();
+                userTraVe.level = level;
+
                 String userName = jsonObject.get("username").getAsString();
                 userTraVe.username = userName;
 
@@ -149,6 +152,7 @@ public class ApiService {
 
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("id", userTraVe.id);
+            jsonObject.addProperty("level", userTraVe.level);
             jsonObject.addProperty("x", (int) userTraVe.x);
             jsonObject.addProperty("y", (int) userTraVe.y);
             jsonObject.addProperty("mapId", userTraVe.mapId);

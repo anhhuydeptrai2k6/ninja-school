@@ -37,9 +37,10 @@ public class ChonNhanVat implements Screen {
     private Rectangle[] chonnhanvat;
     private int nhanvatchon = 0;
 
-    private BitmapFont fontten, thoat;
+    private BitmapFont fontten, fontLevel, thoat;
     private String tenAD = "admin";
     private GlyphLayout layout;
+    private int level = DuLieuHeThong.getUserTraVe().level;
 
     private Rectangle nutthoat;
     private Texture nutthoatthuong;
@@ -91,6 +92,11 @@ public class ChonNhanVat implements Screen {
         parameter.size = 21;
         parameter.color = Color.GOLD;
         fontten = generator.generateFont(parameter);
+
+        parameter.size = 18;
+        parameter.color = Color.WHITE;
+        parameter.characters = "Level : 0123456789";
+        fontLevel = generator.generateFont(parameter);
 
         parameter.size = 18;
         parameter.color = Color.ORANGE;
@@ -155,6 +161,11 @@ public class ChonNhanVat implements Screen {
                 float textX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
                 float textY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 35;
                 fontten.draw(batch, layout, textX, textY);
+
+                layout.setText(fontLevel, "Level: " + level);
+                float levelX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
+                float levelY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 60;
+                fontLevel.draw(batch, layout, levelX, levelY);
             }
         }
         batch.end();

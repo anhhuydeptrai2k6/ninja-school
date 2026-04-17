@@ -4,6 +4,8 @@ public class UserTraVe {
     public Long id;
     public String username;
 
+    public int level;
+
     public float x;
     public float y;
 
