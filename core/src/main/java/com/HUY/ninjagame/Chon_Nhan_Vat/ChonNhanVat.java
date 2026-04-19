@@ -1,7 +1,6 @@
 package com.HUY.ninjagame.Chon_Nhan_Vat;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
-import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.Loading_Screen;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
@@ -128,6 +127,9 @@ public class ChonNhanVat implements Screen {
                     if (i == 0) {
                         if (DuLieuHeThong.getUserTraVe().mapId.equals("Tone")) game.setScreen(new Loading_Screen(game, new Tone(game, true)));
                         if (DuLieuHeThong.getUserTraVe().mapId.equals("Vach_Ichidai")) game.setScreen(new Loading_Screen(game, new Vach_Ichidai(game, true)));
+                    }
+                    if (i == 1){
+                        game.setScreen(new com.HUY.ninjagame.Chon_Nhan_Vat.Tao_Nhan_Vat(game));
                     }
                     break;
                 }else nhanvatchon = -1;
