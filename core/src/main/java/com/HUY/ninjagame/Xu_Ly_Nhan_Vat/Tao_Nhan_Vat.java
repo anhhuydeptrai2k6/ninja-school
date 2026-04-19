@@ -5,6 +5,7 @@ import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -328,6 +329,42 @@ public class Tao_Nhan_Vat {
         float drawY = y - pivotY;
 
         batch.draw(texture, drawX, drawY, pivotX, pivotY, w, h, 1, 1, 0, 0, 0, texture.getWidth(), texture.getHeight(), flip, false);
+    }
+
+    public void setFromPreview(NhanVatTraVe nv) {
+
+        if (nv == null) return;
+
+        // reset item cũ
+        aoDangMac = null;
+        quanDangMac = null;
+
+        // áo
+        Item ao = Item_Test.getItem(nv.aoId);
+        if (ao == null) ao = Item_Test.getItem("ao_0x");
+
+        equipItemWithoutSaving(ao);
+
+        // quần
+        Item quan = Item_Test.getItem(nv.quanId);
+        if (quan == null) quan = Item_Test.getItem("quan_0x");
+
+        equipItemWithoutSaving(quan);
+
+        // thú cưỡi
+        if (nv.thuCuoiId != null) {
+            Item item = Item_Test.getItem(nv.thuCuoiId);
+            if (item != null) {
+                cuoiThu(item.getId());
+            }
+        } else {
+            xuongThu();
+        }
+
+        // reset animation
+        frame = 0;
+        timeDoiFrame = 0;
+        timeDoiHoatAnh = 0;
     }
 
     public void vePreview(Batch batch, float x, float y, float scaleUI) {

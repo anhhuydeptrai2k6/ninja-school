@@ -7,7 +7,7 @@ import com.HUY.ninjagame.Man_Hinh_Ngoai.Khoidong;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
 import com.HUY.ninjagame.network.ApiService;
-import com.HUY.ninjagame.network.DTO.UserTraVe;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.assets.AssetManager;
 
@@ -33,19 +33,18 @@ public class MainGame extends Game {
 
     @Override
     public void dispose() {
-        UserTraVe userTraVe = DuLieuHeThong.getUserTraVe();
-        if (userTraVe != null){
+        NhanVatTraVe nhanVatTraVe = DuLieuHeThong.getUserTraVe();
+        if (nhanVatTraVe != null){
             DuLieuNguoiChoi duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
-            UserTraVe userLuu = new UserTraVe();
+            NhanVatTraVe userLuu = new NhanVatTraVe();
             userLuu.id = DuLieuHeThong.getUserTraVe().id;
             userLuu.level = DuLieuHeThong.getUserTraVe().level;
             userLuu.x = duLieuNguoiChoi.getX();
             userLuu.y = duLieuNguoiChoi.getY();
-            userLuu.username = DuLieuHeThong.getUserTraVe().username;
-            userLuu.mapId = DuLieuNguoiChoi.getMapId();
-            userLuu.aoId = DuLieuNguoiChoi.getAoId();
-            userLuu.quanId = DuLieuNguoiChoi.getQuanId();
-            userLuu.thuCuoiId = DuLieuNguoiChoi.getThuCuoiId();
+            userLuu.mapId = duLieuNguoiChoi.getMapId();
+            userLuu.aoId = duLieuNguoiChoi.getAoId();
+            userLuu.quanId = duLieuNguoiChoi.getQuanId();
+            userLuu.thuCuoiId = duLieuNguoiChoi.getThuCuoiId();
             userLuu.yen = duLieuNguoiChoi.getYen();
             userLuu.xu = duLieuNguoiChoi.getXu();
             userLuu.luong = duLieuNguoiChoi.getLuong();

@@ -4,11 +4,11 @@ public class DuLieuNguoiChoi {
     private float x;
     private float y;
     private int level;
-    private static String aoId;
-    private static String quanId;
-    private static String thuCuoiId;
+    private String aoId;
+    private String quanId;
+    private String thuCuoiId;
     private boolean dangLat;
-    private static String mapId;
+    private String mapId;
     private int yen;
     private int xu;
     private int luong;
@@ -54,7 +54,7 @@ public class DuLieuNguoiChoi {
         this.y = y;
     }
 
-    public static String getAoId() {
+    public String getAoId() {
         return aoId;
     }
 
@@ -62,7 +62,7 @@ public class DuLieuNguoiChoi {
         aoId = aoIdd;
     }
 
-    public static String getQuanId() {
+    public String getQuanId() {
         return quanId;
     }
 
@@ -70,7 +70,7 @@ public class DuLieuNguoiChoi {
         quanId = quanIdd;
     }
 
-    public static String getThuCuoiId() {
+    public String getThuCuoiId() {
         return thuCuoiId;
     }
 
@@ -90,7 +90,7 @@ public class DuLieuNguoiChoi {
         mapId = mapIdd;
     }
 
-    public static String getMapId() {
+    public String getMapId() {
         return mapId;
     }
 

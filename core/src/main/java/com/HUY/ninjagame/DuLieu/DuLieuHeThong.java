@@ -1,19 +1,30 @@
 package com.HUY.ninjagame.DuLieu;
 
-import com.HUY.ninjagame.network.DTO.UserTraVe;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
+import com.HUY.ninjagame.network.DTO.LoginTraVe;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 
 public class DuLieuHeThong {
-    private static UserTraVe userTraVe = null;
+    private static NhanVatTraVe userTraVe = null;
     private static DuLieuNguoiChoi duLieuNguoiChoi;
     private static Tao_Nhan_Vat nhanVat;
 
-    public static UserTraVe getUserTraVe(){
+    private static LoginTraVe loginTraVe;
+
+    public static NhanVatTraVe getUserTraVe(){
         return userTraVe;
     }
 
-    public static void setUserTraVe(UserTraVe userTraVee){
+    public static void setUserTraVe(NhanVatTraVe userTraVee){
         userTraVe = userTraVee;
+    }
+
+    public static LoginTraVe getLoginTraVe() {
+        return loginTraVe;
+    }
+
+    public static void setLoginTraVe(LoginTraVe loginTraVee) {
+        loginTraVe = loginTraVee;
     }
 
     public static DuLieuNguoiChoi getDuLieuNguoiChoi() {

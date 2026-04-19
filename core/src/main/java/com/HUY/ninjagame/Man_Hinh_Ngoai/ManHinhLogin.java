@@ -1,11 +1,13 @@
 package com.HUY.ninjagame.Man_Hinh_Ngoai;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
+import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.He_thong.Toast;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.HUY.ninjagame.network.ApiService;
-import com.HUY.ninjagame.network.DTO.UserTraVe;
+import com.HUY.ninjagame.network.DTO.LoginTraVe;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -272,9 +274,9 @@ public class ManHinhLogin implements Screen {
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
             if (nutok.contains(mouseX, mouseY)){
-                UserTraVe userTraVe = ApiService.DangNhap(taiKhoan[0], taiKhoan[1]);
-                if (userTraVe != null){
-                    DuLieuHeThong.setUserTraVe(userTraVe);
+                LoginTraVe loginTraVe = ApiService.DangNhap(taiKhoan[0], taiKhoan[1]);
+                if (loginTraVe != null){
+                    DuLieuHeThong.setLoginTraVe(loginTraVe);
                     game.setScreen(new ManHinhChinh(game));
                 }
                 else {
@@ -284,9 +286,9 @@ public class ManHinhLogin implements Screen {
             bamok = false;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
-            UserTraVe userTraVe = ApiService.DangNhap(taiKhoan[0], taiKhoan[1]);
-            if (userTraVe != null){
-                DuLieuHeThong.setUserTraVe(userTraVe);
+            LoginTraVe loginTraVe = ApiService.DangNhap(taiKhoan[0], taiKhoan[1]);
+            if (loginTraVe != null){
+                DuLieuHeThong.setLoginTraVe(loginTraVe);
                 game.setScreen(new ManHinhChinh(game));
             }
             else {

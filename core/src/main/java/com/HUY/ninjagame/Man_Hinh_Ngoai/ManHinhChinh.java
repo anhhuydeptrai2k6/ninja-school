@@ -130,8 +130,8 @@ public class ManHinhChinh implements Screen  {
 
         backGround.veBackground(batch, camera, 1, delta, Gdx.graphics.getWidth());
 
-        if (DuLieuHeThong.getUserTraVe() != null){
-            chutrennut[0] = "Chơi tiếp: " + DuLieuHeThong.getUserTraVe().username;
+        if (DuLieuHeThong.getLoginTraVe() != null){
+            chutrennut[0] = "Chơi tiếp: " + DuLieuHeThong.getLoginTraVe().username;
         } else {
             chutrennut[0] = "Chơi tiếp";
         }

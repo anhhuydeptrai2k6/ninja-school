@@ -1,7 +1,9 @@
 package com.HUY.ninjagame.network;
 
-import com.HUY.ninjagame.network.DTO.UserTraVe;
+import com.HUY.ninjagame.network.DTO.LoginTraVe;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -11,6 +13,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ApiService {
     private static final String BASE_URL = "http://localhost:8080";
@@ -38,90 +42,235 @@ public class ApiService {
         }
     }
 
-    public static UserTraVe DangNhap(String username, String password){
+    public static LoginTraVe DangNhap(String username, String password) {
         try {
             URL url = new URL(BASE_URL + "/auth/login");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+
             connection.setRequestMethod("POST");
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setDoOutput(true);
 
-            String jsonInput = String.format("{\"username\":\"%s\",\"password\":\"%s\"}", username, password);
+            String jsonInput = String.format(
+                "{\"username\":\"%s\",\"password\":\"%s\"}",
+                username, password
+            );
 
-            try (OutputStream outputStream = connection.getOutputStream()){
+            try (OutputStream outputStream = connection.getOutputStream()) {
                 byte[] input = jsonInput.getBytes("utf-8");
                 outputStream.write(input, 0, input.length);
             }
 
             int status = connection.getResponseCode();
-            if (status == 200 || status == 201){
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8));
-                StringBuilder respone = new StringBuilder();
+
+            if (status == 200 || status == 201) {
+
+                BufferedReader bufferedReader = new BufferedReader(
+                    new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8)
+                );
+
+                StringBuilder response = new StringBuilder();
                 String line;
-                while ((line = bufferedReader.readLine()) != null){
-                    respone.append(line.trim());
+
+                while ((line = bufferedReader.readLine()) != null) {
+                    response.append(line.trim());
                 }
                 bufferedReader.close();
 
-                UserTraVe userTraVe = new UserTraVe();
-                JsonObject jsonObject = JsonParser.parseString(respone.toString()).getAsJsonObject();
+                JsonObject jsonObject = JsonParser
+                    .parseString(response.toString())
+                    .getAsJsonObject();
 
-                Long id = jsonObject.get("id").getAsLong();
-                userTraVe.id = id;
+                LoginTraVe loginTraVe = new LoginTraVe();
 
-                int level = jsonObject.get("level").getAsInt();
-                userTraVe.level = level;
+                // account info
+                loginTraVe.accountId = jsonObject.get("accountId").getAsLong();
+                loginTraVe.username = jsonObject.get("username").getAsString();
 
-                String userName = jsonObject.get("username").getAsString();
-                userTraVe.username = userName;
+                // characters list
+                JsonArray chars = jsonObject.has("characters") && !jsonObject.get("characters").isJsonNull()
+                    ? jsonObject.getAsJsonArray("characters")
+                    : new JsonArray();
 
-                float x = jsonObject.get("x").getAsFloat();
-                userTraVe.x = x;
+                List<Long> characterIds = new java.util.ArrayList<>();
 
-                float y = jsonObject.get("y").getAsFloat();
-                userTraVe.y = y;
-
-                String mapId = jsonObject.get("mapId").getAsString();
-                userTraVe.mapId = mapId;
-
-                String aoId = null;
-                if (jsonObject.has("aoId") && !jsonObject.get("aoId").isJsonNull()) {
-                    aoId = jsonObject.get("aoId").getAsString();
+                for (int i = 0; i < chars.size(); i++) {
+                    characterIds.add(chars.get(i).getAsLong());
                 }
-                userTraVe.aoId = aoId;
 
-                String quanId = null;
-                if (jsonObject.has("quanId") && !jsonObject.get("quanId").isJsonNull()) {
-                    quanId = jsonObject.get("quanId").getAsString();
+                loginTraVe.characterIds = characterIds;
+
+                return loginTraVe;
+
+            } else {
+                System.out.println("Đăng nhập thất bại, mã lỗi " + status);
+
+                BufferedReader errorReader = new BufferedReader(
+                    new InputStreamReader(connection.getErrorStream(), StandardCharsets.UTF_8)
+                );
+
+                StringBuilder error = new StringBuilder();
+                String line;
+
+                while ((line = errorReader.readLine()) != null) {
+                    error.append(line.trim());
                 }
-                userTraVe.quanId = quanId;
 
-                String thuCuoiId = null;
-                if (jsonObject.has("thuCuoiId") && !jsonObject.get("thuCuoiId").isJsonNull()) {
-                    thuCuoiId = jsonObject.get("thuCuoiId").getAsString();
-                }
-                userTraVe.thuCuoiId = thuCuoiId;
-
-                int yen = jsonObject.get("yen").getAsInt();
-                userTraVe.yen = yen;
-
-                int xu = jsonObject.get("xu").getAsInt();
-                userTraVe.xu = xu;
-
-                int luong = jsonObject.get("luong").getAsInt();
-                userTraVe.luong = luong;
-
-                return userTraVe;
+                errorReader.close();
+                System.out.println("Error: " + error);
 
             }
-            else {
-                System.out.println("Đăng nhập thất bại, mã lỗi" + status);
-            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        catch (Exception e){
+
+        return null;
+    }
+
+    public static List<NhanVatTraVe> LoadPreviewCharacters(List<Long> ids){
+        try {
+            URL url = new URL(BASE_URL + "/player/preview-characters");
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+
+            JsonArray arr = new JsonArray();
+            for (Long id : ids) arr.add(id);
+
+            JsonObject body = new JsonObject();
+            body.add("characterIds", arr);
+
+            try (OutputStream os = connection.getOutputStream()) {
+                os.write(body.toString().getBytes("utf-8"));
+            }
+
+            BufferedReader br = new BufferedReader(
+                new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8)
+            );
+
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) sb.append(line.trim());
+
+            JsonArray jsonArr = JsonParser.parseString(sb.toString()).getAsJsonArray();
+
+            List<NhanVatTraVe> list = new ArrayList<>();
+
+            for (int i = 0; i < jsonArr.size(); i++) {
+                JsonObject o = jsonArr.get(i).getAsJsonObject();
+
+                NhanVatTraVe nv = new NhanVatTraVe();
+                nv.id = o.get("id").getAsLong();
+                nv.name = o.get("name").getAsString();
+                nv.level = o.get("level").getAsInt();
+                nv.gioiTinh = o.get("gioiTinh").getAsString();
+                nv.kieuToc = o.get("kieuToc").getAsInt();
+                nv.aoId = o.has("aoId") ? o.get("aoId").getAsString() : null;
+                nv.quanId = o.has("quanId") ? o.get("quanId").getAsString() : null;
+
+                list.add(nv);
+            }
+
+            return list;
+
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public static NhanVatTraVe LoadCharacterById(long id){
+        try {
+            URL url = new URL(BASE_URL + "/player/" + id);
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("GET");
+            connection.setRequestProperty("Content-Type", "application/json");
+
+            int status = connection.getResponseCode();
+            if (status == 200) {
+                BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8)
+                );
+
+                StringBuilder response = new StringBuilder();
+                String line;
+
+                while ((line = reader.readLine()) != null){
+                    response.append(line.trim());
+                }
+                reader.close();
+
+                JsonObject jsonObject = JsonParser.parseString(response.toString()).getAsJsonObject();
+
+                NhanVatTraVe user = new NhanVatTraVe();
+
+                user.id = jsonObject.get("id").getAsLong();
+                user.level = jsonObject.get("level").getAsInt();
+                user.name = jsonObject.get("name").getAsString();
+                user.gioiTinh = jsonObject.get("gioiTinh").getAsString();
+                user.kieuToc = jsonObject.get("kieuToc").getAsInt();
+
+                user.x = jsonObject.get("x").getAsFloat();
+                user.y = jsonObject.get("y").getAsFloat();
+
+                user.mapId = jsonObject.get("mapId").getAsString();
+
+                user.aoId = jsonObject.has("aoId") && !jsonObject.get("aoId").isJsonNull()
+                    ? jsonObject.get("aoId").getAsString()
+                    : null;
+
+                user.quanId = jsonObject.has("quanId") && !jsonObject.get("quanId").isJsonNull()
+                    ? jsonObject.get("quanId").getAsString()
+                    : null;
+
+                user.thuCuoiId = jsonObject.has("thuCuoiId") && !jsonObject.get("thuCuoiId").isJsonNull()
+                    ? jsonObject.get("thuCuoiId").getAsString()
+                    : null;
+
+                user.yen = jsonObject.get("yen").getAsInt();
+                user.xu = jsonObject.get("xu").getAsInt();
+                user.luong = jsonObject.get("luong").getAsInt();
+
+                return user;
+            } else {
+                System.out.println("Load character thất bại, mã lỗi: " + status);
+            }
+
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static boolean TaoNhanVat(Long accountId, String name, String  gioiTinh, int kieuToc){
+        try {
+            URL url = new URL(BASE_URL + "/player/create-character");
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Content-Type", "application/json; utf-8");
+            connection.setDoOutput(true);
+
+            String jsonInput = String.format(
+                "{\"accountId\":%d,\"name\":\"%s\",\"gioiTinh\":\"%s\",\"kieuToc\":%d}",
+                accountId, name, gioiTinh, kieuToc
+            );
+
+            try (OutputStream os = connection.getOutputStream()) {
+                byte[] input = jsonInput.getBytes("utf-8");
+                os.write(input, 0, input.length);
+            }
+
+            int code = connection.getResponseCode();
+            return code == 201;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     public static boolean DoiMatKhau(String username, String oldPassword, String newPassword){
@@ -146,25 +295,25 @@ public class ApiService {
         }
     }
 
-    public static boolean SaveGame(UserTraVe userTraVe){
+    public static boolean SaveGame(NhanVatTraVe nhanVatTraVe){
         try {
             Gson gson = new Gson();
 
             JsonObject jsonObject = new JsonObject();
-            jsonObject.addProperty("id", userTraVe.id);
-            jsonObject.addProperty("level", userTraVe.level);
-            jsonObject.addProperty("x", (int) userTraVe.x);
-            jsonObject.addProperty("y", (int) userTraVe.y);
-            jsonObject.addProperty("mapId", userTraVe.mapId);
-            jsonObject.addProperty("aoId", userTraVe.aoId);
-            jsonObject.addProperty("quanId", userTraVe.quanId);
-            jsonObject.addProperty("thuCuoiId", userTraVe.thuCuoiId);
-            jsonObject.addProperty("yen", userTraVe.yen);
-            jsonObject.addProperty("xu", userTraVe.xu);
-            jsonObject.addProperty("luong", userTraVe.luong);
+            jsonObject.addProperty("id", nhanVatTraVe.id);
+            jsonObject.addProperty("level", nhanVatTraVe.level);
+            jsonObject.addProperty("x", (int) nhanVatTraVe.x);
+            jsonObject.addProperty("y", (int) nhanVatTraVe.y);
+            jsonObject.addProperty("mapId", nhanVatTraVe.mapId);
+            jsonObject.addProperty("aoId", nhanVatTraVe.aoId);
+            jsonObject.addProperty("quanId", nhanVatTraVe.quanId);
+            jsonObject.addProperty("thuCuoiId", nhanVatTraVe.thuCuoiId);
+            jsonObject.addProperty("yen", nhanVatTraVe.yen);
+            jsonObject.addProperty("xu", nhanVatTraVe.xu);
+            jsonObject.addProperty("luong", nhanVatTraVe.luong);
 
             String jsonInput = gson.toJson(jsonObject);
-            URL url = new URL(BASE_URL + "/auth/save-game");
+            URL url = new URL(BASE_URL + "/game/save-game");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("PUT");
             connection.setRequestProperty("Content-Type", "application/json");
