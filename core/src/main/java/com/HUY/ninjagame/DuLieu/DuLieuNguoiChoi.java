@@ -3,7 +3,10 @@ package com.HUY.ninjagame.DuLieu;
 public class DuLieuNguoiChoi {
     private float x;
     private float y;
+    private String name;
     private int level;
+    private String gioiTinh;
+    private int kieuToc;
     private String aoId;
     private String quanId;
     private String thuCuoiId;
@@ -17,12 +20,15 @@ public class DuLieuNguoiChoi {
     public DuLieuNguoiChoi(){
         this.x = DuLieuHeThong.getUserTraVe().x;
         this.y = DuLieuHeThong.getUserTraVe().y;
+        this.name = DuLieuHeThong.getUserTraVe().name;
         this.level = DuLieuHeThong.getUserTraVe().level;
-        aoId = DuLieuHeThong.getUserTraVe().aoId;
-        quanId = DuLieuHeThong.getUserTraVe().quanId;
-        thuCuoiId = DuLieuHeThong.getUserTraVe().thuCuoiId;
+        this.gioiTinh = DuLieuHeThong.getUserTraVe().gioiTinh;
+        this.kieuToc = DuLieuHeThong.getUserTraVe().kieuToc;
+        this.aoId = DuLieuHeThong.getUserTraVe().aoId;
+        this.quanId = DuLieuHeThong.getUserTraVe().quanId;
+        this.thuCuoiId = DuLieuHeThong.getUserTraVe().thuCuoiId;
         this.dangLat = false;
-        mapId = DuLieuHeThong.getUserTraVe().mapId;
+        this.mapId = DuLieuHeThong.getUserTraVe().mapId;
         this.yen = DuLieuHeThong.getUserTraVe().yen;
         this.xu = DuLieuHeThong.getUserTraVe().xu;
         this.luong = DuLieuHeThong.getUserTraVe().luong;
@@ -36,6 +42,30 @@ public class DuLieuNguoiChoi {
 
     public void setLevel(int level) {
         this.level = level;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setGioiTinh(String gioiTinh) {
+        this.gioiTinh = gioiTinh;
+    }
+
+    public String getGioiTinh() {
+        return gioiTinh;
+    }
+
+    public void setKieuToc(int kieuToc) {
+        this.kieuToc = kieuToc;
+    }
+
+    public int getKieuToc() {
+        return kieuToc;
     }
 
     public float getX() {

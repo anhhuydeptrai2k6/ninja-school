@@ -11,6 +11,8 @@ import com.HUY.ninjagame.Man_Hinh_Ngoai.ManHinhChinh;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
+import com.HUY.ninjagame.network.ApiService;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
@@ -23,6 +25,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.ScreenUtils;
+
+import java.util.List;
 
 public class ChonNhanVat implements Screen {
     private final MainGame game;
@@ -37,9 +41,7 @@ public class ChonNhanVat implements Screen {
     private int nhanvatchon = 0;
 
     private BitmapFont fontten, fontLevel, thoat;
-    private String tenAD = "admin";
     private GlyphLayout layout;
-    private int level = DuLieuHeThong.getUserTraVe().level;
 
     private Rectangle nutthoat;
     private Texture nutthoatthuong;
@@ -48,7 +50,8 @@ public class ChonNhanVat implements Screen {
     private String tenthoat = "Thoát";
     private boolean nhanthoat = false;
 
-    private Tao_Nhan_Vat nhanVat;
+    private Tao_Nhan_Vat[] danhSachNhanVat = new Tao_Nhan_Vat[3];
+    private NhanVatTraVe[] duLieuNhanVat = new NhanVatTraVe[3];
     private Di_Chuyen diChuyen;
 
     public ChonNhanVat(MainGame game){
@@ -63,18 +66,36 @@ public class ChonNhanVat implements Screen {
         backGround = new BackGround();
 
         diChuyen = new Di_Chuyen();
-        nhanVat = new Tao_Nhan_Vat(diChuyen);
+        danhSachNhanVat = new Tao_Nhan_Vat[3];
 
-        String aoId = DuLieuHeThong.getDuLieuNguoiChoi().getAoId();
-        if (aoId != null) {
-            Item ao = Item_Test.getItem(aoId);
-            if (ao != null) nhanVat.macItem(ao);
-        }
+        List<Long> ids = DuLieuHeThong.getLoginTraVe().characterIds;
 
-        String quanId = DuLieuHeThong.getDuLieuNguoiChoi().getQuanId();
-        if (quanId != null) {
-            Item quan = Item_Test.getItem(quanId);
-            if (quan != null) nhanVat.macItem(quan);
+        List<NhanVatTraVe> list = ApiService.LoadPreviewCharacters(ids);
+
+        for (int i = 0; i < 3; i++) {
+            if (i < list.size()) {
+                NhanVatTraVe nv = list.get(i);
+                duLieuNhanVat[i] = nv;
+
+                Di_Chuyen dc = new Di_Chuyen();
+                Tao_Nhan_Vat tnv = new Tao_Nhan_Vat(dc, nv);
+
+                // set đồ
+                if (nv.aoId != null) {
+                    Item ao = Item_Test.getItem(nv.aoId);
+                    if (ao != null) tnv.macItem(ao);
+                }
+
+                if (nv.quanId != null) {
+                    Item quan = Item_Test.getItem(nv.quanId);
+                    if (quan != null) tnv.macItem(quan);
+                }
+
+                danhSachNhanVat[i] = tnv;
+            } else {
+                danhSachNhanVat[i] = null;
+                duLieuNhanVat[i] = null;
+            }
         }
 
         chonnhanvatthuong = new Texture("anh_nen/chonnhanvat_up.png");
@@ -124,13 +145,24 @@ public class ChonNhanVat implements Screen {
             for (int i = 0; i< chonnhanvat.length; i++){
                 if (chonnhanvat[i].contains(mouseX, mouseY)){
                     nhanvatchon = i;
-                    if (i == 0) {
-                        if (DuLieuHeThong.getUserTraVe().mapId.equals("Tone")) game.setScreen(new Loading_Screen(game, new Tone(game, true)));
-                        if (DuLieuHeThong.getUserTraVe().mapId.equals("Vach_Ichidai")) game.setScreen(new Loading_Screen(game, new Vach_Ichidai(game, true)));
-                    }
-                    if (i == 1){
+                    if (duLieuNhanVat[i] != null) {
+                        // có nhân vật → vào game
+
+                        NhanVatTraVe nv = ApiService.LoadCharacterById(duLieuNhanVat[i].id);
+
+                        DuLieuHeThong.setUserTraVe(nv);
+
+                        if (nv.mapId.equals("Tone"))
+                            game.setScreen(new Loading_Screen(game, new Tone(game, true)));
+
+                        else if (nv.mapId.equals("Vach_Ichidai"))
+                            game.setScreen(new Loading_Screen(game, new Vach_Ichidai(game, true)));
+
+                    } else {
+                        // slot trống → tạo nhân vật
                         game.setScreen(new com.HUY.ninjagame.Chon_Nhan_Vat.Tao_Nhan_Vat(game));
                     }
+
                     break;
                 }else nhanvatchon = -1;
             }
@@ -152,19 +184,23 @@ public class ChonNhanVat implements Screen {
             }else {
                 batch.draw(chonnhanvatthuong, chonnhanvat[i].x, chonnhanvat[i].y, chonnhanvat[i].width, chonnhanvat[i].height);
             }
-            if (i == 0 && nhanVat != null){
 
+            Tao_Nhan_Vat nv = danhSachNhanVat[i];
+
+            if (nv != null) {
                 float centerX = chonnhanvat[i].x + chonnhanvat[i].width / 2f;
                 float centerY = chonnhanvat[i].y + chonnhanvat[i].height / 2f;
 
-                nhanVat.vePreview(batch, centerX, centerY, 1f);
+                nv.vePreview(batch, centerX, centerY, 1f);
 
-                layout.setText(fontten, tenAD);
+                // tên
+                layout.setText(fontten, duLieuNhanVat[i].name);
                 float textX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
                 float textY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 35;
                 fontten.draw(batch, layout, textX, textY);
 
-                layout.setText(fontLevel, "Level: " + level);
+                // level
+                layout.setText(fontLevel, "Level: " + duLieuNhanVat[i].level);
                 float levelX = chonnhanvat[i].x + (chonnhanvat[i].width - layout.width) / 2;
                 float levelY = chonnhanvat[i].y + (chonnhanvat[i].height + layout.height) / 2 - 60;
                 fontLevel.draw(batch, layout, levelX, levelY);

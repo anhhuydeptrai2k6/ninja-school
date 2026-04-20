@@ -129,8 +129,12 @@ public class ApiService {
     }
 
     public static List<NhanVatTraVe> LoadPreviewCharacters(List<Long> ids){
+        if (ids == null || ids.isEmpty()) {
+            return new ArrayList<>();   // trả về list rỗng thay vì null
+        }
+
         try {
-            URL url = new URL(BASE_URL + "/player/preview-characters");
+            URL url = new URL(BASE_URL + "/player/preview-player");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("POST");
@@ -168,8 +172,13 @@ public class ApiService {
                 nv.level = o.get("level").getAsInt();
                 nv.gioiTinh = o.get("gioiTinh").getAsString();
                 nv.kieuToc = o.get("kieuToc").getAsInt();
-                nv.aoId = o.has("aoId") ? o.get("aoId").getAsString() : null;
-                nv.quanId = o.has("quanId") ? o.get("quanId").getAsString() : null;
+                nv.aoId = (o.has("aoId") && !o.get("aoId").isJsonNull())
+                    ? o.get("aoId").getAsString()
+                    : null;
+
+                nv.quanId = (o.has("quanId") && !o.get("quanId").isJsonNull())
+                    ? o.get("quanId").getAsString()
+                    : null;
 
                 list.add(nv);
             }
@@ -179,7 +188,7 @@ public class ApiService {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null;
+        return new ArrayList<>();
     }
 
     public static NhanVatTraVe LoadCharacterById(long id){

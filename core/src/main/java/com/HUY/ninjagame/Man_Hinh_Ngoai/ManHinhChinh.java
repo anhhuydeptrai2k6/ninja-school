@@ -188,7 +188,7 @@ public class ManHinhChinh implements Screen  {
                 if (nutdangnhap[i].contains(mouseX, mouseY)){
                     nutduocchon = i;
                     if (i == 0) {
-                        if (DuLieuHeThong.getUserTraVe() != null) {
+                        if (DuLieuHeThong.getLoginTraVe() != null) {
                             game.setScreen(new ChonNhanVat(game));
                         } else {
                             toast = new Toast("Bạn cần đăng nhập để tiếp tục chơi !", true);
@@ -246,12 +246,17 @@ public class ManHinhChinh implements Screen  {
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
             if (nutduocchon == 0) {
-                if (DuLieuHeThong.getUserTraVe() != null) {
+                if (DuLieuHeThong.getLoginTraVe() != null) {
                     game.setScreen(new ChonNhanVat(game));
                 } else {
-                    game.setScreen(new ManHinhLogin(game));
+                    toast = new Toast("Bạn cần đăng nhập để tiếp tục chơi !", true);
+                    bamChoiTiep = true;
                 }
             };
+            if (nutduocchon == 1) {
+                toast = new Toast("Bạn cần đăng ký tài khoản để lưu giữ tiến trình chơi !", true);
+                bamChoiMoi = true;
+            }
             if (nutduocchon == 2) game.setScreen(new ManHinhLogin(game));
             if (nutduocchon == 3){
                 hiendanhsach = true;
