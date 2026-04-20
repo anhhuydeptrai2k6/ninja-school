@@ -21,6 +21,9 @@ public class Tao_Nhan_Vat {
     private float hoatAnhDungIm = -1;
     private float hoatAnhThat;
 
+    private String gioiTinh;
+    private int kieuToc;
+
     private int dauFrame = 0;
     private float timeNhun = 0f;
     private float[] dauOffset = {0f, 2f, 0f, -2f, 0f};
@@ -30,42 +33,45 @@ public class Tao_Nhan_Vat {
 
     private Thu_Cuoi thuCuoi;
 
-    public Tao_Nhan_Vat(Di_Chuyen diChuyen){
+    public Tao_Nhan_Vat(Di_Chuyen diChuyen) {
         this.diChuyen = diChuyen;
 
-        this.trangPhuc = new Trang_Phuc();
+        NhanVatTraVe user = DuLieuHeThong.getUserTraVe();   // ← không dùng var nữa
 
-        String aoId = DuLieuHeThong.getUserTraVe().aoId;
-        String quanId = DuLieuHeThong.getUserTraVe().quanId;
+        this.gioiTinh = (user.gioiTinh != null) ? user.gioiTinh : "nam";
+        this.kieuToc = user.kieuToc;
 
+        this.trangPhuc = new Trang_Phuc(gioiTinh, kieuToc);
+
+        // phần equip áo quần
+        String aoId = user.aoId;
+        String quanId = user.quanId;
         Item ao = Item_Test.getItem(aoId);
         Item quan = Item_Test.getItem(quanId);
-
-        if (ao == null) {
-            ao = Item_Test.getItem("ao_0x");
-        }
-        if (quan == null) {
-            quan = Item_Test.getItem("quan_0x");
-        }
+        if (ao == null) ao = Item_Test.getItem("ao_0x");
+        if (quan == null) quan = Item_Test.getItem("quan_0x");
 
         equipItemWithoutSaving(ao);
         equipItemWithoutSaving(quan);
 
-        String itemId = DuLieuHeThong.getUserTraVe().thuCuoiId;
+        // phần thu cưỡi
+        String itemId = user.thuCuoiId;
         Item item = Item_Test.getItem(itemId);
-
-        if(item != null){
+        if (item != null) {
             cuoiThu(item.getId());
         }
     }
 
-    public Tao_Nhan_Vat(Di_Chuyen diChuyen, NhanVatTraVe data){
+    public Tao_Nhan_Vat(Di_Chuyen diChuyen, NhanVatTraVe data) {
         this.diChuyen = diChuyen;
-        this.trangPhuc = new Trang_Phuc();
+
+        this.gioiTinh = (data.gioiTinh != null) ? data.gioiTinh : "nam";
+        this.kieuToc = data.kieuToc;
+
+        this.trangPhuc = new Trang_Phuc(gioiTinh, kieuToc);
 
         Item ao = Item_Test.getItem(data.aoId);
         Item quan = Item_Test.getItem(data.quanId);
-
         if (ao == null) ao = Item_Test.getItem("ao_0x");
         if (quan == null) quan = Item_Test.getItem("quan_0x");
 

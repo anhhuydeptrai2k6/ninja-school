@@ -20,18 +20,45 @@ public class Trang_Phuc {
     public Texture[] lonNguoi = new Texture[4];
     public Texture trongSuat;
 
-    public Trang_Phuc(){
+    public Trang_Phuc(String gioiTinh, int indexToc) {
+        String kieuDau = gioiTinh.equals("nam") ? "daunam" : "daunu";
+        String hair = getHair(gioiTinh, indexToc);
 
-        loadDau("nhanvat/nam/daunam/toc_nhim");
-        loadThan("nhanvat/nam/set0x/than");
-        loadChan("nhanvat/nam/set0x/chan");
+        String headPath = "nhanvat/" + gioiTinh + "/" + kieuDau + "/" + hair;
 
+        loadDau(headPath);
+
+        // set0x (sau này outfit khác sẽ thay bằng item)
+        String setPath = "nhanvat/" + gioiTinh + "/set0x";
+        loadThan(setPath + "/than");
+        loadChan(setPath + "/chan");
+
+        // lonNguoi và trongSuat chung
         lonNguoi[0] = new Texture("nhanvat/nhay/nhay_1.png");
         lonNguoi[1] = new Texture("nhanvat/nhay/nhay_2.png");
         lonNguoi[2] = new Texture("nhanvat/nhay/nhay_3.png");
         lonNguoi[3] = new Texture("nhanvat/nhay/nhay_4.png");
-
         trongSuat = new Texture("anh_trong_suat.png");
+    }
+
+    private String getHair(String gioiTinh, int indexToc) {
+        if (gioiTinh.equals("nam")) {
+            switch (indexToc) {
+                case 0: return "toc_nhim";
+                case 1: return "bo_xu";
+                case 2: return "deo_bang";
+                case 3: return "samurai";
+                default: return "toc_nhim";
+            }
+        } else { // nữ
+            switch (indexToc) {
+                case 0: return "cai_tram";
+                case 1: return "toc_bui";
+                case 2: return "toc_ngan";
+                case 3: return "toc_xu";
+                default: return "cai_tram";
+            }
+        }
     }
 
     public void loadDau(String path){
@@ -82,5 +109,20 @@ public class Trang_Phuc {
 
     public void thayQuan(String path){
         loadChan(path);
+    }
+
+    public void dispose() {
+        if (dauDungIm != null) dauDungIm.dispose();
+        if (dauDiChuyen != null) dauDiChuyen.dispose();
+        if (thanDungIm != null) thanDungIm.dispose();
+        for (Texture t : thanDiChuyen) if (t != null) t.dispose();
+        if (thanNhay != null) thanNhay.dispose();
+        if (thanRoi != null) thanRoi.dispose();
+        if (chanDungIm != null) chanDungIm.dispose();
+        for (Texture t : chanDiChuyen) if (t != null) t.dispose();
+        if (chanNhay != null) chanNhay.dispose();
+        if (chanRoi != null) chanRoi.dispose();
+        for (Texture t : lonNguoi) if (t != null) t.dispose();
+        if (trongSuat != null) trongSuat.dispose();
     }
 }

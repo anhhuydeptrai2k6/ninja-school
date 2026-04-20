@@ -1,7 +1,11 @@
 package com.HUY.ninjagame.Chon_Nhan_Vat;
 
+import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.MainGame;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
+import com.HUY.ninjagame.Xu_Ly_Outfit.Trang_Phuc;
+import com.HUY.ninjagame.network.ApiService;
+import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
@@ -40,15 +44,12 @@ public class Tao_Nhan_Vat implements Screen {
     private float doLechX = 0f;
     private float doLechY = 0f;
 
-
     // ==================== TEXTURES & UI ====================
     private Texture bgTaoNhanVat;
     private Texture nutThuong;
     private Texture nutSang;
 
-    private Texture dau;
-    private Texture than;
-    private Texture chan;
+    private Trang_Phuc previewTrangPhuc;   // ← DÙNG CHUNG VỚI INGAME
 
     private Rectangle[] nutOutfit;
     private Rectangle[] nutTinhNang;
@@ -61,8 +62,6 @@ public class Tao_Nhan_Vat implements Screen {
     private int indexToc = 0;
 
     private String gioiTinh = "nam";
-    private String kieuDau = "daunam";
-    private String kieuToc = "toc_nhim_";
 
     private final String[] kieuTocNam = {"nhím", "bó xù", "đeo băng", "samurai"};
     private final String[] kieuTocNu = {"cài trâm", "búi", "ngắn", "xù"};
@@ -121,22 +120,11 @@ public class Tao_Nhan_Vat implements Screen {
 
         parameter.size = 16;
         parameter.color = Color.GRAY;
-        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            + "abcdefghijklmnopqrstuvwxyz"
-            + "0123456789"
-            + "àáạảãâầấậẩẫăằắặẳẵ"
-            + "èéẹẻẽêềếệểễ"
-            + "ìíịỉĩ"
-            + "òóọỏõôồốộổỗơờớợởỡ"
-            + "ùúụủũưừứựửữ"
-            + "ỳýỵỷỹ"
-            + "đĐ"
-            + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
         fontSau = generator.generateFont(parameter);
 
         generator.dispose();
 
-        // Textures
+        // Textures UI
         bgTaoNhanVat = new Texture("tinhnang/taonhanvat.png");
         nutThuong = new Texture("anh_nen/nutnho_up.png");
         nutSang = new Texture("anh_nen/nutnho_down.png");
@@ -156,90 +144,55 @@ public class Tao_Nhan_Vat implements Screen {
             nutTinhNang[i] = new Rectangle(TN_X_START + i * TN_SPACING, TN_Y, BUTTON_W, BUTTON_H);
         }
 
-        Gdx.input.setInputProcessor(new InputAdapter(){
+        Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
-            public boolean keyTyped(char character){
+            public boolean keyTyped(char character) {
                 if (oDuocChon != 0) return false;
-
-                if (character == '\b'){
-                    if (tenNhanVat.length() > 0){
+                if (character == '\b') {
+                    if (tenNhanVat.length() > 0) {
                         tenNhanVat = tenNhanVat.substring(0, tenNhanVat.length() - 1);
                     }
                     return true;
                 }
                 if (Character.isISOControl(character)) return false;
                 if (!Character.isLetterOrDigit(character)) return false;
-                if (tenNhanVat.length() < 20){
+                if (tenNhanVat.length() < 20) {
                     tenNhanVat += Character.toLowerCase(character);
                 }
                 return true;
             }
         });
 
-        // Khởi tạo nhân vật lần đầu
+        // Khởi tạo preview lần đầu
         capNhatNhanVat();
     }
 
     private void capNhatNhanVat() {
-        // Cập nhật thông tin giới tính & kiểu tóc
+        gioiTinh = laNam ? "nam" : "nu";
+
+        // Cập nhật offset cho preview (vẫn giữ như cũ)
+        doLechY = laNam ? 27f : 29f;
         if (laNam) {
-            gioiTinh = "nam";
-            kieuDau = "daunam";
-            doLechY = 27f;
             switch (indexToc) {
-                case 0 :
-                    kieuToc = "toc_nhim_";
-                    doLechX = -5f;
-                    break;
-                case 1 :
-                    kieuToc = "bo_xu_";
-                    doLechX = -11f;
-                    break;
-                case 2 :
-                    kieuToc = "deo_bang_";
-                    doLechX = -6f;
-                    break;
-                case 3 :
-                    kieuToc = "samurai_";
-                    doLechX = -10f;
-                    break;
+                case 0: doLechX = -5f; break;
+                case 1: doLechX = -11f; break;
+                case 2: doLechX = -6f; break;
+                case 3: doLechX = -10f; break;
             }
         } else {
-            gioiTinh = "nu";
-            kieuDau = "daunu";
             switch (indexToc) {
-                case 0 :
-                    kieuToc = "cai_tram_";
-                    doLechX = -8f;
-                    doLechY = 29f;
-                    break;
-                case 1 :
-                    kieuToc = "toc_bui_";
-                    doLechX = -13f;
-                    doLechY = 27f;
-                    break;
-                case 2 :
-                    kieuToc = "toc_ngan_";
-                    doLechX = -9f;
-                    doLechY = 27f;
-                    break;
-                case 3 :
-                    kieuToc = "toc_xu_";
-                    doLechX = -9f;
-                    doLechY = 29f;
-                    break;
+                case 0: doLechX = -8f;  doLechY = 29f; break;
+                case 1: doLechX = -13f; doLechY = 27f; break;
+                case 2: doLechX = -9f;  doLechY = 27f; break;
+                case 3: doLechX = -9f;  doLechY = 29f; break;
             }
         }
 
-        // Dispose texture cũ trước khi load mới
-        if (dau != null) dau.dispose();
-        if (than != null) than.dispose();
-        if (chan != null) chan.dispose();
-
-        // Load texture mới
-        dau = new Texture("nhanvat/" + gioiTinh + "/" + kieuDau + "/" + kieuToc + "dung_im.png");
-        than = new Texture("nhanvat/" + gioiTinh + "/set0x/than/than_dung_im.png");
-        chan = new Texture("nhanvat/" + gioiTinh + "/set0x/chan/chan_dung_im.png");
+        // Tạo mới Trang_Phuc (đây là điểm quan trọng)
+        if (previewTrangPhuc != null) {
+            previewTrangPhuc.dispose();
+        }
+        previewTrangPhuc = new Trang_Phuc(gioiTinh, indexToc);
     }
 
     private void xuLyClickOutfit() {
@@ -272,7 +225,7 @@ public class Tao_Nhan_Vat implements Screen {
                         if (indexToc >= kieuTocNu.length) indexToc = 0;
                     }
                 }
-                capNhatNhanVat();   // ← Chỉ load lại texture khi thay đổi
+                capNhatNhanVat();
             }
             chonOutfit = -1;
         }
@@ -297,10 +250,35 @@ public class Tao_Nhan_Vat implements Screen {
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
             if (nutTinhNang[chonTinhNang].contains(mouseX, mouseY)) {
-                if (chonTinhNang == 0) {
+                if (chonTinhNang == 0) {                    // Đóng
                     game.setScreen(new ChonNhanVat(game));
-                } else if (chonTinhNang == 1) {
-                    System.out.println("ngon");
+                } else if (chonTinhNang == 1) {             // TẠO NHÂN VẬT
+                    String ten = tenNhanVat.trim();
+                    if (ten.isEmpty()) {
+                        System.out.println("Tên nhân vật không được để trống!");
+                        chonTinhNang = -1;
+                        return;
+                    }
+
+                    String gt = laNam ? "nam" : "nu";
+
+                    NhanVatTraVe nv = ApiService.TaoNhanVat(
+                        DuLieuHeThong.getLoginTraVe().accountId,
+                        ten,
+                        gt,
+                        indexToc
+                    );
+
+                    if (nv != null) {
+                        System.out.println("Tạo nhân vật thành công: " + nv.name);
+
+                        // add vào list hiện tại
+                        DuLieuHeThong.getLoginTraVe().characterIds.add(nv.id);
+
+                        game.setScreen(new ChonNhanVat(game));
+                    } else {
+                        System.out.println("Tạo nhân vật thất bại!");
+                    }
                 }
             }
             chonTinhNang = -1;
@@ -318,14 +296,15 @@ public class Tao_Nhan_Vat implements Screen {
         xuLyClickOutfit();
         xuLyClickTinhNang();
 
-        if (Gdx.input.justTouched()){
+        if (Gdx.input.justTouched()) {
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
-            if (oNhapTen.contains(mouseX, mouseY)){
+            if (oNhapTen.contains(mouseX, mouseY)) {
                 oDuocChon = 0;
+            } else {
+                oDuocChon = -1;
             }
-            else oDuocChon = -1;
         }
 
         batch.begin();
@@ -335,38 +314,31 @@ public class Tao_Nhan_Vat implements Screen {
             (Gdx.graphics.getWidth() / 2f - bgTaoNhanVat.getWidth() / 2f),
             Gdx.graphics.getHeight() / 2f - bgTaoNhanVat.getHeight() / 2f + 40f);
 
-        // Nhân vật
+        // Render preview nhân vật (dùng Trang_Phuc)
+        Texture dau = previewTrangPhuc.dauDungIm;
+        Texture than = previewTrangPhuc.thanDungIm;
+        Texture chan = previewTrangPhuc.chanDungIm;
+
         batch.draw(chan, CHAR_X, CHAR_Y, chan.getWidth() / 2f, chan.getHeight() / 2f);
         batch.draw(than, CHAR_X - 7f, CHAR_Y + 11f, than.getWidth() / 2f, than.getHeight() / 2f);
         batch.draw(dau, CHAR_X + doLechX, CHAR_Y + doLechY, dau.getWidth() / 2f, dau.getHeight() / 2f);
 
-        // Vẽ ô nhập
-        if (oDuocChon == 0){
+        // Ô nhập tên
+        if (oDuocChon == 0) {
             batch.draw(oNhapSang, oNhapTen.x, oNhapTen.y, oNhapTen.width, oNhapTen.height);
         } else {
             batch.draw(oNhapThuong, oNhapTen.x, oNhapTen.y, oNhapTen.width, oNhapTen.height);
         }
 
-        // Text hiển thị
-        String textHienThi;
-        BitmapFont fontVe;
-
-        if (tenNhanVat.isEmpty()){
-            textHienThi = placeholder;
-            fontVe = (oDuocChon == 0) ? fontTruoc : fontSau; // dùng font xám khi focus
-        } else {
-            textHienThi = tenNhanVat;
-            fontVe = fontTruoc;
-        }
+        String textHienThi = tenNhanVat.isEmpty() ? placeholder : tenNhanVat;
+        BitmapFont fontVe = (tenNhanVat.isEmpty() && oDuocChon == 0) ? fontTruoc : fontSau;
 
         layout.setText(fontVe, textHienThi);
-
         float tenX = oNhapTen.x + 10;
         float tenY = oNhapTen.y + (oNhapTen.height + layout.height) / 2;
-
         fontVe.draw(batch, layout, tenX, tenY);
 
-        // Nút Outfit (Giới tính + Kiểu tóc)
+        // Nút Outfit
         for (int i = 0; i < nutOutfit.length; i++) {
             batch.draw((chonOutfit == i) ? nutSang : nutThuong,
                 nutOutfit[i].x, nutOutfit[i].y, nutOutfit[i].width, nutOutfit[i].height);
@@ -380,7 +352,7 @@ public class Tao_Nhan_Vat implements Screen {
             font.draw(batch, layout, textX, textY);
         }
 
-        // Nút Tính năng (Đóng + Tạo)
+        // Nút Tính năng
         for (int i = 0; i < nutTinhNang.length; i++) {
             batch.draw((chonTinhNang == i) ? nutSang : nutThuong,
                 nutTinhNang[i].x, nutTinhNang[i].y,
@@ -399,14 +371,17 @@ public class Tao_Nhan_Vat implements Screen {
     public void dispose() {
         batch.dispose();
         font.dispose();
+        fontTruoc.dispose();
+        fontSau.dispose();
         bgTaoNhanVat.dispose();
         nutThuong.dispose();
         nutSang.dispose();
         oNhapThuong.dispose();
         oNhapSang.dispose();
-        if (dau != null) dau.dispose();
-        if (than != null) than.dispose();
-        if (chan != null) chan.dispose();
+
+        if (previewTrangPhuc != null) {
+            previewTrangPhuc.dispose();
+        }
     }
 
     @Override public void resume() {}

@@ -254,13 +254,13 @@ public class ApiService {
         return null;
     }
 
-    public static boolean TaoNhanVat(Long accountId, String name, String  gioiTinh, int kieuToc){
+    public static NhanVatTraVe TaoNhanVat(Long accountId, String name, String gioiTinh, int kieuToc){
         try {
             URL url = new URL(BASE_URL + "/player/create-character");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("POST");
-            connection.setRequestProperty("Content-Type", "application/json; utf-8");
+            connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             connection.setDoOutput(true);
 
             String jsonInput = String.format(
@@ -269,17 +269,46 @@ public class ApiService {
             );
 
             try (OutputStream os = connection.getOutputStream()) {
-                byte[] input = jsonInput.getBytes("utf-8");
-                os.write(input, 0, input.length);
+                os.write(jsonInput.getBytes("utf-8"));
             }
 
-            int code = connection.getResponseCode();
-            return code == 201;
+            int status = connection.getResponseCode();
+
+            if (status == 200 || status == 201) {
+
+                BufferedReader br = new BufferedReader(
+                    new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8)
+                );
+
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = br.readLine()) != null) sb.append(line.trim());
+
+                JsonObject o = JsonParser.parseString(sb.toString()).getAsJsonObject();
+
+                NhanVatTraVe nv = new NhanVatTraVe();
+                nv.id = o.get("id").getAsLong();
+                nv.name = o.get("name").getAsString();
+                nv.level = o.get("level").getAsInt();
+                nv.gioiTinh = o.get("gioiTinh").getAsString();
+                nv.kieuToc = o.get("kieuToc").getAsInt();
+
+                nv.aoId = o.has("aoId") && !o.get("aoId").isJsonNull()
+                    ? o.get("aoId").getAsString()
+                    : null;
+
+                nv.quanId = o.has("quanId") && !o.get("quanId").isJsonNull()
+                    ? o.get("quanId").getAsString()
+                    : null;
+
+                return nv;
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
-            return false;
         }
+
+        return null;
     }
 
     public static boolean DoiMatKhau(String username, String oldPassword, String newPassword){

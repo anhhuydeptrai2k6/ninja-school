@@ -52,7 +52,6 @@ public class ChonNhanVat implements Screen {
 
     private Tao_Nhan_Vat[] danhSachNhanVat = new Tao_Nhan_Vat[3];
     private NhanVatTraVe[] duLieuNhanVat = new NhanVatTraVe[3];
-    private Di_Chuyen diChuyen;
 
     public ChonNhanVat(MainGame game){
         this.game = game;
@@ -65,7 +64,6 @@ public class ChonNhanVat implements Screen {
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         backGround = new BackGround();
 
-        diChuyen = new Di_Chuyen();
         danhSachNhanVat = new Tao_Nhan_Vat[3];
 
         List<Long> ids = DuLieuHeThong.getLoginTraVe().characterIds;
