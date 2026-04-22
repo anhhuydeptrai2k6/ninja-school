@@ -28,6 +28,7 @@ public class Item_Test {
             new Texture("item/trang_bi/set_0x/ao_0x.png"),
             LoaiTrangBi.AO,
             "nhanvat/nam/set0x/than",
+            "nhanvat/nu/set0x/than",
             new Offset_Trang_Phuc(0,15f,1f),
             new Offset_Trang_Phuc(1f,17f,1.16f),
             new Offset_Trang_Phuc(0,17f,1f),
@@ -40,6 +41,7 @@ public class Item_Test {
             new Texture("item/trang_bi/set_0x/quan_0x.png"),
             LoaiTrangBi.QUAN,
             "nhanvat/nam/set0x/chan",
+            "nhanvat/nu/set0x/chan",
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
@@ -52,6 +54,7 @@ public class Item_Test {
             new Texture("item/trang_bi/set_9x/ao_9x.png"),
             LoaiTrangBi.AO,
             "nhanvat/nam/set9x/than",
+            null,
             new Offset_Trang_Phuc(-2f,18f,1f),
             new Offset_Trang_Phuc(0f,18f,1.1f),
             new Offset_Trang_Phuc(0f,23f,1.2f),
@@ -64,6 +67,7 @@ public class Item_Test {
             new Texture("item/trang_bi/set_9x/quan_9x.png"),
             LoaiTrangBi.QUAN,
             "nhanvat/nam/set9x/chan",
+            null,
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,6f,1f),
@@ -76,6 +80,7 @@ public class Item_Test {
             new Texture("item/thu_cuoi/soi_trang/icon.png"),
             LoaiTrangBi.THU_CUOI,
             null,
+            null,
             null,null,null,null
         );
 
@@ -85,6 +90,7 @@ public class Item_Test {
             new Texture("item/thu_cuoi/soi_den/icon.png"),
             LoaiTrangBi.THU_CUOI,
             null,
+            null,
             null, null, null, null
         );
 
@@ -93,6 +99,7 @@ public class Item_Test {
             "Bạch Hổ",
             new Texture("item/thu_cuoi/bach_ho/icon.png"),
             LoaiTrangBi.THU_CUOI,
+            null,
             null,
             null, null, null, null
         );

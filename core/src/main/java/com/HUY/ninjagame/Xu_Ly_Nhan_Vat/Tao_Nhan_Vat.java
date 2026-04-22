@@ -97,7 +97,7 @@ public class Tao_Nhan_Vat {
             if(aoDangMac == item) return;
 
             aoDangMac = item;
-            trangPhuc.thayAo(item.getPathTrangPhuc());
+            trangPhuc.thayAo(item.getPathTrangPhuc(gioiTinh));
         }
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
@@ -105,7 +105,7 @@ public class Tao_Nhan_Vat {
             if(quanDangMac == item) return;
 
             quanDangMac = item;
-            trangPhuc.thayQuan(item.getPathTrangPhuc());
+            trangPhuc.thayQuan(item.getPathTrangPhuc(gioiTinh));
         }
     }
 
@@ -143,7 +143,7 @@ public class Tao_Nhan_Vat {
             if(aoDangMac == item) return;
 
             aoDangMac = item;
-            trangPhuc.thayAo(item.getPathTrangPhuc());
+            trangPhuc.thayAo(item.getPathTrangPhuc(gioiTinh));
             DuLieuHeThong.getDuLieuNguoiChoi().setAoId(item.getId());
         }
 
@@ -152,7 +152,7 @@ public class Tao_Nhan_Vat {
             if(quanDangMac == item) return;
 
             quanDangMac = item;
-            trangPhuc.thayQuan(item.getPathTrangPhuc());
+            trangPhuc.thayQuan(item.getPathTrangPhuc(gioiTinh));
             DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(item.getId());
         }
 

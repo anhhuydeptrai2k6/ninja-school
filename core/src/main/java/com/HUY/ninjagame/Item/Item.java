@@ -10,20 +10,22 @@ public class Item {
     private String ten;
     private Texture icon;
     private LoaiTrangBi loaiTrangBi;
-    private String pathTrangPhuc;
+    private String pathNam;
+    private String pathNu;
 
     private Offset_Trang_Phuc dungYen;
     private Offset_Trang_Phuc diChuyen;
     private Offset_Trang_Phuc nhay;
     private Offset_Trang_Phuc roi;
 
-    public Item(String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, String pathTrangPhuc, Offset_Trang_Phuc dungYen, Offset_Trang_Phuc diChuyen, Offset_Trang_Phuc nhay, Offset_Trang_Phuc roi) {
+    public Item(String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, String pathNam, String pathNu, Offset_Trang_Phuc dungYen, Offset_Trang_Phuc diChuyen, Offset_Trang_Phuc nhay, Offset_Trang_Phuc roi) {
 
         this.id = id;
         this.ten = ten;
         this.icon = icon;
         this.loaiTrangBi = loaiTrangBi;
-        this.pathTrangPhuc = pathTrangPhuc;
+        this.pathNam = pathNam;
+        this.pathNu = pathNu;
 
         this.dungYen = dungYen;
         this.diChuyen = diChuyen;
@@ -52,8 +54,8 @@ public class Item {
         return loaiTrangBi;
     }
 
-    public String getPathTrangPhuc() {
-        return pathTrangPhuc;
+    public String getPathTrangPhuc(String gioiTinh) {
+        return gioiTinh.equals("nam") ? pathNam : pathNu;
     }
 
     public String getId() {

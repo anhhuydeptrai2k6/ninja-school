@@ -2,6 +2,7 @@ package com.HUY.ninjagame.Chon_Nhan_Vat;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.MainGame;
+import com.HUY.ninjagame.He_thong.Toast;
 import com.HUY.ninjagame.Xu_Ly_Map.BackGround;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Trang_Phuc;
 import com.HUY.ninjagame.network.ApiService;
@@ -26,6 +27,7 @@ public class Tao_Nhan_Vat implements Screen {
     private SpriteBatch batch;
     private OrthographicCamera camera;
     private BackGround backGround;
+    private Toast toast;
 
     // ==================== CONSTANTS ====================
     private float BUTTON_W = 70f * 1.75f;
@@ -255,7 +257,7 @@ public class Tao_Nhan_Vat implements Screen {
                 } else if (chonTinhNang == 1) {             // TẠO NHÂN VẬT
                     String ten = tenNhanVat.trim();
                     if (ten.isEmpty()) {
-                        System.out.println("Tên nhân vật không được để trống!");
+                        toast = new Toast("Tên nhân vật không được để trống !", true);
                         chonTinhNang = -1;
                         return;
                     }
@@ -270,14 +272,14 @@ public class Tao_Nhan_Vat implements Screen {
                     );
 
                     if (nv != null) {
-                        System.out.println("Tạo nhân vật thành công: " + nv.name);
+                        toast = new Toast("Tạo nhân vật thành công !", true);
 
                         // add vào list hiện tại
                         DuLieuHeThong.getLoginTraVe().characterIds.add(nv.id);
 
                         game.setScreen(new ChonNhanVat(game));
                     } else {
-                        System.out.println("Tạo nhân vật thất bại!");
+                        toast = new Toast("Tạo nhân vật thất bại, nhân vật đã tồn tại !", true);
                     }
                 }
             }
