@@ -29,8 +29,14 @@ public class Item_Test {
             LoaiTrangBi.AO,
             "nhanvat/nam/set0x/than",
             "nhanvat/nu/set0x/than",
+            //NAM
+            new Offset_Trang_Phuc(0,16f,1f),
+            new Offset_Trang_Phuc(1f,16f,1f),
+            new Offset_Trang_Phuc(0,17f,1f),
+            new Offset_Trang_Phuc(-3f,28f,1.1f),
+            //NU
             new Offset_Trang_Phuc(0,15f,1f),
-            new Offset_Trang_Phuc(1f,17f,1.16f),
+            new Offset_Trang_Phuc(1f,16f,1f),
             new Offset_Trang_Phuc(0,17f,1f),
             new Offset_Trang_Phuc(-3f,28f,1.1f)
         );
@@ -42,8 +48,14 @@ public class Item_Test {
             LoaiTrangBi.QUAN,
             "nhanvat/nam/set0x/chan",
             "nhanvat/nu/set0x/chan",
+            //NAM
+            new Offset_Trang_Phuc(2f,2f,1f),
+            new Offset_Trang_Phuc(0,3f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
+            //NU
+            new Offset_Trang_Phuc(2f,3f,1f),
+            new Offset_Trang_Phuc(0,3f,1f),
             new Offset_Trang_Phuc(0,0f,1f),
             new Offset_Trang_Phuc(0,0f,1f)
         );
@@ -54,11 +66,17 @@ public class Item_Test {
             new Texture("item/trang_bi/set_9x/ao_9x.png"),
             LoaiTrangBi.AO,
             "nhanvat/nam/set9x/than",
-            null,
+            "nhanvat/nu/set9x/than",
+            //NAM
             new Offset_Trang_Phuc(-2f,18f,1f),
-            new Offset_Trang_Phuc(0f,18f,1.1f),
+            new Offset_Trang_Phuc(-2f,20f,1f),
             new Offset_Trang_Phuc(0f,23f,1.2f),
-            new Offset_Trang_Phuc(-3f,31f,1.1f)
+            new Offset_Trang_Phuc(-3f,31f,1.1f),
+            //NU
+            new Offset_Trang_Phuc(-2f,18f,1f),
+            new Offset_Trang_Phuc(0f,20f,1f),
+            new Offset_Trang_Phuc(0f,23f,1.2f),
+            new Offset_Trang_Phuc(-3f,30f,1.1f)
         );
 
         quan_9x = new Item(
@@ -67,11 +85,17 @@ public class Item_Test {
             new Texture("item/trang_bi/set_9x/quan_9x.png"),
             LoaiTrangBi.QUAN,
             "nhanvat/nam/set9x/chan",
-            null,
-            new Offset_Trang_Phuc(0,0f,1f),
-            new Offset_Trang_Phuc(0,0f,1f),
+            "nhanvat/nu/set9x/chan",
+            //NAM
+            new Offset_Trang_Phuc(0,2f,1f),
+            new Offset_Trang_Phuc(0,3f,1f),
             new Offset_Trang_Phuc(0,6f,1f),
-            new Offset_Trang_Phuc(0,0f,1f)
+            new Offset_Trang_Phuc(0,0f,1f),
+            //NU
+            new Offset_Trang_Phuc(0,2f,1f),
+            new Offset_Trang_Phuc(0,3f,1f),
+            new Offset_Trang_Phuc(0,6f,1f),
+            new Offset_Trang_Phuc(0,2f,1f)
         );
 
         soi_trang = new Item(
@@ -81,6 +105,7 @@ public class Item_Test {
             LoaiTrangBi.THU_CUOI,
             null,
             null,
+            null,null,null,null,
             null,null,null,null
         );
 
@@ -91,7 +116,8 @@ public class Item_Test {
             LoaiTrangBi.THU_CUOI,
             null,
             null,
-            null, null, null, null
+            null, null, null, null,
+            null,null,null,null
         );
 
         bach_ho = new Item(
@@ -101,7 +127,8 @@ public class Item_Test {
             LoaiTrangBi.THU_CUOI,
             null,
             null,
-            null, null, null, null
+            null, null, null, null,
+            null,null,null,null
         );
 
         items.put(ao_0x.getId(), ao_0x);

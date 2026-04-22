@@ -13,13 +13,34 @@ public class Item {
     private String pathNam;
     private String pathNu;
 
-    private Offset_Trang_Phuc dungYen;
-    private Offset_Trang_Phuc diChuyen;
-    private Offset_Trang_Phuc nhay;
-    private Offset_Trang_Phuc roi;
+    // NAM
+    private Offset_Trang_Phuc dungYenNam;
+    private Offset_Trang_Phuc diChuyenNam;
+    private Offset_Trang_Phuc nhayNam;
+    private Offset_Trang_Phuc roiNam;
 
-    public Item(String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, String pathNam, String pathNu, Offset_Trang_Phuc dungYen, Offset_Trang_Phuc diChuyen, Offset_Trang_Phuc nhay, Offset_Trang_Phuc roi) {
+    // NỮ
+    private Offset_Trang_Phuc dungYenNu;
+    private Offset_Trang_Phuc diChuyenNu;
+    private Offset_Trang_Phuc nhayNu;
+    private Offset_Trang_Phuc roiNu;
 
+    public Item(
+        String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi,
+        String pathNam, String pathNu,
+
+        // NAM
+        Offset_Trang_Phuc dungYenNam,
+        Offset_Trang_Phuc diChuyenNam,
+        Offset_Trang_Phuc nhayNam,
+        Offset_Trang_Phuc roiNam,
+
+        // NỮ
+        Offset_Trang_Phuc dungYenNu,
+        Offset_Trang_Phuc diChuyenNu,
+        Offset_Trang_Phuc nhayNu,
+        Offset_Trang_Phuc roiNu
+    ) {
         this.id = id;
         this.ten = ten;
         this.icon = icon;
@@ -27,18 +48,30 @@ public class Item {
         this.pathNam = pathNam;
         this.pathNu = pathNu;
 
-        this.dungYen = dungYen;
-        this.diChuyen = diChuyen;
-        this.nhay = nhay;
-        this.roi = roi;
+        this.dungYenNam = dungYenNam;
+        this.diChuyenNam = diChuyenNam;
+        this.nhayNam = nhayNam;
+        this.roiNam = roiNam;
+
+        this.dungYenNu = dungYenNu;
+        this.diChuyenNu = diChuyenNu;
+        this.nhayNu = nhayNu;
+        this.roiNu = roiNu;
     }
 
-    public Offset_Trang_Phuc getOffset(TRANGTHAI tt){
-        switch (tt){
-            case DI_CHUYEN: return diChuyen;
-            case NHAY: return nhay;
-            case ROI: return roi;
-            default: return dungYen;
+    public Offset_Trang_Phuc getOffset(String gioiTinh, TRANGTHAI trangthai){
+
+        boolean laNam = gioiTinh.equals("nam");
+
+        switch (trangthai){
+            case DI_CHUYEN:
+                return laNam ? diChuyenNam : diChuyenNu;
+            case NHAY:
+                return laNam ? nhayNam : nhayNu;
+            case ROI:
+                return laNam ? roiNam : roiNu;
+            default:
+                return laNam ? dungYenNam : dungYenNu;
         }
     }
 

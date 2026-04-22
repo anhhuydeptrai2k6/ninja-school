@@ -24,9 +24,40 @@ public class Tao_Nhan_Vat {
     private String gioiTinh;
     private int kieuToc;
 
+    // NAM
+    private final float[][] dauBaseNam = {
+        {3f, 42f},
+        {-1f, 42f},
+        {1f, 42f},
+        {0f, 42f}
+    };
+
+    private final float[][] dauRunOffsetNam = {
+        {4f, -3f},
+        {3f, -2f},
+        {4f, -2f},
+        {3f, -3f}
+    };
+
+
+    // NU
+    private final float[][] dauBaseNu = {
+        {1f, 42f},
+        {-3f, 40f},
+        {0f, 40f},
+        {1f, 41f}
+    };
+
+    private final float[][] dauRunOffsetNu = {
+        {2f, -3f},
+        {3f, -3f},
+        {3f, -4f},
+        {1f, -5f}
+    };
+
     private int dauFrame = 0;
     private float timeNhun = 0f;
-    private float[] dauOffset = {0f, 2f, 0f, -2f, 0f};
+    private float[] dauOffset = {0f, 1f, 0f, -1f, 0f};
 
     private Item aoDangMac;
     private Item quanDangMac;
@@ -260,10 +291,10 @@ public class Tao_Nhan_Vat {
         Offset_Trang_Phuc offsetQuan = null;
 
         if (aoDangMac != null)
-            offsetAo = aoDangMac.getOffset(trangthai);
+            offsetAo = aoDangMac.getOffset(gioiTinh, trangthai);
 
         if (quanDangMac != null)
-            offsetQuan = quanDangMac.getOffset(trangthai);
+            offsetQuan = quanDangMac.getOffset(gioiTinh, trangthai);
 
         float chanX = 0;
         float chanY = 0;
@@ -285,13 +316,16 @@ public class Tao_Nhan_Vat {
             thanScale = offsetAo.scale;
         }
 
-        float dauX = flip ? -1f : 2f;
-        float dauY = 42f;
+        float[] dauBase = gioiTinh.equals("nam") ? dauBaseNam[kieuToc] : dauBaseNu[kieuToc];
+        float dauX = flip ? -dauBase[0] : dauBase[0];
+        float dauY = dauBase[1];
         float dauDiChuyen = 0f;
         if (trangthai == TRANGTHAI.DI_CHUYEN) {
             dauDiChuyen = dauOffset[dauFrame];
-            dauX = flip ? -6f : 5f;
-            dauY = 40f;
+
+            float[] runOffset = gioiTinh.equals("nam") ? dauRunOffsetNam[kieuToc] : dauRunOffsetNu[kieuToc];
+            dauX += flip ? -runOffset[0] : runOffset[0];
+            dauY += runOffset[1];
         }
 
         if (dangCuoiThu()) {
@@ -364,10 +398,10 @@ public class Tao_Nhan_Vat {
         Offset_Trang_Phuc offsetQuan = null;
 
         if (aoDangMac != null)
-            offsetAo = aoDangMac.getOffset(TRANGTHAI.DUNG_YEN);
+            offsetAo = aoDangMac.getOffset(gioiTinh, TRANGTHAI.DUNG_YEN);
 
         if (quanDangMac != null)
-            offsetQuan = quanDangMac.getOffset(TRANGTHAI.DUNG_YEN);
+            offsetQuan = quanDangMac.getOffset(gioiTinh, TRANGTHAI.DUNG_YEN);
 
         float chanX = 0;
         float chanY = 0;
@@ -389,8 +423,9 @@ public class Tao_Nhan_Vat {
             thanScale = offsetAo.scale * scaleUI;
         }
 
-        float dauX = 2f;
-        float dauY = 42f;
+        float[] dauBase = gioiTinh.equals("nam") ? dauBaseNam[kieuToc] : dauBaseNu[kieuToc];
+        float dauX = dauBase[0] * scaleUI;
+        float dauY = dauBase[1] * scaleUI;
 
         veNhanVatUI(batch, veChan, x + chanX, y + chanY, chanScale, flip);
         veNhanVatUI(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
