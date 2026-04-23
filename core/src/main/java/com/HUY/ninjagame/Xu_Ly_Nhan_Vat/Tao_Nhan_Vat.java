@@ -39,6 +39,37 @@ public class Tao_Nhan_Vat {
         {3f, -3f}
     };
 
+    private final float[][][] dauMountOffsetNam = {
+        // tóc 0
+        {
+            {0f, 0f},   // DUNG_YEN
+            {-4f, 1f},   // DI_CHUYEN
+            {0f, -1f},  // NHAY
+            {-4f, 2f}   // ROI
+        },
+        // tóc 1
+        {
+            {-2f, 0f},
+            {-4f, 1f},
+            {-2f, -1f},
+            {-4f, 2f}
+        },
+        // tóc 2
+        {
+            {-2f, -2f},
+            {-4f, 1f},
+            {-3f, 0f},
+            {-4f, 2f}
+        },
+        // tóc 3
+        {
+            {0f, 0f},
+            {-2f, 1f},
+            {-2f, -1f},
+            {-3f, 2f}
+        }
+    };
+
 
     // NU
     private final float[][] dauBaseNu = {
@@ -53,6 +84,37 @@ public class Tao_Nhan_Vat {
         {3f, -3f},
         {3f, -4f},
         {1f, -5f}
+    };
+
+    private final float[][][] dauMountOffsetNu = {
+        // tóc 0
+        {
+            {-4f, -1f},   // DUNG_YEN
+            {-5f, 1f},   // DI_CHUYEN
+            {-5f, -1f},  // NHAY
+            {-7f, 1f}   // ROI
+        },
+        // tóc 1
+        {
+            {-3f, -2f},
+            {-5f, 1f},
+            {-3f, -2f},
+            {-7f, 0f}
+        },
+        // tóc 2
+        {
+            {-4f, -3f},
+            {-6f, 2f},
+            {-4f, -2f},
+            {-6f, 1f}
+        },
+        // tóc 3
+        {
+            {-5f, -3f},
+            {-6f, 1f},
+            {-6f, -3f},
+            {-8f, -1f}
+        }
     };
 
     private int dauFrame = 0;
@@ -216,6 +278,16 @@ public class Tao_Nhan_Vat {
         diChuyen.setTocDoDiChuyen(320f);
     }
 
+    private int getStateIndex(TRANGTHAI tt){
+        switch (tt){
+            case DUNG_YEN: return 0;
+            case DI_CHUYEN: return 1;
+            case NHAY: return 2;
+            case ROI: return 3;
+            default: return 0;
+        }
+    }
+
     public void ve(Batch batch){
         TRANGTHAI trangthai = diChuyen.getTrangthai();
         if (dangCuoiThu() && trangthai == TRANGTHAI.LON_NGUOI) {
@@ -341,8 +413,17 @@ public class Tao_Nhan_Vat {
             float finalThanX = thanX + thuCuoi.getThanX(trangthai);
             float finalThanY = thanY + thuCuoi.getThanY(trangthai);
 
-            float finalDauX = dauX + thuCuoi.getDauX(trangthai);
-            float finalDauY = dauY + thuCuoi.getDauY(trangthai);
+            int stateIndex = getStateIndex(trangthai);
+
+            float[][][] mountOffset = gioiTinh.equals("nam") ? dauMountOffsetNam : dauMountOffsetNu;
+
+            float mountDX = mountOffset[kieuToc][stateIndex][0];
+            float mountDY = mountOffset[kieuToc][stateIndex][1];
+
+            if (flip) mountDX = -mountDX;
+
+            float finalDauX = dauX + thuCuoi.getDauX(trangthai) + mountDX;
+            float finalDauY = dauY + thuCuoi.getDauY(trangthai) + mountDY;
 
             veNhanVat(batch, veThan, baseX + finalThanX, baseY + finalThanY + hoatAnhThat, thanScale, flip);
 
