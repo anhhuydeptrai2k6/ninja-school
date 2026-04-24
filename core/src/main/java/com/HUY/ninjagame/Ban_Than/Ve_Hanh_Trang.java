@@ -3,6 +3,7 @@ package com.HUY.ninjagame.Ban_Than;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
+import com.HUY.ninjagame.He_thong.Toast;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
@@ -70,6 +71,8 @@ public class Ve_Hanh_Trang {
     private BitmapFont fontLuong;
     private DecimalFormat decimalFormat = new DecimalFormat("#,###");
 
+    private Toast toast = new Toast("", false);
+
     public Ve_Hanh_Trang(Trang_Bi trangBi, Thu_Cuoi thuCuoi, Tao_Nhan_Vat nhanVat) {
         this.trangBi = trangBi;
         this.nhanVat = nhanVat;
@@ -129,8 +132,10 @@ public class Ve_Hanh_Trang {
 
         items = new Item[ROWS][COLS];
 
-        addItem(Item_Test.ao_9x);
-        addItem(Item_Test.quan_9x);
+        addItem(Item_Test.ao_9x_nam);
+        addItem(Item_Test.quan_9x_nam);
+        addItem(Item_Test.ao_9x_nu);
+        addItem(Item_Test.quan_9x_nu);
         addItem(Item_Test.soi_trang);
         addItem(Item_Test.soi_den);
         addItem(Item_Test.bach_ho);
@@ -140,112 +145,123 @@ public class Ve_Hanh_Trang {
 
     public void xuLyClick() {
 
-        int mouseX = Gdx.input.getX();
-        int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+        if (toast.isHienThongBao()) {
+            toast.xuLyClick();
+            return;
+        } else {
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
 
-        if (Gdx.input.justTouched()) {
-            if (nutThoat.contains(mouseX, mouseY)) {
-                bamThoat = true;
+            if (Gdx.input.justTouched()) {
+                if (nutThoat.contains(mouseX, mouseY)) {
+                    bamThoat = true;
+                }
             }
-        }
 
-        if (bamThoat && Gdx.input.isTouched()) {
-            thoat = nutThoat.contains(mouseX, mouseY) ? 0 : -1;
-        }
-
-        if (bamThoat && !Gdx.input.isTouched()) {
-            if (nutThoat.contains(mouseX, mouseY)) {
-                daThoat = true;
+            if (bamThoat && Gdx.input.isTouched()) {
+                thoat = nutThoat.contains(mouseX, mouseY) ? 0 : -1;
             }
-            bamThoat = false;
-            thoat = -1;
-        }
 
-        if (hudItem.isDangMo()) return;
+            if (bamThoat && !Gdx.input.isTouched()) {
+                if (nutThoat.contains(mouseX, mouseY)) {
+                    daThoat = true;
+                }
+                bamThoat = false;
+                thoat = -1;
+            }
 
-        if (Gdx.input.justTouched()) {
-            for (int row = 0; row < ROWS; row++) {
-                for (int col = 0; col < COLS; col++) {
+            if (hudItem.isDangMo()) return;
 
-                    if (slots[row][col].contains(mouseX, mouseY)) {
-                        if (!viewRect.contains(mouseX, mouseY)) continue;
-                        selectedRow = row;
-                        selectedCol = col;
-                        return;
+            if (Gdx.input.justTouched()) {
+                for (int row = 0; row < ROWS; row++) {
+                    for (int col = 0; col < COLS; col++) {
+
+                        if (slots[row][col].contains(mouseX, mouseY)) {
+                            if (!viewRect.contains(mouseX, mouseY)) continue;
+                            selectedRow = row;
+                            selectedCol = col;
+                            return;
+                        }
                     }
                 }
             }
-        }
 
-        if (Gdx.input.isTouched()) {
-            if (!dangKeo) {
-                if (!viewRect.contains(mouseX, mouseY)) return;
+            if (Gdx.input.isTouched()) {
+                if (!dangKeo) {
+                    if (!viewRect.contains(mouseX, mouseY)) return;
+                    Ybandau = mouseY;
+                    dangKeo = true;
+                }
+
+                float deltaY = Ybandau - mouseY;
+                offsetY -= deltaY * 0.6f;
+                offsetTargetY = offsetY;
+
                 Ybandau = mouseY;
-                dangKeo = true;
+            } else {
+                dangKeo = false;
+
+                // cập nhật slot theo offset hiện tại
+                updateSlot();
+
+                Rectangle firstRow = slots[0][0];
+                Rectangle lastRow = slots[ROWS - 1][0];
+
+                float firstTop = firstRow.y + SLOT_SIZE;
+                float lastBottom = lastRow.y;
+
+                float viewTop = viewRect.y + viewRect.height;
+                float viewBottom = viewRect.y;
+
+                if (firstTop < viewTop) {
+                    float delta = viewTop - firstTop;
+                    offsetY += delta * 0.1f;
+                } else if (lastBottom > viewBottom) {
+                    float delta = lastBottom - viewBottom;
+                    offsetY -= delta * 0.1f;
+                }
             }
 
-            float deltaY = Ybandau - mouseY;
-            offsetY -= deltaY * 0.6f;
-            offsetTargetY = offsetY;
-
-            Ybandau = mouseY;
-        } else {
-            dangKeo = false;
-
-            // cập nhật slot theo offset hiện tại
-            updateSlot();
-
-            Rectangle firstRow = slots[0][0];
-            Rectangle lastRow = slots[ROWS - 1][0];
-
-            float firstTop = firstRow.y + SLOT_SIZE;
-            float lastBottom = lastRow.y;
-
-            float viewTop = viewRect.y + viewRect.height;
-            float viewBottom = viewRect.y;
-
-            if (firstTop < viewTop) {
-                float delta = viewTop - firstTop;
-                offsetY += delta * 0.1f;
-            } else if (lastBottom > viewBottom) {
-                float delta = lastBottom - viewBottom;
-                offsetY -= delta * 0.1f;
+            Item itemCat = thuCuoi.layItemDaCat();
+            if(itemCat != null){
+                addItem(itemCat);
+                resetSelect();
             }
         }
 
-        Item itemCat = thuCuoi.layItemDaCat();
-        if(itemCat != null){
-            addItem(itemCat);
-            resetSelect();
-        }
+
     }
 
     public void xuLyPhim(){
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)){
-            daThoat = true;
-        }
-
-        hudItem.xuLyKeo();
-
-        if (hudItem.isDangMo()) {
-
-            int action = hudItem.xuLyPhim();
-
-            if (action == -1) {
-
-                int mouseX = Gdx.input.getX();
-                int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-
-                action = hudItem.xuLyClick(mouseX, mouseY, Gdx.input.justTouched(), Gdx.input.isTouched());
-            }
-
-            if (action != -1) {
-                xuLyAction(action);
-                hudItem.dong();
-            }
-
+        if (toast.isHienThongBao()) {
+            toast.xuLyKeyPress();
             return;
+        } else {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.F2)){
+                daThoat = true;
+            }
+
+            hudItem.xuLyKeo();
+
+            if (hudItem.isDangMo()) {
+
+                int action = hudItem.xuLyPhim();
+
+                if (action == -1) {
+
+                    int mouseX = Gdx.input.getX();
+                    int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+                    action = hudItem.xuLyClick(mouseX, mouseY, Gdx.input.justTouched(), Gdx.input.isTouched());
+                }
+
+                if (action != -1) {
+                    xuLyAction(action);
+                    hudItem.dong();
+                }
+                return;
+            }
         }
 
         Item item = getSelectedItem();
@@ -264,6 +280,12 @@ public class Ve_Hanh_Trang {
         switch(action){
 
             case 0:
+
+                if (item.getLevelYeuCau() > nhanVat.getLevel()) {
+                    toast = new Toast("Trình độ không đạt yêu cầu", true);
+                    return;
+                }
+
                 LoaiTrangBi loai = item.getLoaiTrangBi();
 
                 if(loai == LoaiTrangBi.THU_CUOI || loai == LoaiTrangBi.GIAP_THU || loai == LoaiTrangBi.DAY_CUONG || loai == LoaiTrangBi.YEN || loai == LoaiTrangBi.TRANG_SUC){
@@ -276,6 +298,11 @@ public class Ve_Hanh_Trang {
                     }
 
                 } else {
+
+                    if (item.getGioiTinh() != null && !item.getGioiTinh().equals(nhanVat.getGioiTinh())) {
+                        toast = new Toast("Giới tính không phù hợp", true);
+                        return;
+                    }
 
                     Item old = trangBi.equipItem(item);
 
@@ -402,6 +429,7 @@ public class Ve_Hanh_Trang {
         fontLuong.draw(batch, layout, bgX + hanhTrang.getWidth() / 2f - layout.width / 2f - 10f, bgY + 20f);
 
         hudItem.ve(batch);
+        toast.ve(batch);
     }
 
     public Item getSelectedItem(){

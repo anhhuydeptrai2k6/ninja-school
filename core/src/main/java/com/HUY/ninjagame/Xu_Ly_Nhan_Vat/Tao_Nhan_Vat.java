@@ -22,6 +22,7 @@ public class Tao_Nhan_Vat {
     private float hoatAnhThat;
 
     private String gioiTinh;
+    private int level;
     private int kieuToc;
 
     // NAM
@@ -132,6 +133,7 @@ public class Tao_Nhan_Vat {
         NhanVatTraVe user = DuLieuHeThong.getUserTraVe();   // ← không dùng var nữa
 
         this.gioiTinh = (user.gioiTinh != null) ? user.gioiTinh : "nam";
+        this.level = user.level;
         this.kieuToc = user.kieuToc;
 
         this.trangPhuc = new Trang_Phuc(gioiTinh, kieuToc);
@@ -141,8 +143,8 @@ public class Tao_Nhan_Vat {
         String quanId = user.quanId;
         Item ao = Item_Test.getItem(aoId);
         Item quan = Item_Test.getItem(quanId);
-        if (ao == null) ao = Item_Test.getItem("ao_0x");
-        if (quan == null) quan = Item_Test.getItem("quan_0x");
+        if (ao == null) ao = Item_Test.getItem("ao_0x_" + gioiTinh);
+        if (quan == null) quan = Item_Test.getItem("quan_0x_" + gioiTinh);
 
         equipItemWithoutSaving(ao);
         equipItemWithoutSaving(quan);
@@ -165,8 +167,8 @@ public class Tao_Nhan_Vat {
 
         Item ao = Item_Test.getItem(data.aoId);
         Item quan = Item_Test.getItem(data.quanId);
-        if (ao == null) ao = Item_Test.getItem("ao_0x");
-        if (quan == null) quan = Item_Test.getItem("quan_0x");
+        if (ao == null) ao = Item_Test.getItem("ao_0x_" + gioiTinh);
+        if (quan == null) quan = Item_Test.getItem("quan_0x_" + gioiTinh);
 
         equipItemWithoutSaving(ao);
         equipItemWithoutSaving(quan);
@@ -190,7 +192,7 @@ public class Tao_Nhan_Vat {
             if(aoDangMac == item) return;
 
             aoDangMac = item;
-            trangPhuc.thayAo(item.getPathTrangPhuc(gioiTinh));
+            trangPhuc.thayAo(item.getPathTrangPhuc());
         }
 
         if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
@@ -198,7 +200,7 @@ public class Tao_Nhan_Vat {
             if(quanDangMac == item) return;
 
             quanDangMac = item;
-            trangPhuc.thayQuan(item.getPathTrangPhuc(gioiTinh));
+            trangPhuc.thayQuan(item.getPathTrangPhuc());
         }
     }
 
@@ -236,7 +238,7 @@ public class Tao_Nhan_Vat {
             if(aoDangMac == item) return;
 
             aoDangMac = item;
-            trangPhuc.thayAo(item.getPathTrangPhuc(gioiTinh));
+            trangPhuc.thayAo(item.getPathTrangPhuc());
             DuLieuHeThong.getDuLieuNguoiChoi().setAoId(item.getId());
         }
 
@@ -245,7 +247,7 @@ public class Tao_Nhan_Vat {
             if(quanDangMac == item) return;
 
             quanDangMac = item;
-            trangPhuc.thayQuan(item.getPathTrangPhuc(gioiTinh));
+            trangPhuc.thayQuan(item.getPathTrangPhuc());
             DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(item.getId());
         }
 
@@ -286,6 +288,14 @@ public class Tao_Nhan_Vat {
             case ROI: return 3;
             default: return 0;
         }
+    }
+
+    public String getGioiTinh() {
+        return gioiTinh;
+    }
+
+    public int getLevel() {
+        return level;
     }
 
     public void ve(Batch batch){
@@ -363,10 +373,10 @@ public class Tao_Nhan_Vat {
         Offset_Trang_Phuc offsetQuan = null;
 
         if (aoDangMac != null)
-            offsetAo = aoDangMac.getOffset(gioiTinh, trangthai);
+            offsetAo = aoDangMac.getOffset(trangthai);
 
         if (quanDangMac != null)
-            offsetQuan = quanDangMac.getOffset(gioiTinh, trangthai);
+            offsetQuan = quanDangMac.getOffset(trangthai);
 
         float chanX = 0;
         float chanY = 0;
@@ -479,10 +489,10 @@ public class Tao_Nhan_Vat {
         Offset_Trang_Phuc offsetQuan = null;
 
         if (aoDangMac != null)
-            offsetAo = aoDangMac.getOffset(gioiTinh, TRANGTHAI.DUNG_YEN);
+            offsetAo = aoDangMac.getOffset(TRANGTHAI.DUNG_YEN);
 
         if (quanDangMac != null)
-            offsetQuan = quanDangMac.getOffset(gioiTinh, TRANGTHAI.DUNG_YEN);
+            offsetQuan = quanDangMac.getOffset(TRANGTHAI.DUNG_YEN);
 
         float chanX = 0;
         float chanY = 0;

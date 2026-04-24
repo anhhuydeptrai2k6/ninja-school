@@ -252,13 +252,13 @@ public class Trang_Bi {
             }
 
             if(loaiTrangBi == LoaiTrangBi.AO){
-                Item defaultAo = Item_Test.getItem("ao_0x");
+                Item defaultAo = Item_Test.getItem("ao_0x_" + nhanVat.getGioiTinh());
                 nhanVat.macItem(defaultAo);
                 DuLieuHeThong.getDuLieuNguoiChoi().setAoId(null);
             }
 
             if(loaiTrangBi == LoaiTrangBi.QUAN){
-                Item defaultQuan = Item_Test.getItem("quan_0x");
+                Item defaultQuan = Item_Test.getItem("quan_0x_" + nhanVat.getGioiTinh());
                 nhanVat.macItem(defaultQuan);
                 DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(null);
             }

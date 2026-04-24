@@ -10,69 +10,60 @@ public class Item {
     private String ten;
     private Texture icon;
     private LoaiTrangBi loaiTrangBi;
-    private String pathNam;
-    private String pathNu;
+    private int levelYeuCau;
 
-    // NAM
-    private Offset_Trang_Phuc dungYenNam;
-    private Offset_Trang_Phuc diChuyenNam;
-    private Offset_Trang_Phuc nhayNam;
-    private Offset_Trang_Phuc roiNam;
+    private String pathTrangPhuc; // null nếu không phải đồ mặc
+    private String gioiTinh; // "nam", "nu", hoặc null (dùng chung)
 
-    // NỮ
-    private Offset_Trang_Phuc dungYenNu;
-    private Offset_Trang_Phuc diChuyenNu;
-    private Offset_Trang_Phuc nhayNu;
-    private Offset_Trang_Phuc roiNu;
+    private Offset_Trang_Phuc dungYen;
+    private Offset_Trang_Phuc diChuyen;
+    private Offset_Trang_Phuc nhay;
+    private Offset_Trang_Phuc roi;
 
     public Item(
-        String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi,
-        String pathNam, String pathNu,
-
-        // NAM
-        Offset_Trang_Phuc dungYenNam,
-        Offset_Trang_Phuc diChuyenNam,
-        Offset_Trang_Phuc nhayNam,
-        Offset_Trang_Phuc roiNam,
-
-        // NỮ
-        Offset_Trang_Phuc dungYenNu,
-        Offset_Trang_Phuc diChuyenNu,
-        Offset_Trang_Phuc nhayNu,
-        Offset_Trang_Phuc roiNu
+        String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, int levelYeuCau,
+        String pathTrangPhuc,
+        String gioiTinh,
+        Offset_Trang_Phuc dungYen,
+        Offset_Trang_Phuc diChuyen,
+        Offset_Trang_Phuc nhay,
+        Offset_Trang_Phuc roi
     ) {
         this.id = id;
         this.ten = ten;
         this.icon = icon;
         this.loaiTrangBi = loaiTrangBi;
-        this.pathNam = pathNam;
-        this.pathNu = pathNu;
+        this.pathTrangPhuc = pathTrangPhuc;
+        this.levelYeuCau = levelYeuCau;
+        this.gioiTinh = gioiTinh;
 
-        this.dungYenNam = dungYenNam;
-        this.diChuyenNam = diChuyenNam;
-        this.nhayNam = nhayNam;
-        this.roiNam = roiNam;
-
-        this.dungYenNu = dungYenNu;
-        this.diChuyenNu = diChuyenNu;
-        this.nhayNu = nhayNu;
-        this.roiNu = roiNu;
+        this.dungYen = dungYen;
+        this.diChuyen = diChuyen;
+        this.nhay = nhay;
+        this.roi = roi;
     }
 
-    public Offset_Trang_Phuc getOffset(String gioiTinh, TRANGTHAI trangthai){
-
-        boolean laNam = gioiTinh.equals("nam");
+    public Offset_Trang_Phuc getOffset(TRANGTHAI trangthai){
+        if(dungYen == null) return null;
 
         switch (trangthai){
-            case DI_CHUYEN:
-                return laNam ? diChuyenNam : diChuyenNu;
-            case NHAY:
-                return laNam ? nhayNam : nhayNu;
-            case ROI:
-                return laNam ? roiNam : roiNu;
-            default:
-                return laNam ? dungYenNam : dungYenNu;
+            case DI_CHUYEN: return diChuyen;
+            case NHAY: return nhay;
+            case ROI: return roi;
+            default: return dungYen;
         }
+    }
+
+    public String getGioiTinh() {
+        return gioiTinh;
+    }
+
+    public int getLevelYeuCau() {
+        return levelYeuCau;
+    }
+
+    public String getPathTrangPhuc() {
+        return pathTrangPhuc;
     }
 
     public Texture getIcon() {
@@ -85,10 +76,6 @@ public class Item {
 
     public LoaiTrangBi getLoaiTrangBi() {
         return loaiTrangBi;
-    }
-
-    public String getPathTrangPhuc(String gioiTinh) {
-        return gioiTinh.equals("nam") ? pathNam : pathNu;
     }
 
     public String getId() {
