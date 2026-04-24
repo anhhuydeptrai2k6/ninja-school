@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.NPC.offsetNPC;
 
+import com.HUY.ninjagame.NPC.NPC_Rectangle;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -16,6 +17,7 @@ public class offsetAdminHuyQuang {
     private static Texture than;
     private static Texture chan;
     private static Texture[] haoQuang = new Texture[5];
+    private static Texture focus;
 
     private static BitmapFont font;
     private static String ten = "Admin Huy Quang";
@@ -33,6 +35,9 @@ public class offsetAdminHuyQuang {
 
     private int haoQuangFrame = 0;
 
+    private NPC_Rectangle rectangle;
+    private boolean focused = false;
+
     public static void load() {
         dau[0] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/dau_dung_im_1.png");
         dau[1] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/dau_dung_im_2.png");
@@ -44,6 +49,7 @@ public class offsetAdminHuyQuang {
         haoQuang[2] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_3.png");
         haoQuang[3] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_4.png");
         haoQuang[4] = new Texture("nhanvat/nam/cai_trang/naruto_lucdao/hao_quang_5.png");
+        focus = new Texture("tinhnang/focus.png");
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
@@ -61,6 +67,7 @@ public class offsetAdminHuyQuang {
     public offsetAdminHuyQuang(int x, int y) {
         this.x = x;
         this.y = y;
+        rectangle = new NPC_Rectangle();
     }
 
     public void update(float delta){
@@ -83,6 +90,8 @@ public class offsetAdminHuyQuang {
             if(dauAnimFrame >= dau.length) dauAnimFrame = 0;
             if(haoQuangFrame >= haoQuang.length) haoQuangFrame = 0;
         }
+
+        rectangle.update(x, y);
     }
 
     public void ve(Batch batch){
@@ -92,12 +101,23 @@ public class offsetAdminHuyQuang {
 
         layout.setText(font, ten);
         float textX = x + 18f - layout.width / 2f;
-        float textY = y + 100f;
+        float textY = y + ((focused) ? 110f : 100f);
 
         batch.draw(haoQuang[haoQuangFrame], x - 6f, y, haoQuang[haoQuangFrame].getWidth(), haoQuang[haoQuangFrame].getHeight());
         font.draw(batch, ten, textX, textY);
+        if (focused) {
+            batch.draw(focus, x + 20f, y + 80f, focus.getWidth() / 2f, focus.getHeight() / 2f);
+        }
         batch.draw(chan, x + 8f, y);
         batch.draw(than, x, y + 4f + nhunThan);
         batch.draw(dau[dauAnimFrame], x + 5f, y + 26f + nhunDau);
+    }
+
+    public NPC_Rectangle getRectangle() {
+        return rectangle;
+    }
+
+    public void setFocused(boolean focused) {
+        this.focused = focused;
     }
 }

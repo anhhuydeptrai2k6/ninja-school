@@ -18,6 +18,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 import java.util.ArrayList;
@@ -160,6 +161,20 @@ public class Tone implements Screen {
         }
 
         batch.setProjectionMatrix(camera.combined);
+
+        Vector3 vector3 = new Vector3();
+        if (Gdx.input.justTouched()) {
+            vector3.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+            camera.unproject(vector3);
+
+            if (npcAdminHuyQuang.getRectangle().isClicked((int)vector3.x, (int)vector3.y)) {
+                npcAdminHuyQuang.setFocused(true);
+                System.out.println("ok");
+            }
+        }
+
+        boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
+        npcAdminHuyQuang.setFocused(focusAdminHuy);
 
         backGround.veBackground(batch, camera, 2, delta, toneSauNV.getWidth());
 
