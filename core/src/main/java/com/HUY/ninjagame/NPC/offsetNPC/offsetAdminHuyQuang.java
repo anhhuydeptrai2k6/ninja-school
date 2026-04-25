@@ -57,8 +57,11 @@ public class offsetAdminHuyQuang {
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
         parameter.size = 14;
         parameter.color = Color.GOLD;
-        parameter.borderWidth = 0.5f;
-        parameter.borderColor = Color.GOLD;
+        parameter.borderWidth = 1f;
+        parameter.borderColor = Color.BLACK;
+        parameter.shadowOffsetX = 2;
+        parameter.shadowOffsetY = 2;
+        parameter.shadowColor = new Color(0, 0, 0, 0.75f);
         parameter.characters = "Admin Huy Quang";
         font = generator.generateFont(parameter);
         generator.dispose();
