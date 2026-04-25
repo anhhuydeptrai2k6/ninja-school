@@ -120,4 +120,8 @@ public class offsetAdminHuyQuang {
     public void setFocused(boolean focused) {
         this.focused = focused;
     }
+
+    public boolean isFocused() {
+        return focused;
+    }
 }

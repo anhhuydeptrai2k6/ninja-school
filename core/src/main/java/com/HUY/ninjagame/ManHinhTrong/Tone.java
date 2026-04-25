@@ -162,6 +162,8 @@ public class Tone implements Screen {
 
         batch.setProjectionMatrix(camera.combined);
 
+        //--------------- FORCUS NPC-----------------------//
+        boolean canFocusHuy = npcAdminHuyQuang.getRectangle().isInBox(diChuyen.getX(), diChuyen.getY());
         Vector3 vector3 = new Vector3();
         if (Gdx.input.justTouched()) {
             vector3.set(Gdx.input.getX(), Gdx.input.getY(), 0);
@@ -169,13 +171,17 @@ public class Tone implements Screen {
 
             if (npcAdminHuyQuang.getRectangle().isClicked((int)vector3.x, (int)vector3.y)) {
                 npcAdminHuyQuang.setFocused(true);
-                System.out.println("ok");
             }
         }
 
-        boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
-        npcAdminHuyQuang.setFocused(focusAdminHuy);
+        if (!canFocusHuy) npcAdminHuyQuang.setFocused(false);
 
+        boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
+        if (!npcAdminHuyQuang.isFocused()) {
+            npcAdminHuyQuang.setFocused(focusAdminHuy);
+        }
+
+        //-----------------------DRAW-----------------------//
         backGround.veBackground(batch, camera, 2, delta, toneSauNV.getWidth());
 
         batch.begin();
