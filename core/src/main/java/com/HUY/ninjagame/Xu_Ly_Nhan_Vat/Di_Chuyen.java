@@ -82,7 +82,7 @@ public class Di_Chuyen {
         vY += trongLuc * delta;
 
         if (dangDungDat){
-            if (Math.abs(vX) < tocDoDiChuyen) trangthai = TRANGTHAI.DUNG_YEN;
+            if (Math.abs(vX) < tocDoDiChuyen / 2.5f) trangthai = TRANGTHAI.DUNG_YEN;
             else trangthai = TRANGTHAI.DI_CHUYEN;
         } else {
             if (vY > 0f){

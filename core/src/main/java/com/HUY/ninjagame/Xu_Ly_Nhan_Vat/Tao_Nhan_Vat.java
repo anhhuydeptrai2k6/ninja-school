@@ -130,7 +130,7 @@ public class Tao_Nhan_Vat {
     public Tao_Nhan_Vat(Di_Chuyen diChuyen) {
         this.diChuyen = diChuyen;
 
-        NhanVatTraVe user = DuLieuHeThong.getUserTraVe();   // ← không dùng var nữa
+        NhanVatTraVe user = DuLieuHeThong.getUserTraVe();
 
         this.gioiTinh = (user.gioiTinh != null) ? user.gioiTinh : "nam";
         this.level = user.level;

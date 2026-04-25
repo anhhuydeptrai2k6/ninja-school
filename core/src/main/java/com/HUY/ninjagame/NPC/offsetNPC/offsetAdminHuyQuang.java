@@ -35,6 +35,8 @@ public class offsetAdminHuyQuang {
 
     private int haoQuangFrame = 0;
 
+    private boolean flip = false;
+
     private NPC_Rectangle rectangle;
     private boolean focused = false;
 
@@ -91,7 +93,7 @@ public class offsetAdminHuyQuang {
             if(haoQuangFrame >= haoQuang.length) haoQuangFrame = 0;
         }
 
-        rectangle.update(x, y);
+        rectangle.taoRect(x, y);
     }
 
     public void ve(Batch batch){
@@ -103,14 +105,32 @@ public class offsetAdminHuyQuang {
         float textX = x + 18f - layout.width / 2f;
         float textY = y + ((focused) ? 110f : 100f);
 
-        batch.draw(haoQuang[haoQuangFrame], x - 6f, y, haoQuang[haoQuangFrame].getWidth(), haoQuang[haoQuangFrame].getHeight());
+        batch.draw(haoQuang[haoQuangFrame], x - 6f + ((flip) ? haoQuang[haoQuangFrame].getWidth() : 0f), y, (flip) ? -haoQuang[haoQuangFrame].getWidth() : haoQuang[haoQuangFrame].getWidth(), haoQuang[haoQuangFrame].getHeight());
         font.draw(batch, ten, textX, textY);
         if (focused) {
             batch.draw(focus, x + 20f, y + 80f, focus.getWidth() / 2f, focus.getHeight() / 2f);
         }
-        batch.draw(chan, x + 8f, y);
-        batch.draw(than, x, y + 4f + nhunThan);
-        batch.draw(dau[dauAnimFrame], x + 5f, y + 26f + nhunDau);
+        float chanW = chan.getWidth();
+        float chanH = chan.getHeight();
+        float thanW = than.getWidth();
+        float thanH = than.getHeight();
+        float dauW = dau[dauAnimFrame].getWidth();
+        float dauH = dau[dauAnimFrame].getHeight();
+
+        if (flip) {
+            // Vẽ flip ngang: dịch x sang phải thêm width, rồi dùng width âm
+            batch.draw(chan,x + 8f + chanW, y, -chanW, chanH);
+            batch.draw(than,x + thanW,y + 4f + nhunThan, -thanW, thanH);
+            batch.draw(dau[dauAnimFrame], x + 1f + dauW, y + 26f + nhunDau, -dauW, dauH);
+        } else {
+            batch.draw(chan,x + 8f, y, chanW, chanH);
+            batch.draw(than, x,y + 4f + nhunThan,  thanW, thanH);
+            batch.draw(dau[dauAnimFrame],x + 5f, y + 26f + nhunDau, dauW, dauH);
+        }
+    }
+
+    public void setFlip(boolean flip) {
+        this.flip = flip;
     }
 
     public NPC_Rectangle getRectangle() {

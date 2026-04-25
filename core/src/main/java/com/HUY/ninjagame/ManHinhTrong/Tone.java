@@ -6,6 +6,7 @@ import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.*;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
+import com.HUY.ninjagame.NPC.Tinh_Nang.AdminHuyQuang;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
@@ -13,6 +14,7 @@ import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Va_Cham;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -54,6 +56,7 @@ public class Tone implements Screen {
     private HUD hud;
 
     private offsetAdminHuyQuang npcAdminHuyQuang;
+    private AdminHuyQuang adminHuyQuang;
 
     private DuLieuNguoiChoi duLieuNguoiChoi;
 
@@ -129,6 +132,7 @@ public class Tone implements Screen {
         }
 
         npcAdminHuyQuang = new offsetAdminHuyQuang(4128, 480);
+        adminHuyQuang = new AdminHuyQuang();
 
         hud = new HUD(game, nhanVat);
 
@@ -164,6 +168,7 @@ public class Tone implements Screen {
 
         //--------------- FORCUS NPC-----------------------//
         boolean canFocusHuy = npcAdminHuyQuang.getRectangle().isInBox(diChuyen.getX(), diChuyen.getY());
+        boolean canEnterHuy = npcAdminHuyQuang.getRectangle().isInEnterBox(diChuyen.getX(), diChuyen.getY());
         Vector3 vector3 = new Vector3();
         if (Gdx.input.justTouched()) {
             vector3.set(Gdx.input.getX(), Gdx.input.getY(), 0);
@@ -179,6 +184,25 @@ public class Tone implements Screen {
         boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
         if (!npcAdminHuyQuang.isFocused()) {
             npcAdminHuyQuang.setFocused(focusAdminHuy);
+        }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            if (canEnterHuy) {
+                float playerX = diChuyen.getX();
+                float npcX = 4128;
+
+                if (playerX < npcX) {
+                    // player đứng bên trái NPC
+                    diChuyen.setDangLat(false); // quay phải
+                    npcAdminHuyQuang.setFlip(true); // NPC quay trái
+                } else {
+                    // player đứng bên phải NPC
+                    diChuyen.setDangLat(true); // quay trái
+                    npcAdminHuyQuang.setFlip(false); // NPC quay phải
+                }
+
+                adminHuyQuang.printf();
+            }
         }
 
         //-----------------------DRAW-----------------------//
