@@ -4,9 +4,7 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
 import com.HUY.ninjagame.He_thong.Toast;
-import com.HUY.ninjagame.Item.Item;
-import com.HUY.ninjagame.Item.Item_Test;
-import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
+import com.HUY.ninjagame.Item.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -61,6 +59,7 @@ public class Ve_Hanh_Trang {
 
     private Item[][] items;
     private Button_Vuong hudItem;
+    private Item itemDangChon = null;
 
     private Trang_Bi trangBi;
     private Thu_Cuoi thuCuoi;
@@ -70,6 +69,13 @@ public class Ve_Hanh_Trang {
     private BitmapFont fontTien;
     private BitmapFont fontLuong;
     private DecimalFormat decimalFormat = new DecimalFormat("#,###");
+
+    private Ve_Thong_Tin_Item veThongTinItem;
+    private Chi_So_Item chiSoItem;
+    private Rectangle rectThongTin;
+
+    private BitmapFont fontTenItem;
+    private BitmapFont fontThongTinItem;
 
     private Toast toast = new Toast("", false);
 
@@ -93,6 +99,36 @@ public class Ve_Hanh_Trang {
         parameter.color = Color.GOLD;
         parameter.characters = "Đóng";
         font = generator.generateFont(parameter);
+
+        parameter.size = 20;
+        parameter.color = Color.WHITE;
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789"
+            + "àáạảãâầấậẩẫăằắặẳẵ"
+            + "èéẹẻẽêềếệểễ"
+            + "ìíịỉĩ"
+            + "òóọỏõôồốộổỗơờớợởỡ"
+            + "ùúụủũưừứựửữ"
+            + "ỳýỵỷỹ"
+            + "đĐ"
+            + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
+        fontTenItem = generator.generateFont(parameter);
+
+        parameter.size = 16;
+        parameter.color = Color.WHITE;
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789"
+            + "àáạảãâầấậẩẫăằắặẳẵ"
+            + "èéẹẻẽêềếệểễ"
+            + "ìíịỉĩ"
+            + "òóọỏõôồốộổỗơờớợởỡ"
+            + "ùúụủũưừứựửữ"
+            + "ỳýỵỷỹ"
+            + "đĐ"
+            + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
+        fontThongTinItem = generator.generateFont(parameter);
 
         parameter.size = 16;
         parameter.color = Color.WHITE;
@@ -132,6 +168,17 @@ public class Ve_Hanh_Trang {
 
         items = new Item[ROWS][COLS];
 
+        rectThongTin = new Rectangle(550, 155, 5 * SLOT_SIZE - 15f, 5 * SLOT_SIZE - 5f);
+
+        veThongTinItem = new Ve_Thong_Tin_Item(
+            rectThongTin,
+            rectThongTin.x,
+            rectThongTin.y + rectThongTin.height, // startY = TOP
+            10f,   // paddingY
+            1f,   // lineGap
+            10f    // paddingLeft
+        );
+
         addItem(Item_Test.ao_9x_nam);
         addItem(Item_Test.quan_9x_nam);
         addItem(Item_Test.ao_9x_nu);
@@ -148,88 +195,92 @@ public class Ve_Hanh_Trang {
         if (toast.isHienThongBao()) {
             toast.xuLyClick();
             return;
-        } else {
-            int mouseX = Gdx.input.getX();
-            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+        }
 
-            if (Gdx.input.justTouched()) {
-                if (nutThoat.contains(mouseX, mouseY)) {
-                    bamThoat = true;
-                }
+        int mouseX = Gdx.input.getX();
+        int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
+        // ── Nút thoát ──────────────────────────────────────────────────────
+        if (Gdx.input.justTouched()) {
+            if (nutThoat.contains(mouseX, mouseY)) {
+                bamThoat = true;
             }
+        }
+        if (bamThoat && Gdx.input.isTouched()) {
+            thoat = nutThoat.contains(mouseX, mouseY) ? 0 : -1;
+        }
+        if (bamThoat && !Gdx.input.isTouched()) {
+            if (nutThoat.contains(mouseX, mouseY)) daThoat = true;
+            bamThoat = false;
+            thoat = -1;
+        }
 
-            if (bamThoat && Gdx.input.isTouched()) {
-                thoat = nutThoat.contains(mouseX, mouseY) ? 0 : -1;
-            }
+        if (hudItem.isDangMo()) return;
 
-            if (bamThoat && !Gdx.input.isTouched()) {
-                if (nutThoat.contains(mouseX, mouseY)) {
-                    daThoat = true;
-                }
-                bamThoat = false;
-                thoat = -1;
-            }
-
-            if (hudItem.isDangMo()) return;
-
-            if (Gdx.input.justTouched()) {
-                for (int row = 0; row < ROWS; row++) {
-                    for (int col = 0; col < COLS; col++) {
-
-                        if (slots[row][col].contains(mouseX, mouseY)) {
-                            if (!viewRect.contains(mouseX, mouseY)) continue;
-                            selectedRow = row;
-                            selectedCol = col;
-                            return;
-                        }
+        // ── Chọn slot ──────────────────────────────────────────────────────
+        if (Gdx.input.justTouched()) {
+            for (int row = 0; row < ROWS; row++) {
+                for (int col = 0; col < COLS; col++) {
+                    if (slots[row][col].contains(mouseX, mouseY)) {
+                        if (!viewRect.contains(mouseX, mouseY)) continue;
+                        selectedRow = row;
+                        selectedCol = col;
                     }
                 }
             }
+        }
 
-            if (Gdx.input.isTouched()) {
+        // ── Kéo slot ───────────────────────────────────────────────────────
+        if (Gdx.input.isTouched()) {
+            if (viewRect.contains(mouseX, mouseY)) {
                 if (!dangKeo) {
-                    if (!viewRect.contains(mouseX, mouseY)) return;
                     Ybandau = mouseY;
                     dangKeo = true;
                 }
-
                 float deltaY = Ybandau - mouseY;
-                offsetY -= deltaY * 0.6f;
+                offsetY      -= deltaY * 0.6f;
                 offsetTargetY = offsetY;
-
                 Ybandau = mouseY;
-            } else {
-                dangKeo = false;
-
-                // cập nhật slot theo offset hiện tại
-                updateSlot();
-
-                Rectangle firstRow = slots[0][0];
-                Rectangle lastRow = slots[ROWS - 1][0];
-
-                float firstTop = firstRow.y + SLOT_SIZE;
-                float lastBottom = lastRow.y;
-
-                float viewTop = viewRect.y + viewRect.height;
-                float viewBottom = viewRect.y;
-
-                if (firstTop < viewTop) {
-                    float delta = viewTop - firstTop;
-                    offsetY += delta * 0.1f;
-                } else if (lastBottom > viewBottom) {
-                    float delta = lastBottom - viewBottom;
-                    offsetY -= delta * 0.1f;
-                }
             }
 
-            Item itemCat = thuCuoi.layItemDaCat();
-            if(itemCat != null){
-                addItem(itemCat);
-                resetSelect();
+        } else {
+            dangKeo = false;
+            updateSlot();
+
+            Rectangle firstRow = slots[0][0];
+            Rectangle lastRow  = slots[ROWS - 1][0];
+
+            float firstTop   = firstRow.y + SLOT_SIZE;
+            float lastBottom = lastRow.y;
+            float viewTop    = viewRect.y + viewRect.height;
+            float viewBottom = viewRect.y;
+
+            if (firstTop < viewTop) {
+                offsetY += (viewTop - firstTop) * 0.1f;
+            } else if (lastBottom > viewBottom) {
+                offsetY -= (lastBottom - viewBottom) * 0.1f;
             }
         }
 
+        // ── Cập nhật thông tin item (độc lập, không liên quan slot) ────────
+        Item item = getSelectedItem();
+        if (item != itemDangChon) {
+            itemDangChon = item;
+            if (item != null) {
+                chiSoItem = new Chi_So_Item(item, nhanVat);
+                veThongTinItem.capNhat(chiSoItem, fontTenItem, fontThongTinItem);
+            } else {
+                veThongTinItem.xoaTat();
+            }
+        }
+        veThongTinItem.xuLyClick();
 
+        // ── Item bị cắt từ thu cưỡi ────────────────────────────────────────
+        Item itemCat = thuCuoi.layItemDaCat();
+        if (itemCat != null) {
+            addItem(itemCat);
+            resetSelect();
+        }
     }
 
     public void xuLyPhim(){
@@ -286,9 +337,9 @@ public class Ve_Hanh_Trang {
                     return;
                 }
 
-                LoaiTrangBi loai = item.getLoaiTrangBi();
+                Loai_Item loai = item.getLoaiTrangBi();
 
-                if(loai == LoaiTrangBi.THU_CUOI || loai == LoaiTrangBi.GIAP_THU || loai == LoaiTrangBi.DAY_CUONG || loai == LoaiTrangBi.YEN || loai == LoaiTrangBi.TRANG_SUC){
+                if(loai == Loai_Item.THU_CUOI || loai == Loai_Item.GIAP_THU || loai == Loai_Item.DAY_CUONG || loai == Loai_Item.YEN || loai == Loai_Item.TRANG_SUC){
 
                     Item oldThu = thuCuoi.equipItem(item, nhanVat);
 
@@ -360,6 +411,7 @@ public class Ve_Hanh_Trang {
     private void resetSelect(){
         selectedRow = -1;
         selectedCol = -1;
+        itemDangChon = null;
     }
 
     public boolean isDaThoat() {
@@ -413,6 +465,8 @@ public class Ve_Hanh_Trang {
         batch.flush();
         Gdx.gl.glDisable(GL20.GL_SCISSOR_TEST);
 
+        veThongTinItem.ve(batch);
+
         float bgX = (Gdx.graphics.getWidth() / 2f) - (hanhTrang.getWidth() / 2f);
         float bgY = (Gdx.graphics.getHeight() / 2f) - (hanhTrang.getHeight() / 2f);
 
@@ -440,6 +494,7 @@ public class Ve_Hanh_Trang {
     public void removeSelectedItem(){
         if(selectedRow >=0 && selectedCol >=0){
             items[selectedRow][selectedCol] = null;
+            itemDangChon = null;
         }
     }
 

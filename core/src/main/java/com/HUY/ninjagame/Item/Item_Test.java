@@ -1,6 +1,5 @@
 package com.HUY.ninjagame.Item;
 
-import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Offset_Trang_Phuc;
 import com.badlogic.gdx.graphics.Texture;
 
@@ -32,7 +31,7 @@ public class Item_Test {
             "ao_0x_nam",
             "Áo Vải Thú",
             new Texture("item/trang_bi/nam/set_0x/ao_0x.png"),
-            LoaiTrangBi.AO,
+            Loai_Item.AO,
             7,
             "nhanvat/nam/set0x/than",
             "nam",
@@ -44,9 +43,9 @@ public class Item_Test {
 
         ao_0x_nu = new Item(
             "ao_0x_nu",
-            "Áo Vải Thú (Nữ)",
+            "Áo Vải Thú",
             new Texture("item/trang_bi/nu/set_0x/ao_0x.png"),
-            LoaiTrangBi.AO,
+            Loai_Item.AO,
             7,
             "nhanvat/nu/set0x/than",
             "nu",
@@ -58,9 +57,9 @@ public class Item_Test {
 
         quan_0x_nam = new Item(
             "quan_0x_nam",
-            "Quần Vải Thú (Nam)",
+            "Quần Vải Thú",
             new Texture("item/trang_bi/nam/set_0x/quan_0x.png"),
-            LoaiTrangBi.QUAN,
+            Loai_Item.QUAN,
             3,
             "nhanvat/nam/set0x/chan",
             "nam",
@@ -72,9 +71,9 @@ public class Item_Test {
 
         quan_0x_nu = new Item(
             "quan_0x_nu",
-            "Quần Vải Thú (Nữ)",
+            "Quần Vải Thú",
             new Texture("item/trang_bi/nu/set_0x/quan_0x.png"),
-            LoaiTrangBi.QUAN,
+            Loai_Item.QUAN,
             3,
             "nhanvat/nu/set0x/chan",
             "nu",
@@ -88,9 +87,9 @@ public class Item_Test {
 
         ao_9x_nam = new Item(
             "ao_9x_nam",
-            "Giáp 9x (Nam)",
+            "Thái Dương Cốt Ngọc Giáp",
             new Texture("item/trang_bi/nam/set_9x/ao_9x.png"),
-            LoaiTrangBi.AO,
+            Loai_Item.AO,
             97,
             "nhanvat/nam/set9x/than",
             "nam",
@@ -102,9 +101,9 @@ public class Item_Test {
 
         ao_9x_nu = new Item(
             "ao_9x_nu",
-            "Giáp 9x (Nữ)",
+            "Thái Dương Cốt Ngọc Giáp",
             new Texture("item/trang_bi/nu/set_9x/ao_9x.png"),
-            LoaiTrangBi.AO,
+            Loai_Item.AO,
             97,
             "nhanvat/nu/set9x/than",
             "nu",
@@ -116,9 +115,9 @@ public class Item_Test {
 
         quan_9x_nam = new Item(
             "quan_9x_nam",
-            "Quần 9x (Nam)",
+            "Thái Dương Cốt Ngọc Hạ Giáp",
             new Texture("item/trang_bi/nam/set_9x/quan_9x.png"),
-            LoaiTrangBi.QUAN,
+            Loai_Item.QUAN,
             93,
             "nhanvat/nam/set9x/chan",
             "nam",
@@ -130,9 +129,9 @@ public class Item_Test {
 
         quan_9x_nu = new Item(
             "quan_9x_nu",
-            "Quần 9x (Nữ)",
+            "Thái Dương Cốt Ngọc Hạ Giáp",
             new Texture("item/trang_bi/nu/set_9x/quan_9x.png"),
-            LoaiTrangBi.QUAN,
+            Loai_Item.QUAN,
             93,
             "nhanvat/nu/set9x/chan",
             "nu",
@@ -148,7 +147,7 @@ public class Item_Test {
             "soi_trang",
             "Xích Nhãn Ngân Lang",
             new Texture("item/thu_cuoi/soi_trang/icon.png"),
-            LoaiTrangBi.THU_CUOI,
+            Loai_Item.THU_CUOI,
             20,
             null,
             null,
@@ -159,7 +158,7 @@ public class Item_Test {
             "soi_den",
             "Huyết Sắc Hung Lang",
             new Texture("item/thu_cuoi/soi_den/icon.png"),
-            LoaiTrangBi.THU_CUOI,
+            Loai_Item.THU_CUOI,
             20,
             null,
             null,
@@ -170,7 +169,7 @@ public class Item_Test {
             "bach_ho",
             "Bạch Hổ",
             new Texture("item/thu_cuoi/bach_ho/icon.png"),
-            LoaiTrangBi.THU_CUOI,
+            Loai_Item.THU_CUOI,
             10,
             null,
             null,

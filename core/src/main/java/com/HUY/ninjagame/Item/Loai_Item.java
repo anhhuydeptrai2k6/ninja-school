@@ -1,6 +1,6 @@
-package com.HUY.ninjagame.Trang_Bi;
+package com.HUY.ninjagame.Item;
 
-public enum LoaiTrangBi {
+public enum Loai_Item {
     NON("nón"),
     AO("áo"),
     GANG_TAY("găng\ntay"),
@@ -25,7 +25,7 @@ public enum LoaiTrangBi {
 
     private final String displayName;
 
-    LoaiTrangBi(String displayName){
+    Loai_Item(String displayName){
         this.displayName = displayName;
     }
 

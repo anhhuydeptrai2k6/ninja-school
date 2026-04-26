@@ -3,7 +3,7 @@ package com.HUY.ninjagame.Xu_Ly_Nhan_Vat;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
-import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
+import com.HUY.ninjagame.Item.Loai_Item;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
 import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Gdx;
@@ -187,7 +187,7 @@ public class Tao_Nhan_Vat {
     private void equipItemWithoutSaving(Item item){
         if (item == null) return;
 
-        if(item.getLoaiTrangBi() == LoaiTrangBi.AO){
+        if(item.getLoaiTrangBi() == Loai_Item.AO){
 
             if(aoDangMac == item) return;
 
@@ -195,7 +195,7 @@ public class Tao_Nhan_Vat {
             trangPhuc.thayAo(item.getPathTrangPhuc());
         }
 
-        if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
+        if(item.getLoaiTrangBi() == Loai_Item.QUAN){
 
             if(quanDangMac == item) return;
 
@@ -233,7 +233,7 @@ public class Tao_Nhan_Vat {
     public void macItem(Item item){
         if (item == null) return;
 
-        if(item.getLoaiTrangBi() == LoaiTrangBi.AO){
+        if(item.getLoaiTrangBi() == Loai_Item.AO){
 
             if(aoDangMac == item) return;
 
@@ -242,7 +242,7 @@ public class Tao_Nhan_Vat {
             DuLieuHeThong.getDuLieuNguoiChoi().setAoId(item.getId());
         }
 
-        if(item.getLoaiTrangBi() == LoaiTrangBi.QUAN){
+        if(item.getLoaiTrangBi() == Loai_Item.QUAN){
 
             if(quanDangMac == item) return;
 
@@ -251,7 +251,7 @@ public class Tao_Nhan_Vat {
             DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(item.getId());
         }
 
-        if(item.getLoaiTrangBi() == LoaiTrangBi.THU_CUOI){
+        if(item.getLoaiTrangBi() == Loai_Item.THU_CUOI){
 
             if(thuCuoi != null && thuCuoi.getId().equals(item.getId())){
                 xuongThu();

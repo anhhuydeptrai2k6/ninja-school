@@ -4,7 +4,7 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
-import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
+import com.HUY.ninjagame.Item.Loai_Item;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -45,8 +45,8 @@ public class Trang_Bi {
 
     private BitmapFont fontTrangBi;
 
-    private LoaiTrangBi[][] trangBiTypes;
-    private LoaiTrangBi[] phuKienTypes;
+    private Loai_Item[][] trangBiTypes;
+    private Loai_Item[] phuKienTypes;
 
     private Item[][] items;
     private Item[] itemsPhuKien;
@@ -83,26 +83,26 @@ public class Trang_Bi {
         fontTrangBi = generator.generateFont(parameter);
         generator.dispose();
 
-        trangBiTypes = new LoaiTrangBi[ROWS][COLS];
-        phuKienTypes = new LoaiTrangBi[phuKien];
+        trangBiTypes = new Loai_Item[ROWS][COLS];
+        phuKienTypes = new Loai_Item[phuKien];
 
-        trangBiTypes[0][0] = LoaiTrangBi.NON;
-        trangBiTypes[1][0] = LoaiTrangBi.AO;
-        trangBiTypes[2][0] = LoaiTrangBi.GANG_TAY;
-        trangBiTypes[3][0] = LoaiTrangBi.QUAN;
-        trangBiTypes[4][0] = LoaiTrangBi.GIAY;
-        trangBiTypes[0][1] = LoaiTrangBi.VU_KHI;
-        trangBiTypes[1][1] = LoaiTrangBi.VONG_CO;
-        trangBiTypes[2][1] = LoaiTrangBi.NHAN;
-        trangBiTypes[3][1] = LoaiTrangBi.BOI;
-        trangBiTypes[4][1] = LoaiTrangBi.BUA;
+        trangBiTypes[0][0] = Loai_Item.NON;
+        trangBiTypes[1][0] = Loai_Item.AO;
+        trangBiTypes[2][0] = Loai_Item.GANG_TAY;
+        trangBiTypes[3][0] = Loai_Item.QUAN;
+        trangBiTypes[4][0] = Loai_Item.GIAY;
+        trangBiTypes[0][1] = Loai_Item.VU_KHI;
+        trangBiTypes[1][1] = Loai_Item.VONG_CO;
+        trangBiTypes[2][1] = Loai_Item.NHAN;
+        trangBiTypes[3][1] = Loai_Item.BOI;
+        trangBiTypes[4][1] = Loai_Item.BUA;
 
-        phuKienTypes[0] = LoaiTrangBi.THU_NUOI;
-        phuKienTypes[1] = LoaiTrangBi.MAT_NA;
-        phuKienTypes[2] = LoaiTrangBi.NINJA_YOROI;
-        phuKienTypes[3] = LoaiTrangBi.GIA_TOC;
-        phuKienTypes[4] = LoaiTrangBi.MAT;
-        phuKienTypes[5] = LoaiTrangBi.BI_KIP;
+        phuKienTypes[0] = Loai_Item.THU_NUOI;
+        phuKienTypes[1] = Loai_Item.MAT_NA;
+        phuKienTypes[2] = Loai_Item.NINJA_YOROI;
+        phuKienTypes[3] = Loai_Item.GIA_TOC;
+        phuKienTypes[4] = Loai_Item.MAT;
+        phuKienTypes[5] = Loai_Item.BI_KIP;
 
         slots = new Rectangle[ROWS][COLS];
 
@@ -240,24 +240,24 @@ public class Trang_Bi {
 
         if(action == 0){
 
-            LoaiTrangBi loaiTrangBi = null;
+            Loai_Item loaiItem = null;
 
             if(selectedRow >=0){
-                loaiTrangBi = trangBiTypes[selectedRow][selectedCol];
+                loaiItem = trangBiTypes[selectedRow][selectedCol];
                 items[selectedRow][selectedCol] = null;
             }
             else if(selectedRow == -2){
-                loaiTrangBi = phuKienTypes[selectedCol];
+                loaiItem = phuKienTypes[selectedCol];
                 itemsPhuKien[selectedCol] = null;
             }
 
-            if(loaiTrangBi == LoaiTrangBi.AO){
+            if(loaiItem == Loai_Item.AO){
                 Item defaultAo = Item_Test.getItem("ao_0x_" + nhanVat.getGioiTinh());
                 nhanVat.macItem(defaultAo);
                 DuLieuHeThong.getDuLieuNguoiChoi().setAoId(null);
             }
 
-            if(loaiTrangBi == LoaiTrangBi.QUAN){
+            if(loaiItem == Loai_Item.QUAN){
                 Item defaultQuan = Item_Test.getItem("quan_0x_" + nhanVat.getGioiTinh());
                 nhanVat.macItem(defaultQuan);
                 DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(null);
@@ -311,7 +311,7 @@ public class Trang_Bi {
                     batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
                 }
 
-                LoaiTrangBi type = trangBiTypes[row][col];
+                Loai_Item type = trangBiTypes[row][col];
                 if (type != null) {
 
                     String text = type.getDisplayName();
@@ -339,7 +339,7 @@ public class Trang_Bi {
                 batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
             }
 
-            LoaiTrangBi type = phuKienTypes[i];
+            Loai_Item type = phuKienTypes[i];
             if (type != null) {
 
                 String text = type.getDisplayName();

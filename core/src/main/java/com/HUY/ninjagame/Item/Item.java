@@ -1,6 +1,5 @@
 package com.HUY.ninjagame.Item;
 
-import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Offset_Trang_Phuc;
 import com.badlogic.gdx.graphics.Texture;
@@ -9,7 +8,7 @@ public class Item {
     private String id;
     private String ten;
     private Texture icon;
-    private LoaiTrangBi loaiTrangBi;
+    private Loai_Item loaiItem;
     private int levelYeuCau;
 
     private String pathTrangPhuc; // null nếu không phải đồ mặc
@@ -21,7 +20,7 @@ public class Item {
     private Offset_Trang_Phuc roi;
 
     public Item(
-        String id, String ten, Texture icon, LoaiTrangBi loaiTrangBi, int levelYeuCau,
+        String id, String ten, Texture icon, Loai_Item loaiItem, int levelYeuCau,
         String pathTrangPhuc,
         String gioiTinh,
         Offset_Trang_Phuc dungYen,
@@ -32,7 +31,7 @@ public class Item {
         this.id = id;
         this.ten = ten;
         this.icon = icon;
-        this.loaiTrangBi = loaiTrangBi;
+        this.loaiItem = loaiItem;
         this.pathTrangPhuc = pathTrangPhuc;
         this.levelYeuCau = levelYeuCau;
         this.gioiTinh = gioiTinh;
@@ -74,8 +73,8 @@ public class Item {
         return ten;
     }
 
-    public LoaiTrangBi getLoaiTrangBi() {
-        return loaiTrangBi;
+    public Loai_Item getLoaiTrangBi() {
+        return loaiItem;
     }
 
     public String getId() {

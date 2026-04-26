@@ -3,7 +3,7 @@ package com.HUY.ninjagame.Ban_Than;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
-import com.HUY.ninjagame.Trang_Bi.LoaiTrangBi;
+import com.HUY.ninjagame.Item.Loai_Item;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
 import com.badlogic.gdx.Gdx;
@@ -44,7 +44,7 @@ public class Thu_Cuoi {
     private int selectedRow = -1;
     private int selectedCol = -1;
 
-    private LoaiTrangBi[][] loaiSlotPhuKien;
+    private Loai_Item[][] loaiSlotPhuKien;
 
     private Item thuCuoiItem;
     private Item[][] itemsPhuKien;
@@ -99,11 +99,11 @@ public class Thu_Cuoi {
 
         gen.dispose();
 
-        loaiSlotPhuKien = new LoaiTrangBi[ROWS][COLS];
-        loaiSlotPhuKien[0][0] = LoaiTrangBi.TRANG_SUC;
-        loaiSlotPhuKien[0][1] = LoaiTrangBi.YEN;
-        loaiSlotPhuKien[1][0] = LoaiTrangBi.GIAP_THU;
-        loaiSlotPhuKien[1][1] = LoaiTrangBi.DAY_CUONG;
+        loaiSlotPhuKien = new Loai_Item[ROWS][COLS];
+        loaiSlotPhuKien[0][0] = Loai_Item.TRANG_SUC;
+        loaiSlotPhuKien[0][1] = Loai_Item.YEN;
+        loaiSlotPhuKien[1][0] = Loai_Item.GIAP_THU;
+        loaiSlotPhuKien[1][1] = Loai_Item.DAY_CUONG;
 
         phuKien = new Rectangle[ROWS][COLS];
 
@@ -252,7 +252,7 @@ public class Thu_Cuoi {
 
     public Item equipItem(Item item, Tao_Nhan_Vat nv) {
 
-        if (item.getLoaiTrangBi() == LoaiTrangBi.THU_CUOI) {
+        if (item.getLoaiTrangBi() == Loai_Item.THU_CUOI) {
 
             Item old = thuCuoiItem;
             thuCuoiItem = item;
