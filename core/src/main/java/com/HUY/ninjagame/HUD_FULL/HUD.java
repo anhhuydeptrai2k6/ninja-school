@@ -106,7 +106,7 @@ public class HUD {
 
         batch.begin();
         batch.draw(HUD, 0, Gdx.graphics.getHeight() - HUD.getHeight() * 2f, HUD.getWidth() * 2f, HUD.getHeight() * 2f);
-        if (!dangMoMenu()) {
+        if (!dangMoMenu() && !UI_STATE.dangMoUI_NPC) {
             batch.draw(menu, 20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
             batch.draw(chat, menu.getWidth() * 2f + 50, 15, chat.getWidth() * 2f, chat.getHeight() * 2f);
             for (int i = 0; i < 2; i++) {
@@ -134,7 +134,7 @@ public class HUD {
         hudTinNhan.ve(batch);
         batch.end();
 
-        if (UI_STATE.dangMoUI) return;
+        if (UI_STATE.dangMoUI_NPC) return;
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.F1)){
             if (!dangMoMenu()){
@@ -284,5 +284,9 @@ public class HUD {
         hudTongHop.dong();
         hudTinhNang.dong();
         hudTinNhan.dong();
+    }
+
+    public HUD_BAN_THAN getHudBanThan() {
+        return hudBanThan;
     }
 }

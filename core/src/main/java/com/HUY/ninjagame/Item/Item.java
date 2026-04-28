@@ -10,6 +10,8 @@ public class Item {
     private Texture icon;
     private Loai_Item loaiItem;
     private int levelYeuCau;
+    private int giaMua;
+    private String loaiTienMua;
 
     private String pathTrangPhuc; // null nếu không phải đồ mặc
     private String gioiTinh; // "nam", "nu", hoặc null (dùng chung)
@@ -20,7 +22,7 @@ public class Item {
     private Offset_Trang_Phuc roi;
 
     public Item(
-        String id, String ten, Texture icon, Loai_Item loaiItem, int levelYeuCau,
+        String id, String ten, Texture icon, Loai_Item loaiItem, int levelYeuCau, int giaMua, String loaiTienMua,
         String pathTrangPhuc,
         String gioiTinh,
         Offset_Trang_Phuc dungYen,
@@ -35,6 +37,8 @@ public class Item {
         this.pathTrangPhuc = pathTrangPhuc;
         this.levelYeuCau = levelYeuCau;
         this.gioiTinh = gioiTinh;
+        this.giaMua = giaMua;
+        this.loaiTienMua = loaiTienMua;
 
         this.dungYen = dungYen;
         this.diChuyen = diChuyen;
@@ -79,5 +83,31 @@ public class Item {
 
     public String getId() {
         return id;
+    }
+
+    public int getGiaMua() {
+        return giaMua;
+    }
+
+    public String getLoaiTienMua() {
+        return loaiTienMua;
+    }
+
+    public Item clone() {
+        return new Item(
+            this.id,
+            this.ten,
+            this.icon,
+            this.loaiItem,
+            this.levelYeuCau,
+            this.giaMua,
+            this.loaiTienMua,
+            this.pathTrangPhuc,
+            this.gioiTinh,
+            this.dungYen,
+            this.diChuyen,
+            this.nhay,
+            this.roi
+        );
     }
 }

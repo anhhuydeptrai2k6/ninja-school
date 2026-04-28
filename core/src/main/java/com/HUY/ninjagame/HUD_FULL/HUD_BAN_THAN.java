@@ -177,4 +177,8 @@ public class HUD_BAN_THAN {
         if (hienTrangBi) trangBi.ve(batch);
         if (hienThuCuoi) thuCuoi.ve(batch);
     }
+
+    public Ve_Hanh_Trang getHanhTrang() {
+        return hanhTrang;
+    }
 }

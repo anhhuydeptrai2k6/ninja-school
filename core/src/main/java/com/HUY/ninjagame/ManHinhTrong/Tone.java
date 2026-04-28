@@ -136,11 +136,10 @@ public class Tone implements Screen {
             Item quan = Item_Test.getItem(duLieuNguoiChoi.getQuanId());
             if (quan != null) nhanVat.macItem(quan);
         }
+        hud = new HUD(game, nhanVat);
 
         npcAdminHuyQuang = new offsetAdminHuyQuang(4128, 480);
-        adminHuyQuang = new AdminHuyQuang();
-
-        hud = new HUD(game, nhanVat);
+        adminHuyQuang = new AdminHuyQuang(nhanVat, hud.getHudBanThan().getHanhTrang());
 
         thaotac = new Thaotac(diChuyen, hud);
         Gdx.input.setInputProcessor(thaotac);
@@ -153,10 +152,11 @@ public class Tone implements Screen {
         diChuyen.Cap_Nhat(delta);
         gioiHanMap.setGioiHan(diChuyen);
         nhanVat.capNhat(delta);
+        UI_STATE.dangMoUI_NPC = adminHuyQuang.isDangMo();
+        UI_STATE.dangMoUI_HUD = hud.dangMoMenu();
         npcAdminHuyQuang.update(delta);
-        UI_STATE.dangMoUI = adminHuyQuang.isDangMo() || hud.dangMoMenu();
         adminHuyQuang.update();
-        thaotac.setEnabled(!UI_STATE.dangMoUI);
+        thaotac.setEnabled(!(UI_STATE.dangMoUI_NPC || UI_STATE.dangMoUI_HUD));
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
         camera.update();
 

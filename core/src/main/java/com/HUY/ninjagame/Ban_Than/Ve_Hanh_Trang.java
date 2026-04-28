@@ -267,7 +267,7 @@ public class Ve_Hanh_Trang {
         if (item != itemDangChon) {
             itemDangChon = item;
             if (item != null) {
-                chiSoItem = new Chi_So_Item(item, nhanVat);
+                chiSoItem = new Chi_So_Item(item, nhanVat, false);
                 veThongTinItem.capNhat(chiSoItem, fontTenItem, fontThongTinItem);
             } else {
                 veThongTinItem.xoaTat();

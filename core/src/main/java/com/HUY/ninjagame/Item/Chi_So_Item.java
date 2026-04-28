@@ -4,6 +4,8 @@ import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,15 +14,29 @@ public class Chi_So_Item {
     //  Thông tin cơ bản — lấy từ Item                                     //
     // ------------------------------------------------------------------ //
     private Tao_Nhan_Vat nhanVat;
-    public String ten;
-    public String gioiTinh;     // "nam" / "nu" / null (dùng chung → không hiện)
-    public int levelYeuCau;
+    private String ten;
+    private String gioiTinh;     // "nam" / "nu" / null (dùng chung → không hiện)
+    private int levelYeuCau;
+    private int giaMua;
+    private String loaiTienMua;
 
-    public Chi_So_Item(Item item, Tao_Nhan_Vat nhanVat) {
+    private DecimalFormat formatTien;
+    private boolean laShop;
+
+    public Chi_So_Item(Item item, Tao_Nhan_Vat nhanVat, boolean laShop) {
         this.nhanVat = nhanVat;
+        this.laShop = laShop;
+
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols();
+        symbols.setGroupingSeparator('.');
+
+        formatTien = new DecimalFormat("#,###", symbols);
+
         this.ten = item.getTen();
         this.gioiTinh = item.getGioiTinh();
         this.levelYeuCau = item.getLevelYeuCau();
+        this.giaMua = item.getGiaMua();
+        this.loaiTienMua = item.getLoaiTienMua();
     }
 
     public List<Ve_Thong_Tin_Item.Dong> taoDoiDong(BitmapFont fontTen, BitmapFont fontThongTin) {
@@ -38,6 +54,24 @@ public class Chi_So_Item {
         // --- Level yêu cầu ---
         ds.add(new Ve_Thong_Tin_Item.Dong("Yêu cầu: trình độ cấp " + levelYeuCau, fontThongTin, (nhanVat.getLevel() > levelYeuCau) ? Color.WHITE : Color.RED));
 
+        if (laShop) {
+            String tien;
+            switch (loaiTienMua) {
+                case "yen" :
+                    tien = "yên";
+                    break;
+                case "xu" :
+                    tien = "xu";
+                    break;
+                case "luong" :
+                    tien = "lượng";
+                    break;
+                default:
+                    tien = "yên";
+                    break;
+            }
+            ds.add(new Ve_Thong_Tin_Item.Dong("Giá : " + formatTien.format(giaMua) + " " + tien, fontThongTin, Color.GOLD));
+        }
         return ds;
     }
 }
