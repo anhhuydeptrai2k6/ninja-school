@@ -2,6 +2,7 @@ package com.HUY.ninjagame.HUD_FULL;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.*;
+import com.HUY.ninjagame.NPC.UI_STATE;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -105,7 +106,7 @@ public class HUD {
 
         batch.begin();
         batch.draw(HUD, 0, Gdx.graphics.getHeight() - HUD.getHeight() * 2f, HUD.getWidth() * 2f, HUD.getHeight() * 2f);
-        if (!menuHud.isDangMo() && !hudBanThan.isDangMo() && !hudTongHop.isDangMo() && !hudTinhNang.isDangMo() && !hudTinNhan.isDangMo()) {
+        if (!dangMoMenu()) {
             batch.draw(menu, 20, 15, menu.getWidth() * 2f, menu.getHeight() * 2f);
             batch.draw(chat, menu.getWidth() * 2f + 50, 15, chat.getWidth() * 2f, chat.getHeight() * 2f);
             for (int i = 0; i < 2; i++) {
@@ -133,6 +134,8 @@ public class HUD {
         hudTinNhan.ve(batch);
         batch.end();
 
+        if (UI_STATE.dangMoUI) return;
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.F1)){
             if (!dangMoMenu()){
                 menuHud.resetMenuEvent();
@@ -143,7 +146,6 @@ public class HUD {
         if (Gdx.input.justTouched()){
             float x = Gdx.input.getX();
             float y = Gdx.graphics.getHeight() - Gdx.input.getY();
-
 
             if (hudTinNhan.isDangMo()){
                 if (hudTinNhan.clickTrung(x, y)){

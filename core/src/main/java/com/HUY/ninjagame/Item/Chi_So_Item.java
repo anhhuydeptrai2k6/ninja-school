@@ -14,7 +14,7 @@ public class Chi_So_Item {
     private Tao_Nhan_Vat nhanVat;
     public String ten;
     public String gioiTinh;     // "nam" / "nu" / null (dùng chung → không hiện)
-    public int levelYeuCau;     // 0 → không hiện
+    public int levelYeuCau;
 
     public Chi_So_Item(Item item, Tao_Nhan_Vat nhanVat) {
         this.nhanVat = nhanVat;

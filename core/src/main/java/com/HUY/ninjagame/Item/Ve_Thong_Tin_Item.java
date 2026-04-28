@@ -24,29 +24,25 @@ public class Ve_Thong_Tin_Item {
             this.font  = font;
             this.color = color;
         }
-
-        public Dong(String text, BitmapFont font) {
-            this(text, font, null);
-        }
     }
 
     //  Dữ liệu
     private List<Dong> danhSachDong = new ArrayList<>();
     private List<Rectangle> viTriDong = new ArrayList<>();
 
-    /** Chiều cao đo được (sau wrap) của từng dòng — song song với danhSachDong */
+    // Chiều cao đo được (sau wrap) của từng dòng — song song với danhSachDong
     private List<Float> chieuCaoDong  = new ArrayList<>();
 
     //  Cấu hình
     private float PADDING_Y;
 
-    /** Khoảng cách giữa 2 dòng */
+    //Khoảng cách giữa 2 dòng
     private float LINE_GAP;
 
-    /** Lùi trái khi vẽ text */
+    // Lùi trái khi vẽ text
     private float paddingLeft;
 
-    /** Chiều rộng để wrap text = viewRect.width - paddingLeft */
+    // Chiều rộng để wrap text = viewRect.width - paddingLeft
     private float wrapWidth;
 
     //  Viewport
@@ -151,7 +147,7 @@ public class Ve_Thong_Tin_Item {
                     dangKeo = true;
                 }
                 float deltaY = Ybandau - mouseY;
-                targetOffsetY -= deltaY * 0.6f;   // CHUYỂN SANG TARGET
+                targetOffsetY -= deltaY * 0.6f;
                 Ybandau = mouseY;
             }
         }

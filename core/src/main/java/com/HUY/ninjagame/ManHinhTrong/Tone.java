@@ -7,6 +7,7 @@ import com.HUY.ninjagame.He_thong.*;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.NPC.Tinh_Nang.AdminHuyQuang;
+import com.HUY.ninjagame.NPC.UI_STATE;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
@@ -32,6 +33,7 @@ public class Tone implements Screen {
 
     private SpriteBatch batch;
     private OrthographicCamera camera;
+    private OrthographicCamera hudCamera;
 
     private Tao_Nhan_Vat nhanVat;
     private Thaotac thaotac;
@@ -89,6 +91,10 @@ public class Tone implements Screen {
         quanLyCamera = new QuanLyCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), mapW, mapH);
         camera = quanLyCamera.getCamera();
         gioiHanMap = new Gioi_Han_Map(mapW, mapH);
+
+        hudCamera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        hudCamera.position.set(Gdx.graphics.getWidth() / 2f, Gdx.graphics.getHeight() / 2f, 0);
+        hudCamera.update();
 
         diChuyen = new Di_Chuyen();
         diChuyen.setToaDoNhanVat(duLieuNguoiChoi.getX(), duLieuNguoiChoi.getY());
@@ -148,6 +154,9 @@ public class Tone implements Screen {
         gioiHanMap.setGioiHan(diChuyen);
         nhanVat.capNhat(delta);
         npcAdminHuyQuang.update(delta);
+        UI_STATE.dangMoUI = adminHuyQuang.isDangMo() || hud.dangMoMenu();
+        adminHuyQuang.update();
+        thaotac.setEnabled(!UI_STATE.dangMoUI);
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
         camera.update();
 
@@ -167,41 +176,43 @@ public class Tone implements Screen {
         batch.setProjectionMatrix(camera.combined);
 
         //--------------- FORCUS NPC-----------------------//
-        boolean canFocusHuy = npcAdminHuyQuang.getRectangle().isInBox(diChuyen.getX(), diChuyen.getY());
-        boolean canEnterHuy = npcAdminHuyQuang.getRectangle().isInEnterBox(diChuyen.getX(), diChuyen.getY());
-        Vector3 vector3 = new Vector3();
-        if (Gdx.input.justTouched()) {
-            vector3.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-            camera.unproject(vector3);
+        if (!hud.dangMoMenu()) {
+            boolean canFocusHuy = npcAdminHuyQuang.getRectangle().isInBox(diChuyen.getX(), diChuyen.getY());
+            boolean canEnterHuy = npcAdminHuyQuang.getRectangle().isInEnterBox(diChuyen.getX(), diChuyen.getY());
+            Vector3 vector3 = new Vector3();
+            if (Gdx.input.justTouched()) {
+                vector3.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+                camera.unproject(vector3);
 
-            if (npcAdminHuyQuang.getRectangle().isClicked((int)vector3.x, (int)vector3.y)) {
-                npcAdminHuyQuang.setFocused(true);
-            }
-        }
-
-        if (!canFocusHuy) npcAdminHuyQuang.setFocused(false);
-
-        boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
-        if (!npcAdminHuyQuang.isFocused()) {
-            npcAdminHuyQuang.setFocused(focusAdminHuy);
-        }
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            if (canEnterHuy) {
-                float playerX = diChuyen.getX();
-                float npcX = 4128;
-
-                if (playerX < npcX) {
-                    // player đứng bên trái NPC
-                    diChuyen.setDangLat(false); // quay phải
-                    npcAdminHuyQuang.setFlip(true); // NPC quay trái
-                } else {
-                    // player đứng bên phải NPC
-                    diChuyen.setDangLat(true); // quay trái
-                    npcAdminHuyQuang.setFlip(false); // NPC quay phải
+                if (npcAdminHuyQuang.getRectangle().isClicked((int)vector3.x, (int)vector3.y)) {
+                    npcAdminHuyQuang.setFocused(true);
                 }
+            }
 
-                adminHuyQuang.printf();
+            if (!canFocusHuy) npcAdminHuyQuang.setFocused(false);
+
+            boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
+            if (!npcAdminHuyQuang.isFocused()) {
+                npcAdminHuyQuang.setFocused(focusAdminHuy);
+            }
+
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                if (canEnterHuy && !adminHuyQuang.isDangMo()) {
+                    float playerX = diChuyen.getX();
+                    float npcX = 4128;
+
+                    if (playerX < npcX) {
+                        // player đứng bên trái NPC
+                        diChuyen.setDangLat(false); // quay phải
+                        npcAdminHuyQuang.setFlip(true); // NPC quay trái
+                    } else {
+                        // player đứng bên phải NPC
+                        diChuyen.setDangLat(true); // quay trái
+                        npcAdminHuyQuang.setFlip(false); // NPC quay phải
+                    }
+
+                    adminHuyQuang.moTinhNang();
+                }
             }
         }
 
@@ -216,6 +227,13 @@ public class Tone implements Screen {
         batch.end();
 
         hud.ve();
+
+        batch.setProjectionMatrix(hudCamera.combined);
+
+        batch.begin();
+        adminHuyQuang.ve(batch);
+        batch.end();
+
     }
 
     private void chuyenMap(Chuyen_Map cong){
