@@ -129,6 +129,12 @@ public class Vach_Ichidai implements Screen {
         Gdx.input.setInputProcessor(thaotac);
     }
 
+    public static void loadAsset(MainGame game) {
+        game.assetManager.load("map/vach_ichidai/vach_ichidai_Dat_Cung.png", Texture.class);
+        game.assetManager.load("map/vach_ichidai/vach_ichidai_One_Way.png", Texture.class);
+        game.assetManager.load("map/vach_ichidai/vach_ichidai.png", Texture.class);
+    }
+
     @Override
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0, 1f);
@@ -174,7 +180,22 @@ public class Vach_Ichidai implements Screen {
         duLieuNguoiChoi.setX(cong.spawnX);
         duLieuNguoiChoi.setY(cong.spawnY);
 
-        game.setScreen(new Loading_Screen(game, new Tone(game, true)));
+        game.setScreen(new Loading_Screen(
+            game,
+            new Tone(game, true),
+            () -> {
+                // unload map hiện tại
+                game.assetManager.unload("map/vach_ichidai/vach_ichidai_Dat_Cung.png");
+                game.assetManager.unload("map/vach_ichidai/vach_ichidai_One_Way.png");
+                game.assetManager.unload("map/vach_ichidai/vach_ichidai.png");
+
+                // load map mới
+                game.assetManager.load("map/langtone/tone_Dat_Cung.png", Texture.class);
+                game.assetManager.load("map/langtone/tone_One_Way.png", Texture.class);
+                game.assetManager.load("map/langtone/tone_Background_SauNV.png", Texture.class);
+                game.assetManager.load("map/langtone/tone_Background_TruocNV.png", Texture.class);
+            }
+        ));
     }
 
     @Override

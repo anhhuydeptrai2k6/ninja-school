@@ -128,6 +128,37 @@ public class ChonNhanVat implements Screen {
         nutthoat = new Rectangle(670, 40, 70 * 1.75f, 22 * 1.75f);
     }
 
+    private void vaoNhanVat(int index) {
+        if (index < 0 || index >= chonnhanvat.length) return;
+
+        if (duLieuNhanVat[index] != null) {
+
+            NhanVatTraVe nv = ApiService.LoadCharacterById(duLieuNhanVat[index].id);
+            DuLieuHeThong.setUserTraVe(nv);
+
+            if (nv.mapId.equals("Tone"))
+                game.setScreen(new Loading_Screen(
+                    game,
+                    new Tone(game, true),
+                    () -> {
+                        Tone.loadAsset(game);
+                    }
+                ));
+
+            else if (nv.mapId.equals("Vach_Ichidai"))
+                game.setScreen(new Loading_Screen(
+                    game,
+                    new Vach_Ichidai(game, true),
+                    () -> {
+                        Vach_Ichidai.loadAsset(game);
+                    }
+                ));
+
+        } else {
+            game.setScreen(new com.HUY.ninjagame.Chon_Nhan_Vat.Tao_Nhan_Vat(game));
+        }
+    }
+
     @Override
     public void render(float delta) {
         ScreenUtils.clear(0f,0f,0f,1f);
@@ -143,24 +174,7 @@ public class ChonNhanVat implements Screen {
             for (int i = 0; i< chonnhanvat.length; i++){
                 if (chonnhanvat[i].contains(mouseX, mouseY)){
                     nhanvatchon = i;
-                    if (duLieuNhanVat[i] != null) {
-                        // có nhân vật → vào game
-
-                        NhanVatTraVe nv = ApiService.LoadCharacterById(duLieuNhanVat[i].id);
-
-                        DuLieuHeThong.setUserTraVe(nv);
-
-                        if (nv.mapId.equals("Tone"))
-                            game.setScreen(new Loading_Screen(game, new Tone(game, true)));
-
-                        else if (nv.mapId.equals("Vach_Ichidai"))
-                            game.setScreen(new Loading_Screen(game, new Vach_Ichidai(game, true)));
-
-                    } else {
-                        // slot trống → tạo nhân vật
-                        game.setScreen(new com.HUY.ninjagame.Chon_Nhan_Vat.Tao_Nhan_Vat(game));
-                    }
-
+                    vaoNhanVat(i);
                     break;
                 }else nhanvatchon = -1;
             }
@@ -174,6 +188,9 @@ public class ChonNhanVat implements Screen {
             if (nhanvatchon > 0){
                 nhanvatchon--;
             }else nhanvatchon = chonnhanvat.length - 1;
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            vaoNhanVat(nhanvatchon);
         }
         batch.begin();
         for (int i = 0;i<chonnhanvat.length; i++){

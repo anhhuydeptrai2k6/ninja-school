@@ -1,6 +1,5 @@
 package com.HUY.ninjagame.He_thong;
 
-import com.HUY.ninjagame.ManHinhTrong.Tone;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
@@ -23,9 +22,12 @@ public class Loading_Screen implements Screen {
     private String dangTai = "Đang tải ...";
     private Screen screenSauLoading;
 
-    public Loading_Screen(MainGame game, Screen screenSauLoading){
+    private Runnable loadTask;
+
+    public Loading_Screen(MainGame game, Screen screenSauLoading, Runnable loadTask){
         this.game = game;
         this.screenSauLoading = screenSauLoading;
+        this.loadTask = loadTask;
     }
 
     @Override
@@ -47,14 +49,7 @@ public class Loading_Screen implements Screen {
         parameter.characters = "Đ a n g t ả i .";
         fornDangTai = generator.generateFont(parameter);
 
-        game.assetManager.load("map/langtone/tone_Dat_Cung.png", Texture.class);
-        game.assetManager.load("map/langtone/tone_One_Way.png", Texture.class);
-        game.assetManager.load("map/langtone/tone_Background_SauNV.png", Texture.class);
-        game.assetManager.load("map/langtone/tone_Background_TruocNV.png", Texture.class);
-
-        game.assetManager.load("map/vach_ichidai/vach_ichidai_Dat_Cung.png", Texture.class);
-        game.assetManager.load("map/vach_ichidai/vach_ichidai_One_Way.png", Texture.class);
-        game.assetManager.load("map/vach_ichidai/vach_ichidai.png", Texture.class);
+        if (loadTask != null) loadTask.run();
     }
 
     @Override

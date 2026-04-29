@@ -179,10 +179,6 @@ public class Ve_Hanh_Trang {
             10f    // paddingLeft
         );
 
-        addItem(Item_Test.ao_9x_nam);
-        addItem(Item_Test.quan_9x_nam);
-        addItem(Item_Test.ao_9x_nu);
-        addItem(Item_Test.quan_9x_nu);
         addItem(Item_Test.soi_trang);
         addItem(Item_Test.soi_den);
         addItem(Item_Test.bach_ho);
@@ -297,14 +293,29 @@ public class Ve_Hanh_Trang {
 
             if (hudItem.isDangMo()) {
 
+                int mouseX = Gdx.input.getX();
+                int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
                 int action = hudItem.xuLyPhim();
 
                 if (action == -1) {
+                    action = hudItem.xuLyClick(mouseX, mouseY,
+                        Gdx.input.justTouched(), Gdx.input.isTouched());
+                }
 
-                    int mouseX = Gdx.input.getX();
-                    int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+                if (Gdx.input.isKeyJustPressed(Input.Keys.F2)) {
+                    hudItem.dong();
+                    return;
+                }
 
-                    action = hudItem.xuLyClick(mouseX, mouseY, Gdx.input.justTouched(), Gdx.input.isTouched());
+                if (Gdx.input.justTouched()) {
+
+                    boolean clickHud = hudItem.clickTrung(mouseX, mouseY);
+
+                    if (!clickHud) {
+                        hudItem.dong();
+                        return;
+                    }
                 }
 
                 if (action != -1) {

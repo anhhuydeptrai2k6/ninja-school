@@ -207,13 +207,29 @@ public class Trang_Bi {
 
         if (hudItem.isDangMo()) {
 
+            int mouseX = Gdx.input.getX();
+            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+
             int action = hudItem.xuLyPhim();
 
             if (action == -1) {
-                int mouseX = Gdx.input.getX();
-                int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
+                action = hudItem.xuLyClick(mouseX, mouseY,
+                    Gdx.input.justTouched(), Gdx.input.isTouched());
+            }
 
-                action = hudItem.xuLyClick(mouseX, mouseY, Gdx.input.justTouched(), Gdx.input.isTouched());
+            if (Gdx.input.isKeyJustPressed(Input.Keys.F2)) {
+                hudItem.dong();
+                return;
+            }
+
+            if (Gdx.input.justTouched()) {
+
+                boolean clickHud = hudItem.clickTrung(mouseX, mouseY);
+
+                if (!clickHud) {
+                    hudItem.dong();
+                    return;
+                }
             }
 
             if (action != -1) {

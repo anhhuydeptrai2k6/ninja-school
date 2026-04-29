@@ -4,6 +4,7 @@ import com.HUY.ninjagame.Ban_Than.Ve_Hanh_Trang;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
+import com.HUY.ninjagame.He_thong.Toast;
 import com.HUY.ninjagame.Item.*;
 import com.HUY.ninjagame.NPC.UI_STATE;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
@@ -18,10 +19,13 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Rectangle;
 
+import java.text.DecimalFormat;
+
 public class AdminHuyQuang {
 
     private Tao_Nhan_Vat nhanVat;
     private Ve_Hanh_Trang hanhTrang;
+    private Toast toast;
 
     private Button_Vuong hud;
     private boolean dangMo = false;
@@ -29,7 +33,7 @@ public class AdminHuyQuang {
 
     private Texture background, oThuong, oSang;
 
-    private static int ROWS = 6, COLS = 6;
+    private static int ROWS = 5, COLS = 6;
     private static float SLOT_SIZE = 56;
 
     private Rectangle[][] slots;
@@ -43,6 +47,11 @@ public class AdminHuyQuang {
     private boolean dangKeo = false;
 
     private Rectangle viewRect;
+
+    private DuLieuNguoiChoi duLieuNguoiChoi = DuLieuHeThong.getDuLieuNguoiChoi();
+    private BitmapFont fontTien;
+    private BitmapFont fontLuong;
+    private DecimalFormat decimalFormat = new DecimalFormat("#,###");
 
     // ====== INFO ITEM (GIỐNG HÀNH TRANG) ======
     private Ve_Thong_Tin_Item veThongTinItem;
@@ -69,6 +78,9 @@ public class AdminHuyQuang {
 
         this.nhanVat = nhanVat;
         this.hanhTrang = hanhTrang;
+        toast = new Toast("", false);
+        decimalFormat.setGroupingSize(3);
+        decimalFormat.setGroupingUsed(true);
 
         hud = new Button_Vuong(
             new String[]{"Shop item VIP"},
@@ -122,7 +134,7 @@ public class AdminHuyQuang {
             "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
                 + "abcdefghijklmnopqrstuvwxyz"
                 + "0123456789"
-                + "àáạảãâầấậẩẫăằắặẳẵ"
+                + "àáạảãâầấậẩẫăằắặẳẵÁ"
                 + "èéẹẻẽêềếệểễ"
                 + "ìíịỉĩ"
                 + "òóọỏõôồốộổỗơờớợởỡ"
@@ -134,6 +146,20 @@ public class AdminHuyQuang {
 
         parameter.size = 16;
         fontThongTinItem = generator.generateFont(parameter);
+
+        parameter.size = 16;
+        parameter.color = Color.WHITE;
+        parameter.borderWidth = 0.5f;
+        parameter.borderColor = Color.WHITE;
+        parameter.characters = "Yên: 0123456789 Xu: 0123456789 .";
+        fontTien = generator.generateFont(parameter);
+
+        parameter.size = 16;
+        parameter.color = Color.GOLD;
+        parameter.borderWidth = 0.5f;
+        parameter.borderColor = Color.GOLD;
+        parameter.characters = "Lượng: 0123456789 .";
+        fontLuong = generator.generateFont(parameter);
 
         generator.dispose();
 
@@ -172,6 +198,12 @@ public class AdminHuyQuang {
 
     public void update() {
 
+        if (toast.isHienThongBao()) {
+            toast.xuLyClick();
+            toast.xuLyKeyPress();
+            return;
+        }
+
         if (dangMoShop) {
             UI_STATE.dangMoUI_NPC = true;
             xuLyShop();
@@ -190,6 +222,20 @@ public class AdminHuyQuang {
         if (action == -1) {
             action = hud.xuLyClick(mouseX, mouseY,
                 Gdx.input.justTouched(), Gdx.input.isTouched());
+        }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)) {
+            dangMo = false;
+            hud.dong();
+        }
+
+        if (Gdx.input.justTouched()) {
+            boolean clickTrungHud = hud.clickTrung(mouseX, mouseY);
+
+            if (!clickTrungHud) {
+                dangMo = false;
+                hud.dong();
+            }
         }
 
         if (action != -1) xuLyAction(action);
@@ -291,6 +337,21 @@ public class AdminHuyQuang {
                     Gdx.input.justTouched(), Gdx.input.isTouched());
             }
 
+            if (Gdx.input.isKeyJustPressed(Input.Keys.F2)) {
+                hudItem.dong();
+                return;
+            }
+
+            if (Gdx.input.justTouched()) {
+
+                boolean clickTrungHudItem = hudItem.clickTrung(mouseX, mouseY);
+
+                if (!clickTrungHudItem) {
+                    hudItem.dong();
+                    return;
+                }
+            }
+
             if (action == 0) {
                 muaItem();
                 hudItem.dong();
@@ -341,7 +402,17 @@ public class AdminHuyQuang {
         }
 
         if (!thanhCong) {
-            System.out.println("Không đủ tiền");
+            switch (loaiTien) {
+                case "yen" :
+                    toast = new Toast("Không đủ yên", true);
+                    break;
+                case "xu" :
+                    toast = new Toast("Không đủ xu", true);
+                    break;
+                case "luong" :
+                    toast = new Toast("Không đủ lượng", true);
+                    break;
+            }
             return;
         }
 
@@ -399,10 +470,26 @@ public class AdminHuyQuang {
             batch.flush();
             Gdx.gl.glDisable(GL20.GL_SCISSOR_TEST);
 
+            float bgX = (Gdx.graphics.getWidth() / 2f) - (background.getWidth() / 2f);
+            float bgY = (Gdx.graphics.getHeight() / 2f) - (background.getHeight() / 2f);
+
+            String yenText = "Yên: " + decimalFormat.format(duLieuNguoiChoi.getYen());
+            String xuText = "Xu: " + decimalFormat.format(duLieuNguoiChoi.getXu());
+            String luongText = "Lượng: " + decimalFormat.format(duLieuNguoiChoi.getLuong());
+
+            layout.setText(fontTien, yenText);
+            fontTien.draw(batch, layout, bgX + background.getWidth() - layout.width - 15f, bgY + 45f);
+
+            fontTien.draw(batch, xuText, bgX + 15f, bgY + 45f);
+
+            layout.setText(fontLuong, luongText);
+            fontLuong.draw(batch, layout, bgX + background.getWidth() / 2f - layout.width / 2f - 10f, bgY + 20f);
+
             // ====== VẼ INFO ======
             veThongTinItem.ve(batch);
-
             hudItem.ve(batch);
+            toast.ve(batch);
+
             return;
         }
 

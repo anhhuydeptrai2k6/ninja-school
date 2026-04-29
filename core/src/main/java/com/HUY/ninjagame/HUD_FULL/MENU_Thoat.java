@@ -33,6 +33,6 @@ public class MENU_Thoat {
             userLuu.luong = duLieuNguoiChoi.getLuong();
             ApiService.SaveGame(userLuu);
         }
-        game.setScreen(new Loading_Screen(game, new ManHinhChinh(game)));
+        game.setScreen(new ManHinhChinh(game));
     }
 }
