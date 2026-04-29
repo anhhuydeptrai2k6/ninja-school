@@ -161,6 +161,7 @@ public class Tone implements Screen {
         nhanVat.capNhat(delta);
         UI_STATE.dangMoUI_NPC = adminHuyQuang.isDangMo();
         UI_STATE.dangMoUI_HUD = hud.dangMoMenu();
+        UI_STATE.dangFocus_NPC = npcAdminHuyQuang.isFocused();
         npcAdminHuyQuang.update(delta);
         adminHuyQuang.update();
         thaotac.setEnabled(!(UI_STATE.dangMoUI_NPC || UI_STATE.dangMoUI_HUD));

@@ -4,11 +4,16 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.Item.Loai_Item;
+import com.HUY.ninjagame.NPC.UI_STATE;
 import com.HUY.ninjagame.Xu_Ly_Outfit.*;
 import com.HUY.ninjagame.network.DTO.NhanVatTraVe;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
 public class Tao_Nhan_Vat {
     private Di_Chuyen diChuyen;
@@ -24,6 +29,10 @@ public class Tao_Nhan_Vat {
     private String gioiTinh;
     private int level;
     private int kieuToc;
+
+    private String tenNhanVat;
+    private BitmapFont font;
+    private GlyphLayout layout;
 
     // NAM
     private final float[][] dauBaseNam = {
@@ -135,6 +144,21 @@ public class Tao_Nhan_Vat {
         this.gioiTinh = (user.gioiTinh != null) ? user.gioiTinh : "nam";
         this.level = user.level;
         this.kieuToc = user.kieuToc;
+        this.tenNhanVat = user.name;
+
+        layout = new GlyphLayout();
+
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/fontDangNhap.ttf"));
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 15;
+        parameter.color = Color.WHITE;
+        parameter.borderWidth = 1f;
+        parameter.borderColor = Color.BLACK;
+        parameter.shadowOffsetX = 1;
+        parameter.shadowOffsetY = 1;
+        parameter.shadowColor = Color.BLACK;
+        parameter.characters = "1234567890qwertyuiopasdfghjklzxcvbnm_!@#$%^&*())";
+        font = generator.generateFont(parameter);
 
         this.trangPhuc = new Trang_Phuc(gioiTinh, kieuToc);
 
@@ -438,7 +462,25 @@ public class Tao_Nhan_Vat {
             veNhanVat(batch, veThan, baseX + finalThanX, baseY + finalThanY + hoatAnhThat, thanScale, flip);
 
             veNhanVat(batch, veDau, baseX + finalDauX, baseY + finalDauY + dauDiChuyen + hoatAnhThat, 1, flip);
+
+            layout.setText(font, tenNhanVat);
+
+            float textX = baseX;
+            float textY = baseY + finalDauY + 50f;
+
+            if (!UI_STATE.dangFocus_NPC) {
+                font.draw(batch, tenNhanVat, textX - layout.width / 2f, textY);
+            }
+
         } else {
+            layout.setText(font, tenNhanVat);
+
+            float textX = x;
+            float textY = y + dauY + 50f;
+
+            if (!UI_STATE.dangFocus_NPC) {
+                font.draw(batch, tenNhanVat, textX - layout.width / 2f, textY);
+            }
 
             veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
             veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
