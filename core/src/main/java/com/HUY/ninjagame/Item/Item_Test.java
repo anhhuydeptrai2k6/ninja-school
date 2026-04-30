@@ -17,6 +17,8 @@ public class Item_Test {
     public static Item quan_9x_nam;
     public static Item quan_9x_nu;
 
+    public static Item cai_trang_ngo_khong;
+
     public static Item soi_trang;
     public static Item soi_den;
     public static Item bach_ho;
@@ -109,6 +111,19 @@ public class Item_Test {
             "nu"
         );
 
+        // ===== CẢI TRANG =====
+
+        cai_trang_ngo_khong = new Item(
+            "cai_trang_ngo_khong",
+            "Mặt nạ Tề Thiên Đại Thánh",
+            new Texture("nhanvat/nam/cai_trang/ngo_khong/icon.png"),
+            Loai_Item.MAT_NA,
+            50,
+            null,
+            "nam"
+        );
+
+
         // ===== THÚ CƯỠI (KHÔNG GIỚI TÍNH) =====
 
         soi_trang = new Item(
@@ -151,6 +166,8 @@ public class Item_Test {
         items.put(ao_9x_nu.getId(), ao_9x_nu);
         items.put(quan_9x_nam.getId(), quan_9x_nam);
         items.put(quan_9x_nu.getId(), quan_9x_nu);
+
+        items.put(cai_trang_ngo_khong.getId(), cai_trang_ngo_khong);
 
         items.put(soi_trang.getId(), soi_trang);
         items.put(soi_den.getId(), soi_den);

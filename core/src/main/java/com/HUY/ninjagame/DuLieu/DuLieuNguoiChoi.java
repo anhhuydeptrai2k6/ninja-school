@@ -9,6 +9,7 @@ public class DuLieuNguoiChoi {
     private int kieuToc;
     private String aoId;
     private String quanId;
+    private String matNaId;
     private String thuCuoiId;
     private boolean dangLat;
     private String mapId;
@@ -26,6 +27,7 @@ public class DuLieuNguoiChoi {
         this.kieuToc = DuLieuHeThong.getUserTraVe().kieuToc;
         this.aoId = DuLieuHeThong.getUserTraVe().aoId;
         this.quanId = DuLieuHeThong.getUserTraVe().quanId;
+        this.matNaId = DuLieuHeThong.getUserTraVe().matNaId;
         this.thuCuoiId = DuLieuHeThong.getUserTraVe().thuCuoiId;
         this.dangLat = false;
         this.mapId = DuLieuHeThong.getUserTraVe().mapId;
@@ -98,6 +100,14 @@ public class DuLieuNguoiChoi {
 
     public void setQuanId(String quanIdd) {
         quanId = quanIdd;
+    }
+
+    public String getMatNaId() {
+        return matNaId;
+    }
+
+    public void setMatNaId(String matNaId) {
+        this.matNaId = matNaId;
     }
 
     public String getThuCuoiId() {

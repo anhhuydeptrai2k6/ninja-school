@@ -134,6 +134,9 @@ public class Tao_Nhan_Vat {
     private Item aoDangMac;
     private Item quanDangMac;
 
+    private Item matNaDangMac;
+    private Cai_Trang caiTrang;
+
     private Thu_Cuoi thuCuoi;
 
     public Tao_Nhan_Vat(Di_Chuyen diChuyen) {
@@ -172,6 +175,10 @@ public class Tao_Nhan_Vat {
 
         equipItemWithoutSaving(ao);
         equipItemWithoutSaving(quan);
+
+        // phần cải trang
+        Item matNa = Item_Test.getItem(user.matNaId);
+        if (matNa != null) equipItemWithoutSaving(matNa);
 
         // phần thu cưỡi
         String itemId = user.thuCuoiId;
@@ -226,6 +233,15 @@ public class Tao_Nhan_Vat {
             quanDangMac = item;
             trangPhuc.thayQuan(item.getPathTrangPhuc());
         }
+
+        if (item.getLoaiTrangBi() == Loai_Item.MAT_NA) {
+            matNaDangMac = item;
+            caiTrang = Xu_Ly_Cai_Trang.get(item.getId());
+        }
+    }
+
+    public boolean dangCaiTrang() {
+        return caiTrang != null;
     }
 
     public void capNhat(float delta){
@@ -275,6 +291,14 @@ public class Tao_Nhan_Vat {
             DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(item.getId());
         }
 
+        if (item.getLoaiTrangBi() == Loai_Item.MAT_NA) {
+            if (matNaDangMac == item) return;
+
+            matNaDangMac = item;
+            caiTrang = Xu_Ly_Cai_Trang.get(item.getId());
+            DuLieuHeThong.getDuLieuNguoiChoi().setMatNaId(item.getId());
+        }
+
         if(item.getLoaiTrangBi() == Loai_Item.THU_CUOI){
 
             if(thuCuoi != null && thuCuoi.getId().equals(item.getId())){
@@ -302,6 +326,11 @@ public class Tao_Nhan_Vat {
         this.thuCuoi = null;
         frame = 0;
         diChuyen.setTocDoDiChuyen(320f);
+    }
+
+    public void thaoMatNa() {
+        matNaDangMac = null;
+        caiTrang = null;
     }
 
     private int getStateIndex(TRANGTHAI tt){
@@ -396,12 +425,68 @@ public class Tao_Nhan_Vat {
         Offset_Trang_Phuc offsetAo = null;
         Offset_Trang_Phuc offsetQuan = null;
 
-        if (aoDangMac != null) {
+        if (matNaDangMac == null) caiTrang = null;
+
+        if (caiTrang != null) {
+            // Luôn đè đầu
+            if (trangthai != TRANGTHAI.LON_NGUOI) {
+                veDau = (trangthai == TRANGTHAI.DI_CHUYEN)
+                    ? caiTrang.dauDiChuyen
+                    : caiTrang.dauDungIm;
+            }
+
+            // Đè thân nếu có
+            if (caiTrang.thanDungIm != null) {
+                switch (trangthai) {
+                    case DUNG_YEN:
+                        veThan = caiTrang.thanDungIm;
+                        break;
+                    case DI_CHUYEN:
+                        veThan = caiTrang.thanDiChuyen[frame];
+                        break;
+                    case NHAY:
+                        veThan = caiTrang.thanNhay;
+                        break;
+                    case ROI:
+                        veThan = caiTrang.thanRoi;
+                        break;
+                }
+            }
+
+            // Đè chân nếu có
+            if (caiTrang.chanDungIm != null) {
+                switch (trangthai) {
+                    case DUNG_YEN:
+                        veChan = caiTrang.chanDungIm;
+                        break;
+                    case DI_CHUYEN:
+                        veChan = caiTrang.chanDiChuyen[frame];
+                        break;
+                    case NHAY:
+                        veChan = caiTrang.chanNhay;
+                        break;
+                    case ROI:
+                        veChan = caiTrang.chanRoi;
+                        break;
+                }
+            }
+
+            // Override offset nếu có
+            Offset_Cai_Trang offsetCaiTrang = Xu_Ly_Cai_Trang.getOffset(matNaDangMac.getId());
+            if (offsetCaiTrang != null) {
+                Offset_Trang_Phuc odThan = offsetCaiTrang.getThan(trangthai);
+                Offset_Trang_Phuc odChan = offsetCaiTrang.getChan(trangthai);
+                if (odThan != null) offsetAo   = odThan;
+                if (odChan != null) offsetQuan = odChan;
+            }
+        }
+
+        if (aoDangMac != null && (caiTrang == null || caiTrang.thanDungIm == null)) {
             Offset_Quan_Ao offsetQuanAo = Xu_Ly_Quan_Ao.getQuanAo(aoDangMac.getId());
             if (offsetQuanAo != null) offsetAo = offsetQuanAo.getOffset(trangthai);
         }
 
-        if (quanDangMac != null) {
+        if (quanDangMac != null && (caiTrang == null || caiTrang.chanDungIm == null)) {
             Offset_Quan_Ao offsetQuanAo = Xu_Ly_Quan_Ao.getQuanAo(quanDangMac.getId());
             if (offsetQuanAo != null) offsetQuan = offsetQuanAo.getOffset(trangthai);
         }
@@ -438,6 +523,24 @@ public class Tao_Nhan_Vat {
             dauY += runOffset[1];
         }
 
+        if (caiTrang != null) {
+            Offset_Cai_Trang offsetCaiTrang = Xu_Ly_Cai_Trang.getOffset(matNaDangMac.getId());
+            if (offsetCaiTrang != null) {
+                Offset_Trang_Phuc offsetCaiTrangDau = offsetCaiTrang.getDau(trangthai);
+                if (offsetCaiTrangDau != null) {
+                    dauX += flip ? -offsetCaiTrangDau.offsetX : offsetCaiTrangDau.offsetX;
+                    dauY += offsetCaiTrangDau.offsetY;
+                }
+            }
+        }
+
+        float dauScale = 1f;
+        if (caiTrang != null) {
+            Offset_Cai_Trang offsetCaiTrang = Xu_Ly_Cai_Trang.getOffset(matNaDangMac.getId());
+            if (offsetCaiTrang != null && offsetCaiTrang.getDau(trangthai) != null)
+                dauScale = offsetCaiTrang.getDau(trangthai).scale;
+        }
+
         if (dangCuoiThu()) {
 
             float thuX = x + chanX;
@@ -465,7 +568,7 @@ public class Tao_Nhan_Vat {
 
             veNhanVat(batch, veThan, baseX + finalThanX, baseY + finalThanY + hoatAnhThat, thanScale, flip);
 
-            veNhanVat(batch, veDau, baseX + finalDauX, baseY + finalDauY + dauDiChuyen + hoatAnhThat, 1, flip);
+            veNhanVat(batch, veDau, baseX + finalDauX, baseY + finalDauY + dauDiChuyen + hoatAnhThat, dauScale, flip);
 
             layout.setText(font, tenNhanVat);
 
@@ -488,7 +591,7 @@ public class Tao_Nhan_Vat {
 
             veNhanVat(batch, veChan, x + chanX, y + chanY, chanScale, flip);
             veNhanVat(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
-            veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY + dauDiChuyen,1, flip);
+            veNhanVat(batch, veDau, x + dauX, y + hoatAnhThat + dauY + dauDiChuyen, dauScale, flip);
         }
     }
 
@@ -534,23 +637,48 @@ public class Tao_Nhan_Vat {
         Offset_Trang_Phuc offsetAo = null;
         Offset_Trang_Phuc offsetQuan = null;
 
-        if (aoDangMac != null) {
+        if (matNaDangMac == null) caiTrang = null;
+
+        if (caiTrang != null) {
+
+            veDau = caiTrang.dauDungIm;
+
+            if (caiTrang.thanDungIm != null) {
+                veThan = caiTrang.thanDungIm;
+            }
+
+            if (caiTrang.chanDungIm != null) {
+                veChan = caiTrang.chanDungIm;
+            }
+
+            Offset_Cai_Trang offsetCaiTrang = Xu_Ly_Cai_Trang.getOffset(matNaDangMac.getId());
+            if (offsetCaiTrang != null) {
+
+                Offset_Trang_Phuc odThan = offsetCaiTrang.getThan(TRANGTHAI.DUNG_YEN);
+                Offset_Trang_Phuc odChan = offsetCaiTrang.getChan(TRANGTHAI.DUNG_YEN);
+
+                if (odThan != null) offsetAo = odThan;
+                if (odChan != null) offsetQuan = odChan;
+            }
+        }
+
+        if (aoDangMac != null && (caiTrang == null || caiTrang.thanDungIm == null)) {
             Offset_Quan_Ao offsetQuanAo = Xu_Ly_Quan_Ao.getQuanAo(aoDangMac.getId());
             if (offsetQuanAo != null) offsetAo = offsetQuanAo.getOffset(TRANGTHAI.DUNG_YEN);
         }
 
-        if (quanDangMac != null) {
+        if (quanDangMac != null && (caiTrang == null || caiTrang.chanDungIm == null)) {
             Offset_Quan_Ao offsetQuanAo = Xu_Ly_Quan_Ao.getQuanAo(quanDangMac.getId());
             if (offsetQuanAo != null) offsetQuan = offsetQuanAo.getOffset(TRANGTHAI.DUNG_YEN);
         }
 
         float chanX = 0;
         float chanY = 0;
-        float chanScale = 1;
+        float chanScale = scaleUI;
 
         float thanX = 0;
         float thanY = 0;
-        float thanScale = 1;
+        float thanScale = scaleUI;
 
         if(offsetQuan != null){
             chanX = offsetQuan.offsetX * scaleUI;
@@ -567,9 +695,22 @@ public class Tao_Nhan_Vat {
         float[] dauBase = gioiTinh.equals("nam") ? dauBaseNam[kieuToc] : dauBaseNu[kieuToc];
         float dauX = dauBase[0] * scaleUI;
         float dauY = dauBase[1] * scaleUI;
+        float dauScale = scaleUI;
+
+        if (caiTrang != null && matNaDangMac != null) {
+            Offset_Cai_Trang offsetCaiTrang = Xu_Ly_Cai_Trang.getOffset(matNaDangMac.getId());
+            if (offsetCaiTrang != null) {
+                Offset_Trang_Phuc offsetCaiTrangDau = offsetCaiTrang.getDau(TRANGTHAI.DUNG_YEN);
+                if (offsetCaiTrangDau != null) {
+                    dauX += offsetCaiTrangDau.offsetX * scaleUI;
+                    dauY += offsetCaiTrangDau.offsetY * scaleUI;
+                    dauScale = offsetCaiTrangDau.scale * scaleUI;
+                }
+            }
+        }
 
         veNhanVatUI(batch, veChan, x + chanX, y + chanY, chanScale, flip);
         veNhanVatUI(batch, veThan, x + thanX, y + thanY + hoatAnhThat, thanScale, flip);
-        veNhanVatUI(batch, veDau, x + dauX, y + hoatAnhThat + dauY, scaleUI, flip);
+        veNhanVatUI(batch, veDau, x + dauX, y + hoatAnhThat + dauY, dauScale, flip);
     }
 }

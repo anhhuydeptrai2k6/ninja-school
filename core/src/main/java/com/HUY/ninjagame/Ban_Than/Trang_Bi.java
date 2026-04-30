@@ -147,6 +147,14 @@ public class Trang_Bi {
                 equipItem(quan);
             }
         }
+
+        String matNaId = DuLieuHeThong.getDuLieuNguoiChoi().getMatNaId();
+        if (matNaId != null) {
+            Item matNa = Item_Test.getItem(matNaId);
+            if (matNa != null) {
+                equipItem(matNa);
+            }
+        }
     }
 
     public void xuLyClick() {
@@ -279,6 +287,10 @@ public class Trang_Bi {
                 DuLieuHeThong.getDuLieuNguoiChoi().setQuanId(null);
             }
 
+            if (loaiItem == Loai_Item.MAT_NA) {
+                nhanVat.thaoMatNa();
+                DuLieuHeThong.getDuLieuNguoiChoi().setMatNaId(null);
+            }
             hanhTrang.addItem(item);
         }
     }
@@ -434,6 +446,14 @@ public class Trang_Bi {
                 Item quan = Item_Test.getItem(quanId);
                 if (quan != null) {
                     hanhTrang.removeItem(quan);
+                }
+            }
+
+            String matNaId = DuLieuHeThong.getDuLieuNguoiChoi().getMatNaId();
+            if (matNaId != null) {
+                Item matNa = Item_Test.getItem(matNaId);
+                if (matNa != null) {
+                    hanhTrang.removeItem(matNa);
                 }
             }
         }

@@ -27,6 +27,7 @@ public class MENU_Thoat {
             userLuu.mapId = duLieuNguoiChoi.getMapId();
             userLuu.aoId = duLieuNguoiChoi.getAoId();
             userLuu.quanId = duLieuNguoiChoi.getQuanId();
+            userLuu.matNaId = duLieuNguoiChoi.getMatNaId();
             userLuu.thuCuoiId = duLieuNguoiChoi.getThuCuoiId();
             userLuu.yen = duLieuNguoiChoi.getYen();
             userLuu.xu = duLieuNguoiChoi.getXu();

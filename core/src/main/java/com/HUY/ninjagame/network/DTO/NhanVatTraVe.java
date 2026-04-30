@@ -13,6 +13,7 @@ public class NhanVatTraVe {
     // appearance
     public String aoId;
     public String quanId;
+    public String matNaId;
     public String thuCuoiId;
 
     // economy

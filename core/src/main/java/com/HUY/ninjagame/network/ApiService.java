@@ -235,6 +235,10 @@ public class ApiService {
                     ? jsonObject.get("quanId").getAsString()
                     : null;
 
+                user.matNaId = jsonObject.has("matNaId") && !jsonObject.get("matNaId").isJsonNull()
+                    ? jsonObject.get("matNaId").getAsString()
+                    : null;
+
                 user.thuCuoiId = jsonObject.has("thuCuoiId") && !jsonObject.get("thuCuoiId").isJsonNull()
                     ? jsonObject.get("thuCuoiId").getAsString()
                     : null;
@@ -345,6 +349,7 @@ public class ApiService {
             jsonObject.addProperty("mapId", nhanVatTraVe.mapId);
             jsonObject.addProperty("aoId", nhanVatTraVe.aoId);
             jsonObject.addProperty("quanId", nhanVatTraVe.quanId);
+            jsonObject.addProperty("matNaId", nhanVatTraVe.matNaId);
             jsonObject.addProperty("thuCuoiId", nhanVatTraVe.thuCuoiId);
             jsonObject.addProperty("yen", nhanVatTraVe.yen);
             jsonObject.addProperty("xu", nhanVatTraVe.xu);
