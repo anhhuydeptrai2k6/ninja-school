@@ -36,11 +36,7 @@ public class Item_Test {
             10,
             "yen",
             "nhanvat/nam/set0x/than",
-            "nam",
-            new Offset_Trang_Phuc(0,16f,1f),
-            new Offset_Trang_Phuc(1f,16f,1f),
-            new Offset_Trang_Phuc(0,17f,1f),
-            new Offset_Trang_Phuc(-3f,28f,1.1f)
+            "nam"
         );
 
         ao_0x_nu = new Item(
@@ -52,11 +48,7 @@ public class Item_Test {
             10,
             "yen",
             "nhanvat/nu/set0x/than",
-            "nu",
-            new Offset_Trang_Phuc(0,15f,1f),
-            new Offset_Trang_Phuc(1f,16f,1f),
-            new Offset_Trang_Phuc(0,17f,1f),
-            new Offset_Trang_Phuc(-3f,28f,1.1f)
+            "nu"
         );
 
         quan_0x_nam = new Item(
@@ -68,11 +60,7 @@ public class Item_Test {
             10,
             "yen",
             "nhanvat/nam/set0x/chan",
-            "nam",
-            new Offset_Trang_Phuc(2f,2f,1f),
-            new Offset_Trang_Phuc(0,3f,1f),
-            new Offset_Trang_Phuc(0,0f,1f),
-            new Offset_Trang_Phuc(0,0f,1f)
+            "nam"
         );
 
         quan_0x_nu = new Item(
@@ -84,11 +72,7 @@ public class Item_Test {
             10,
             "yen",
             "nhanvat/nu/set0x/chan",
-            "nu",
-            new Offset_Trang_Phuc(2f,3f,1f),
-            new Offset_Trang_Phuc(0,3f,1f),
-            new Offset_Trang_Phuc(0,0f,1f),
-            new Offset_Trang_Phuc(0,0f,1f)
+            "nu"
         );
 
         // ===== SET 9X =====
@@ -102,11 +86,7 @@ public class Item_Test {
             7000000,
             "xu",
             "nhanvat/nam/set9x/than",
-            "nam",
-            new Offset_Trang_Phuc(-2f,18f,1f),
-            new Offset_Trang_Phuc(-2f,20f,1f),
-            new Offset_Trang_Phuc(0f,23f,1.2f),
-            new Offset_Trang_Phuc(-3f,31f,1.1f)
+            "nam"
         );
 
         ao_9x_nu = new Item(
@@ -118,11 +98,7 @@ public class Item_Test {
             7000000,
             "xu",
             "nhanvat/nu/set9x/than",
-            "nu",
-            new Offset_Trang_Phuc(-2f,18f,1f),
-            new Offset_Trang_Phuc(0f,20f,1f),
-            new Offset_Trang_Phuc(0f,23f,1.2f),
-            new Offset_Trang_Phuc(-3f,30f,1.1f)
+            "nu"
         );
 
         quan_9x_nam = new Item(
@@ -134,11 +110,7 @@ public class Item_Test {
             5000000,
             "xu",
             "nhanvat/nam/set9x/chan",
-            "nam",
-            new Offset_Trang_Phuc(0,2f,1f),
-            new Offset_Trang_Phuc(0,3f,1f),
-            new Offset_Trang_Phuc(0,6f,1f),
-            new Offset_Trang_Phuc(0,0f,1f)
+            "nam"
         );
 
         quan_9x_nu = new Item(
@@ -150,11 +122,7 @@ public class Item_Test {
             5000000,
             "xu",
             "nhanvat/nu/set9x/chan",
-            "nu",
-            new Offset_Trang_Phuc(0,2f,1f),
-            new Offset_Trang_Phuc(0,3f,1f),
-            new Offset_Trang_Phuc(0,6f,1f),
-            new Offset_Trang_Phuc(0,2f,1f)
+            "nu"
         );
 
         // ===== THÚ CƯỠI (KHÔNG GIỚI TÍNH) =====
@@ -168,8 +136,7 @@ public class Item_Test {
             200000,
             "xu",
             null,
-            null,
-            null,null,null,null
+            null
         );
 
         soi_den = new Item(
@@ -181,8 +148,7 @@ public class Item_Test {
             150,
             "luong",
             null,
-            null,
-            null,null,null,null
+            null
         );
 
         bach_ho = new Item(
@@ -194,8 +160,7 @@ public class Item_Test {
             500,
             "luong",
             null,
-            null,
-            null,null,null,null
+            null
         );
 
         // add vào map
