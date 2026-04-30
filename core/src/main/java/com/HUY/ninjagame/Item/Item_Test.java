@@ -33,8 +33,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nam/set_0x/ao_0x.png"),
             Loai_Item.AO,
             7,
-            10,
-            "yen",
             "nhanvat/nam/set0x/than",
             "nam"
         );
@@ -45,8 +43,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nu/set_0x/ao_0x.png"),
             Loai_Item.AO,
             7,
-            10,
-            "yen",
             "nhanvat/nu/set0x/than",
             "nu"
         );
@@ -57,8 +53,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nam/set_0x/quan_0x.png"),
             Loai_Item.QUAN,
             3,
-            10,
-            "yen",
             "nhanvat/nam/set0x/chan",
             "nam"
         );
@@ -69,8 +63,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nu/set_0x/quan_0x.png"),
             Loai_Item.QUAN,
             3,
-            10,
-            "yen",
             "nhanvat/nu/set0x/chan",
             "nu"
         );
@@ -83,8 +75,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nam/set_9x/ao_9x.png"),
             Loai_Item.AO,
             97,
-            7000000,
-            "xu",
             "nhanvat/nam/set9x/than",
             "nam"
         );
@@ -95,8 +85,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nu/set_9x/ao_9x.png"),
             Loai_Item.AO,
             97,
-            7000000,
-            "xu",
             "nhanvat/nu/set9x/than",
             "nu"
         );
@@ -107,8 +95,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nam/set_9x/quan_9x.png"),
             Loai_Item.QUAN,
             93,
-            5000000,
-            "xu",
             "nhanvat/nam/set9x/chan",
             "nam"
         );
@@ -119,8 +105,6 @@ public class Item_Test {
             new Texture("item/trang_bi/nu/set_9x/quan_9x.png"),
             Loai_Item.QUAN,
             93,
-            5000000,
-            "xu",
             "nhanvat/nu/set9x/chan",
             "nu"
         );
@@ -133,8 +117,6 @@ public class Item_Test {
             new Texture("item/thu_cuoi/soi_trang/icon.png"),
             Loai_Item.THU_CUOI,
             20,
-            200000,
-            "xu",
             null,
             null
         );
@@ -145,8 +127,6 @@ public class Item_Test {
             new Texture("item/thu_cuoi/soi_den/icon.png"),
             Loai_Item.THU_CUOI,
             20,
-            150,
-            "luong",
             null,
             null
         );
@@ -157,8 +137,6 @@ public class Item_Test {
             new Texture("item/thu_cuoi/bach_ho/icon.png"),
             Loai_Item.THU_CUOI,
             10,
-            500,
-            "luong",
             null,
             null
         );

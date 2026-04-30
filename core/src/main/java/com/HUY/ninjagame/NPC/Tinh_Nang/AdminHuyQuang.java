@@ -170,13 +170,13 @@ public class AdminHuyQuang {
         );
 
         // thêm item
-        addItem(nhanVat.getGioiTinh().equals("nam") ? Item_Test.ao_0x_nam : Item_Test.ao_0x_nu);
-        addItem(nhanVat.getGioiTinh().equals("nam") ? Item_Test.quan_0x_nam : Item_Test.quan_0x_nu);
-        addItem(nhanVat.getGioiTinh().equals("nam") ? Item_Test.ao_9x_nam : Item_Test.ao_9x_nu);
-        addItem(nhanVat.getGioiTinh().equals("nam") ? Item_Test.quan_9x_nam : Item_Test.quan_9x_nu);
-        addItem(Item_Test.bach_ho);
-        addItem(Item_Test.soi_den);
-        addItem(Item_Test.soi_trang);
+        themVaoShop(nhanVat.getGioiTinh().equals("nam") ? Item_Test.ao_0x_nam   : Item_Test.ao_0x_nu,   10,      "yen");
+        themVaoShop(nhanVat.getGioiTinh().equals("nam") ? Item_Test.quan_0x_nam : Item_Test.quan_0x_nu,  10,      "yen");
+        themVaoShop(nhanVat.getGioiTinh().equals("nam") ? Item_Test.ao_9x_nam   : Item_Test.ao_9x_nu,   7000000, "xu");
+        themVaoShop(nhanVat.getGioiTinh().equals("nam") ? Item_Test.quan_9x_nam : Item_Test.quan_9x_nu, 5000000, "xu");
+        themVaoShop(Item_Test.bach_ho,   500, "luong");
+        themVaoShop(Item_Test.soi_den,   100, "luong");
+        themVaoShop(Item_Test.soi_trang, 200000, "xu");
     }
 
     public void moTinhNang() {
@@ -382,27 +382,27 @@ public class AdminHuyQuang {
         Item item = getSelectedItem();
         if (item == null) return;
 
-        int gia = item.getGiaMua();
-        String loaiTien = item.getLoaiTienMua();
+        Gia_Item gia = Xu_Ly_Gia_Item.getGia(item.getId());
+        if (gia == null) return; // item không có giá → không mua được
 
         DuLieuNguoiChoi data = DuLieuHeThong.getDuLieuNguoiChoi();
 
         boolean thanhCong = false;
 
-        switch (loaiTien) {
+        switch (gia.loaiTien) {
             case "yen":
-                thanhCong = data.truYen(gia);
+                thanhCong = data.truYen(gia.gia);
                 break;
             case "xu":
-                thanhCong = data.truXu(gia);
+                thanhCong = data.truXu(gia.gia);
                 break;
             case "luong":
-                thanhCong = data.truLuong(gia);
+                thanhCong = data.truLuong(gia.gia);
                 break;
         }
 
         if (!thanhCong) {
-            switch (loaiTien) {
+            switch (gia.loaiTien) {
                 case "yen" :
                     toast = new Toast("Không đủ yên", true);
                     break;
@@ -495,6 +495,11 @@ public class AdminHuyQuang {
 
         if (!dangMo) return;
         hud.ve(batch);
+    }
+
+    private void themVaoShop(Item item, int gia, String loaiTien) {
+        Xu_Ly_Gia_Item.setGia(item.getId(), gia, loaiTien);
+        addItem(item);
     }
 
     public void addItem(Item item) {

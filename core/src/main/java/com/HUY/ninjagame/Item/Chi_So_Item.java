@@ -14,11 +14,10 @@ public class Chi_So_Item {
     //  Thông tin cơ bản — lấy từ Item                                     //
     // ------------------------------------------------------------------ //
     private Tao_Nhan_Vat nhanVat;
+    private String  itemId;
     private String ten;
     private String gioiTinh;     // "nam" / "nu" / null (dùng chung → không hiện)
     private int levelYeuCau;
-    private int giaMua;
-    private String loaiTienMua;
 
     private DecimalFormat formatTien;
     private boolean laShop;
@@ -32,11 +31,10 @@ public class Chi_So_Item {
 
         formatTien = new DecimalFormat("#,###", symbols);
 
+        this.itemId = item.getId();
         this.ten = item.getTen();
         this.gioiTinh = item.getGioiTinh();
         this.levelYeuCau = item.getLevelYeuCau();
-        this.giaMua = item.getGiaMua();
-        this.loaiTienMua = item.getLoaiTienMua();
     }
 
     public List<Ve_Thong_Tin_Item.Dong> taoDoiDong(BitmapFont fontTen, BitmapFont fontThongTin) {
@@ -55,22 +53,25 @@ public class Chi_So_Item {
         ds.add(new Ve_Thong_Tin_Item.Dong("Yêu cầu: trình độ cấp " + levelYeuCau, fontThongTin, (nhanVat.getLevel() > levelYeuCau) ? Color.WHITE : Color.RED));
 
         if (laShop) {
-            String tien;
-            switch (loaiTienMua) {
-                case "yen" :
-                    tien = "yên";
-                    break;
-                case "xu" :
-                    tien = "xu";
-                    break;
-                case "luong" :
-                    tien = "lượng";
-                    break;
-                default:
-                    tien = "yên";
-                    break;
+            Gia_Item giaItem = Xu_Ly_Gia_Item.getGia(itemId);
+            if (giaItem != null) {
+                String tien;
+                switch (giaItem.loaiTien) {
+                    case "yen" :
+                        tien = "yên";
+                        break;
+                    case "xu" :
+                        tien = "xu";
+                        break;
+                    case "luong" :
+                        tien = "lượng";
+                        break;
+                    default:
+                        tien = "yên";
+                        break;
+                }
+                ds.add(new Ve_Thong_Tin_Item.Dong("Giá : " + formatTien.format(giaItem.gia) + " " + tien, fontThongTin, Color.GOLD));
             }
-            ds.add(new Ve_Thong_Tin_Item.Dong("Giá : " + formatTien.format(giaMua) + " " + tien, fontThongTin, Color.GOLD));
         }
         return ds;
     }
