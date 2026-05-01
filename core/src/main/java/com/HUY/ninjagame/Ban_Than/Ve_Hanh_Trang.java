@@ -102,7 +102,7 @@ public class Ve_Hanh_Trang {
 
         parameter.size = 20;
         parameter.color = Color.WHITE;
-        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ Á"
             + "abcdefghijklmnopqrstuvwxyz"
             + "0123456789"
             + "àáạảãâầấậẩẫăằắặẳẵ"
@@ -117,7 +117,7 @@ public class Ve_Hanh_Trang {
 
         parameter.size = 16;
         parameter.color = Color.WHITE;
-        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ Á"
             + "abcdefghijklmnopqrstuvwxyz"
             + "0123456789"
             + "àáạảãâầấậẩẫăằắặẳẵ"
@@ -413,6 +413,7 @@ public class Ve_Hanh_Trang {
             for(int col=0; col<COLS; col++){
                 if(items[row][col] == item){
                     items[row][col] = null;
+                    veThongTinItem.xoaTat();
                     return;
                 }
             }
@@ -423,12 +424,14 @@ public class Ve_Hanh_Trang {
         selectedRow = -1;
         selectedCol = -1;
         itemDangChon = null;
+        veThongTinItem.xoaTat();
     }
 
     public boolean isDaThoat() {
         if (daThoat) {
             daThoat = false;
             resetSelect();
+            veThongTinItem.xoaTat();
             return true;
         }
         return false;
@@ -506,6 +509,7 @@ public class Ve_Hanh_Trang {
         if(selectedRow >=0 && selectedCol >=0){
             items[selectedRow][selectedCol] = null;
             itemDangChon = null;
+            veThongTinItem.xoaTat();
         }
     }
 

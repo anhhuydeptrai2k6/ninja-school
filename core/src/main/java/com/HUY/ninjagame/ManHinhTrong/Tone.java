@@ -166,6 +166,7 @@ public class Tone implements Screen {
         adminHuyQuang.update();
         thaotac.setEnabled(!(UI_STATE.dangMoUI_NPC || UI_STATE.dangMoUI_HUD));
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
+        Toast_Ingame.update(Gdx.graphics.getDeltaTime());
         camera.update();
 
         for (Vung_Dat dat : dsDat){
@@ -240,6 +241,7 @@ public class Tone implements Screen {
 
         batch.begin();
         adminHuyQuang.ve(batch);
+        Toast_Ingame.render(batch);
         batch.end();
 
     }

@@ -5,6 +5,7 @@ import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
 import com.HUY.ninjagame.He_thong.Toast;
+import com.HUY.ninjagame.He_thong.Toast_Ingame;
 import com.HUY.ninjagame.Item.*;
 import com.HUY.ninjagame.NPC.UI_STATE;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
@@ -420,7 +421,11 @@ public class AdminHuyQuang {
         // add vào hành trang (CLONE)
         hanhTrang.addItem(item.clone());
 
-        System.out.println("Mua thành công: " + item.getTen());
+        if (Toast_Ingame.isShowing()) {
+            Toast_Ingame.appendText(", " + item.getTen());
+        } else {
+            Toast_Ingame.show("Bạn nhận được " + item.getTen());
+        }
     }
 
     public void ve(Batch batch) {

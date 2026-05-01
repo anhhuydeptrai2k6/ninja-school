@@ -32,6 +32,7 @@ public class MainGame extends Game {
         Item_Test.load();
         offsetAdminHuyQuang.load();
         Toast.loadAssets();
+        Toast_Ingame.loadAssets();
 
         setScreen(new Khoidong(this));
     }

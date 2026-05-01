@@ -2,9 +2,7 @@ package com.HUY.ninjagame.Ban_Than;
 
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
-import com.HUY.ninjagame.Item.Item;
-import com.HUY.ninjagame.Item.Item_Test;
-import com.HUY.ninjagame.Item.Loai_Item;
+import com.HUY.ninjagame.Item.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Tao_Nhan_Vat;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -51,6 +49,15 @@ public class Trang_Bi {
     private Item[][] items;
     private Item[] itemsPhuKien;
 
+    private Ve_Thong_Tin_Item veThongTinItem;
+    private Chi_So_Item chiSoItem;
+    private Rectangle rectThongTin;
+
+    private BitmapFont fontTenItem;
+    private BitmapFont fontThongTinItem;
+
+    private Item itemDangChon = null;
+
     private Button_Vuong hudItem;
     private Ve_Hanh_Trang hanhTrang;
 
@@ -81,6 +88,36 @@ public class Trang_Bi {
         parameter.color = Color.GRAY;
         parameter.characters = "n ó n á o g ă t a y q u ầ i à v ũ k h í ò c ổ ẫ b ộ ù ú ô m ặ ạ j r ắ í p";
         fontTrangBi = generator.generateFont(parameter);
+
+        parameter.size = 20;
+        parameter.color = Color.WHITE;
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ Á"
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789"
+            + "àáạảãâầấậẩẫăằắặẳẵ"
+            + "èéẹẻẽêềếệểễ"
+            + "ìíịỉĩ"
+            + "òóọỏõôồốộổỗơờớợởỡ"
+            + "ùúụủũưừứựửữ"
+            + "ỳýỵỷỹ"
+            + "đĐ"
+            + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
+        fontTenItem = generator.generateFont(parameter);
+
+        parameter.size = 16;
+        parameter.color = Color.WHITE;
+        parameter.characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ Á"
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789"
+            + "àáạảãâầấậẩẫăằắặẳẵ"
+            + "èéẹẻẽêềếệểễ"
+            + "ìíịỉĩ"
+            + "òóọỏõôồốộổỗơờớợởỡ"
+            + "ùúụủũưừứựửữ"
+            + "ỳýỵỷỹ"
+            + "đĐ"
+            + " !@#$%^&*()-_=+[]{};:'\",.<>?/\\|`~";
+        fontThongTinItem = generator.generateFont(parameter);
         generator.dispose();
 
         trangBiTypes = new Loai_Item[ROWS][COLS];
@@ -129,6 +166,17 @@ public class Trang_Bi {
 
         items = new Item[ROWS][COLS];
         itemsPhuKien = new Item[phuKien];
+
+        rectThongTin = new Rectangle(404, 172, 4.3f * SLOT_SIZE, 3 * SLOT_SIZE);
+
+        veThongTinItem = new Ve_Thong_Tin_Item(
+            rectThongTin,
+            rectThongTin.x,
+            rectThongTin.y + rectThongTin.height,
+            10f,
+            1f,
+            10f
+        );
 
         hudItem = new Button_Vuong(new String[]{"Cất vào \nhành trang"}, "C ấ t v à o h à n g r ");
 
@@ -203,6 +251,18 @@ public class Trang_Bi {
                 }
             }
         }
+
+        Item item = getSelectedItem();
+        if (item != itemDangChon) {
+            itemDangChon = item;
+            if (item != null) {
+                chiSoItem = new Chi_So_Item(item, nhanVat, false);
+                veThongTinItem.capNhat(chiSoItem, fontTenItem, fontThongTinItem);
+            } else {
+                veThongTinItem.xoaTat();
+            }
+        }
+        veThongTinItem.xuLyClick();
     }
 
     public void xuLyPhim(){
@@ -298,12 +358,14 @@ public class Trang_Bi {
     private void resetSelect(){
         selectedRow = -1;
         selectedCol = -1;
+        itemDangChon = null;
     }
 
     public boolean isDaThoat() {
         if (daThoat) {
             daThoat = false;
             resetSelect();
+            veThongTinItem.xoaTat();
             return true;
         }
         return false;
@@ -339,20 +401,20 @@ public class Trang_Bi {
                     batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
                 }
 
-                Loai_Item type = trangBiTypes[row][col];
-                if (type != null) {
-
-                    String text = type.getDisplayName();
-                    layout.setText(fontTrangBi, text);
-
-                    float textX = slot.x + (slot.width - layout.width) / 2f;
-                    float textY = slot.y + (slot.height + layout.height) / 2f;
-
-                    fontTrangBi.draw(batch, layout, textX, textY);
-                }
-
                 Item item = items[row][col];
-                if(item != null){
+
+                if(item == null){
+                    Loai_Item type = trangBiTypes[row][col];
+                    if (type != null) {
+                        String text = type.getDisplayName();
+                        layout.setText(fontTrangBi, text);
+
+                        float textX = slot.x + (slot.width - layout.width) / 2f;
+                        float textY = slot.y + (slot.height + layout.height) / 2f;
+
+                        fontTrangBi.draw(batch, layout, textX, textY);
+                    }
+                }else{
                     batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 22f, slot.height - 22f);
                 }
             }
@@ -367,25 +429,28 @@ public class Trang_Bi {
                 batch.draw(oThuong, slot.x, slot.y, slot.width, slot.height);
             }
 
-            Loai_Item type = phuKienTypes[i];
-            if (type != null) {
-
-                String text = type.getDisplayName();
-                layout.setText(fontTrangBi, text);
-
-                float textX = slot.x + (slot.width - layout.width) / 2f;
-                float textY = slot.y + (slot.height + layout.height) / 2f;
-
-                fontTrangBi.draw(batch, layout, textX, textY);
-            }
-
             Item item = itemsPhuKien[i];
-            if(item != null){
+
+            if(item == null){
+                Loai_Item type = phuKienTypes[i];
+                if (type != null) {
+
+                    String text = type.getDisplayName();
+                    layout.setText(fontTrangBi, text);
+
+                    float textX = slot.x + (slot.width - layout.width) / 2f;
+                    float textY = slot.y + (slot.height + layout.height) / 2f;
+
+                    fontTrangBi.draw(batch, layout, textX, textY);
+                }
+            }else{
                 batch.draw(item.getIcon(), slot.x + 10, slot.y + 10, slot.width - 22f, slot.height - 22f);
             }
         }
 
         nhanVat.vePreview(batch, 495f, 350f, 1.0f);
+
+        veThongTinItem.ve(batch);
 
         String text = "Đóng";
         layout.setText(font, text);
