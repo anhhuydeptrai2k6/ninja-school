@@ -430,25 +430,36 @@ public class Tao_Nhan_Vat {
         if (caiTrang != null) {
             // Luôn đè đầu
             if (trangthai != TRANGTHAI.LON_NGUOI) {
-                veDau = (trangthai == TRANGTHAI.DI_CHUYEN)
-                    ? caiTrang.dauDiChuyen
-                    : caiTrang.dauDungIm;
+                if (dangCuoiThu()) veDau = caiTrang.dauDiChuyen;
+                else {
+                    veDau = (trangthai == TRANGTHAI.DI_CHUYEN)
+                        ? caiTrang.dauDiChuyen
+                        : caiTrang.dauDungIm;
+                }
             }
 
             // Đè thân nếu có
             if (caiTrang.thanDungIm != null) {
                 switch (trangthai) {
                     case DUNG_YEN:
-                        veThan = caiTrang.thanDungIm;
+                        if (dangCuoiThu()) {
+                            veThan = caiTrang.thanDiChuyen[2];
+                        }else veThan = caiTrang.thanDungIm;
                         break;
                     case DI_CHUYEN:
-                        veThan = caiTrang.thanDiChuyen[frame];
+                        if (dangCuoiThu()) {
+                            veThan = caiTrang.thanDiChuyen[2];
+                        }else veThan = caiTrang.thanDiChuyen[frame];
                         break;
                     case NHAY:
-                        veThan = caiTrang.thanNhay;
+                        if (dangCuoiThu()) {
+                            veThan = caiTrang.thanDiChuyen[2];
+                        }else veThan = caiTrang.thanNhay;
                         break;
                     case ROI:
-                        veThan = caiTrang.thanRoi;
+                        if (dangCuoiThu()) {
+                            veThan = caiTrang.thanDiChuyen[2];
+                        }else veThan = caiTrang.thanRoi;
                         break;
                 }
             }
@@ -457,16 +468,24 @@ public class Tao_Nhan_Vat {
             if (caiTrang.chanDungIm != null) {
                 switch (trangthai) {
                     case DUNG_YEN:
-                        veChan = caiTrang.chanDungIm;
+                        if (dangCuoiThu()) {
+                            veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime() * 0.01f);
+                        } else veChan = caiTrang.chanDungIm;
                         break;
                     case DI_CHUYEN:
-                        veChan = caiTrang.chanDiChuyen[frame];
+                        if (dangCuoiThu()) {
+                            veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime() * 0.01f);
+                        } else veChan = caiTrang.chanDiChuyen[frame];
                         break;
                     case NHAY:
-                        veChan = caiTrang.chanNhay;
+                        if (dangCuoiThu()) {
+                            veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime());
+                        } else veChan = caiTrang.chanNhay;
                         break;
                     case ROI:
-                        veChan = caiTrang.chanRoi;
+                        if (dangCuoiThu()) {
+                            veChan = thuCuoi.getFrame(trangthai, Gdx.graphics.getDeltaTime());
+                        } else veChan = caiTrang.chanRoi;
                         break;
                 }
             }
@@ -511,9 +530,13 @@ public class Tao_Nhan_Vat {
             thanScale = offsetAo.scale;
         }
 
+        // Tính dauBase trước (dùng chung)
         float[] dauBase = gioiTinh.equals("nam") ? dauBaseNam[kieuToc] : dauBaseNu[kieuToc];
-        float dauX = flip ? -dauBase[0] : dauBase[0];
-        float dauY = dauBase[1];
+        float rawDauX = flip ? -dauBase[0] : dauBase[0];  // chưa cộng cải trang offset
+        float rawDauY = dauBase[1];
+        // dauX/dauY dùng cho trường hợp không cưỡi
+        float dauX = rawDauX;
+        float dauY = rawDauY;
         float dauDiChuyen = 0f;
         if (trangthai == TRANGTHAI.DI_CHUYEN) {
             dauDiChuyen = dauOffset[dauFrame];
@@ -565,6 +588,20 @@ public class Tao_Nhan_Vat {
 
             float finalDauX = dauX + thuCuoi.getDauX(trangthai) + mountDX;
             float finalDauY = dauY + thuCuoi.getDauY(trangthai) + mountDY;
+
+            if (caiTrang != null && matNaDangMac != null) {
+                Offset_Cai_Trang offsetCT = Xu_Ly_Cai_Trang.getOffset(matNaDangMac.getId());
+                if (offsetCT != null) {
+                    Offset_Trang_Phuc cuoiOff = offsetCT.getDauCuoiThu(trangthai);
+                    if (cuoiOff != null) {
+                        float dx = flip ? -cuoiOff.offsetX : cuoiOff.offsetX;
+                        // Reset về rawDauX để tránh double-offset
+                        finalDauX = rawDauX + thuCuoi.getDauX(trangthai) + dx;
+                        finalDauY = rawDauY + thuCuoi.getDauY(trangthai) + cuoiOff.offsetY;
+                        dauScale  = cuoiOff.scale;
+                    }
+                }
+            }
 
             veNhanVat(batch, veThan, baseX + finalThanX, baseY + finalThanY + hoatAnhThat, thanScale, flip);
 

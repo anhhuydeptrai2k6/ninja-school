@@ -182,7 +182,6 @@ public class Ve_Hanh_Trang {
         addItem(Item_Test.soi_trang);
         addItem(Item_Test.soi_den);
         addItem(Item_Test.bach_ho);
-        addItem(Item_Test.cai_trang_ngo_khong);
 
         hudItem = new Button_Vuong(new String[]{"Sử dụng", "Bỏ ra đất", "Sắp xếp"}, "S ử d ụ n g B ỏ r a đ ấ t S ắ p x ế");
     }

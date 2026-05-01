@@ -22,7 +22,7 @@ public class Xu_Ly_Cai_Trang {
         offsetMap.put("cai_trang_ngo_khong", new Offset_Cai_Trang()
             .setDau(TRANGTHAI.DUNG_YEN,   -10f, 19f, 0.9f)
             .setDau(TRANGTHAI.DI_CHUYEN,  -23f, 14f, 0.9f)
-            .setDau(TRANGTHAI.NHAY,       -10f, 15f, 0.9f)
+            .setDau(TRANGTHAI.NHAY,       -6f, 12f, 0.9f)
             .setDau(TRANGTHAI.ROI,        -10f, 20f, 0.9f)
             .setThan(TRANGTHAI.DUNG_YEN,   -8f, 20f, 1f)
             .setThan(TRANGTHAI.DI_CHUYEN,  1f, 16f, 1f)
@@ -32,6 +32,10 @@ public class Xu_Ly_Cai_Trang {
             .setChan(TRANGTHAI.DI_CHUYEN,  0f,  3f, 1f)
             .setChan(TRANGTHAI.NHAY,       0f,  0f, 1f)
             .setChan(TRANGTHAI.ROI,        0f,  0f, 1f)
+            .setDauCuoiThu(TRANGTHAI.DUNG_YEN,  -25f, 14f, 0.9f)
+            .setDauCuoiThu(TRANGTHAI.DI_CHUYEN, -20f, 10f, 0.9f)
+            .setDauCuoiThu(TRANGTHAI.NHAY,      -25f, 14f, 0.9f)
+            .setDauCuoiThu(TRANGTHAI.ROI,       -30f, 15f, 0.9f)
         );
     }
 

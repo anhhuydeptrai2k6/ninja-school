@@ -177,6 +177,7 @@ public class AdminHuyQuang {
         themVaoShop(Item_Test.bach_ho,   500, "luong");
         themVaoShop(Item_Test.soi_den,   100, "luong");
         themVaoShop(Item_Test.soi_trang, 200000, "xu");
+        themVaoShop(Item_Test.cai_trang_ngo_khong, 250, "luong");
     }
 
     public void moTinhNang() {

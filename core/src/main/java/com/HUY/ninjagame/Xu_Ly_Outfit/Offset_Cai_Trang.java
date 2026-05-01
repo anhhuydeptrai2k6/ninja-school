@@ -7,6 +7,8 @@ public class Offset_Cai_Trang {
     private Offset_Quan_Ao offsetThan;
     private Offset_Quan_Ao offsetChan;
 
+    private Offset_Quan_Ao offsetDauCuoiThu;
+
     public Offset_Cai_Trang setDau(TRANGTHAI tt, float x, float y, float scale) {
         if (offsetDau == null) offsetDau = new Offset_Quan_Ao();
         offsetDau.setOffset(tt, x, y, scale);
@@ -25,6 +27,12 @@ public class Offset_Cai_Trang {
         return this;
     }
 
+    public Offset_Cai_Trang setDauCuoiThu(TRANGTHAI tt, float x, float y, float scale) {
+        if (offsetDauCuoiThu == null) offsetDauCuoiThu = new Offset_Quan_Ao();
+        offsetDauCuoiThu.setOffset(tt, x, y, scale);
+        return this;
+    }
+
     public Offset_Trang_Phuc getDau(TRANGTHAI tt)  {
         return offsetDau  != null ? offsetDau.getOffset(tt)  : null;
     }
@@ -33,5 +41,9 @@ public class Offset_Cai_Trang {
     }
     public Offset_Trang_Phuc getChan(TRANGTHAI tt) {
         return offsetChan != null ? offsetChan.getOffset(tt) : null;
+    }
+
+    public Offset_Trang_Phuc getDauCuoiThu(TRANGTHAI tt) {
+        return offsetDauCuoiThu != null ? offsetDauCuoiThu.getOffset(tt) : null;
     }
 }
