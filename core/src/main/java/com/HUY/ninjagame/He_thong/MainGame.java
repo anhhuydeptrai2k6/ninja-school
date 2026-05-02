@@ -6,6 +6,7 @@ import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.ManHinhTrong.Tone;
 import com.HUY.ninjagame.Man_Hinh_Ngoai.Khoidong;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
+import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminDangHai;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Cai_Trang;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Quan_Ao;
 import com.HUY.ninjagame.Xu_Ly_Outfit.Xu_Ly_Thu_Cuoi;
@@ -31,6 +32,7 @@ public class MainGame extends Game {
         Xu_Ly_Cai_Trang.load();
         Item_Test.load();
         offsetAdminHuyQuang.load();
+        offsetAdminDangHai.load();
         Toast.loadAssets();
         Toast_Ingame.loadAssets();
 

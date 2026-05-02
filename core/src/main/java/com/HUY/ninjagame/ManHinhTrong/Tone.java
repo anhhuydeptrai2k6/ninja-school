@@ -8,6 +8,7 @@ import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
 import com.HUY.ninjagame.NPC.Tinh_Nang.AdminHuyQuang;
 import com.HUY.ninjagame.NPC.UI_STATE;
+import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminDangHai;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminHuyQuang;
 import com.HUY.ninjagame.Xu_Ly_Map.*;
 import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.Di_Chuyen;
@@ -59,6 +60,7 @@ public class Tone implements Screen {
 
     private offsetAdminHuyQuang npcAdminHuyQuang;
     private AdminHuyQuang adminHuyQuang;
+    private offsetAdminDangHai npcAdminDangHai;
 
     private DuLieuNguoiChoi duLieuNguoiChoi;
 
@@ -138,8 +140,9 @@ public class Tone implements Screen {
         }
         hud = new HUD(game, nhanVat);
 
-        npcAdminHuyQuang = new offsetAdminHuyQuang(4128, 480);
+        npcAdminHuyQuang = new offsetAdminHuyQuang(4078, 384);
         adminHuyQuang = new AdminHuyQuang(nhanVat, hud.getHudBanThan().getHanhTrang());
+        npcAdminDangHai = new offsetAdminDangHai(4228, 384);
 
         thaotac = new Thaotac(diChuyen, hud);
         Gdx.input.setInputProcessor(thaotac);
@@ -161,8 +164,9 @@ public class Tone implements Screen {
         nhanVat.capNhat(delta);
         UI_STATE.dangMoUI_NPC = adminHuyQuang.isDangMo();
         UI_STATE.dangMoUI_HUD = hud.dangMoMenu();
-        UI_STATE.dangFocus_NPC = npcAdminHuyQuang.isFocused();
+        UI_STATE.dangFocus_NPC = npcAdminHuyQuang.isFocused() || npcAdminDangHai.isFocused();
         npcAdminHuyQuang.update(delta);
+        npcAdminDangHai.update(delta);
         adminHuyQuang.update();
         thaotac.setEnabled(!(UI_STATE.dangMoUI_NPC || UI_STATE.dangMoUI_HUD));
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
@@ -184,43 +188,80 @@ public class Tone implements Screen {
 
         batch.setProjectionMatrix(camera.combined);
 
-        //--------------- FORCUS NPC-----------------------//
+        //--------------- FOCUS NPC (chỉ 1 NPC được focus tại 1 thời điểm) -----------------------//
         if (!hud.dangMoMenu()) {
-            boolean canFocusHuy = npcAdminHuyQuang.getRectangle().isInBox(diChuyen.getX(), diChuyen.getY());
-            boolean canEnterHuy = npcAdminHuyQuang.getRectangle().isInEnterBox(diChuyen.getX(), diChuyen.getY());
-            Vector3 vector3 = new Vector3();
+            float px = diChuyen.getX();
+            float py = diChuyen.getY();
+
+            boolean inRangeHuy  = npcAdminHuyQuang.getRectangle().isInFocusRange(px, py);
+            boolean inRangeDang = npcAdminDangHai.getRectangle().isInFocusRange(px, py);
+            boolean canEnterHuy  = npcAdminHuyQuang.getRectangle().isInEnterBox(px, py);
+            boolean canEnterDang = npcAdminDangHai.getRectangle().isInEnterBox(px, py);
+
+            // 1. Nếu NPC đang focus bị ra ngoài vùng → bỏ focus
+            if (npcAdminHuyQuang.isFocused() && !inRangeHuy) {
+                npcAdminHuyQuang.setFocused(false);
+            }
+            if (npcAdminDangHai.isFocused() && !inRangeDang) {
+                npcAdminDangHai.setFocused(false);
+            }
+
+            // 2. Click trực tiếp vào NPC → chuyển focus sang NPC đó (chỉ khi trong vùng)
             if (Gdx.input.justTouched()) {
-                vector3.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+                Vector3 vector3 = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
                 camera.unproject(vector3);
 
-                if (npcAdminHuyQuang.getRectangle().isClicked((int)vector3.x, (int)vector3.y)) {
+                boolean clickHuy  = npcAdminHuyQuang.getRectangle().isClicked((int)vector3.x, (int)vector3.y);
+                boolean clickDang = npcAdminDangHai.getRectangle().isClicked((int)vector3.x, (int)vector3.y);
+
+                if (clickHuy && inRangeHuy) {
                     npcAdminHuyQuang.setFocused(true);
+                    npcAdminDangHai.setFocused(false);
+                } else if (clickDang && inRangeDang) {
+                    npcAdminDangHai.setFocused(true);
+                    npcAdminHuyQuang.setFocused(false);
                 }
             }
 
-            if (!canFocusHuy) npcAdminHuyQuang.setFocused(false);
-
-            boolean focusAdminHuy = npcAdminHuyQuang.getRectangle().isInFocusRange(diChuyen.getX(), diChuyen.getY());
-            if (!npcAdminHuyQuang.isFocused()) {
-                npcAdminHuyQuang.setFocused(focusAdminHuy);
+            // 3. Auto-focus khi chưa có NPC nào được focus (tính 1 lần khi bước vào vùng)
+            //    Khi đã focus rồi thì không tính lại → tránh đổi qua lại liên tục
+            if (!npcAdminHuyQuang.isFocused() && !npcAdminDangHai.isFocused()) {
+                if (inRangeHuy && inRangeDang) {
+                    // Hai vùng giao nhau → ưu tiên NPC gần hơn
+                    float distHuy  = Math.abs(px - 4078);
+                    float distDang = Math.abs(px - 4228);
+                    if (distHuy <= distDang) {
+                        npcAdminHuyQuang.setFocused(true);
+                    } else {
+                        npcAdminDangHai.setFocused(true);
+                    }
+                } else if (inRangeHuy) {
+                    npcAdminHuyQuang.setFocused(true);
+                } else if (inRangeDang) {
+                    npcAdminDangHai.setFocused(true);
+                }
             }
 
+            // 4. Xử lý ENTER để mở tính năng / flip NPC
             if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-                if (canEnterHuy && !adminHuyQuang.isDangMo()) {
-                    float playerX = diChuyen.getX();
-                    float npcX = 4128;
-
-                    if (playerX < npcX) {
-                        // player đứng bên trái NPC
-                        diChuyen.setDangLat(false); // quay phải
-                        npcAdminHuyQuang.setFlip(true); // NPC quay trái
+                if (canEnterHuy && npcAdminHuyQuang.isFocused() && !adminHuyQuang.isDangMo()) {
+                    if (px < 4078) {
+                        diChuyen.setDangLat(false);     // player quay phải
+                        npcAdminHuyQuang.setFlip(true); // NPC quay trái nhìn player
                     } else {
-                        // player đứng bên phải NPC
-                        diChuyen.setDangLat(true); // quay trái
-                        npcAdminHuyQuang.setFlip(false); // NPC quay phải
+                        diChuyen.setDangLat(true);
+                        npcAdminHuyQuang.setFlip(false);
                     }
-
                     adminHuyQuang.moTinhNang();
+                } else if (canEnterDang && npcAdminDangHai.isFocused()) {
+                    if (px < 4228) {
+                        diChuyen.setDangLat(false);
+                        npcAdminDangHai.setFlip(true);
+                    } else {
+                        diChuyen.setDangLat(true);
+                        npcAdminDangHai.setFlip(false);
+                    }
+                    // mở tính năng Admin Đăng Hải sau
                 }
             }
         }
@@ -231,6 +272,7 @@ public class Tone implements Screen {
         batch.begin();
         batch.draw(toneSauNV, 0,0, mapW, mapH);
         npcAdminHuyQuang.ve(batch);
+        npcAdminDangHai.ve(batch);
         nhanVat.ve(batch);
         batch.draw(toneTruocNV, 0,0, mapW, mapH);
         batch.end();
