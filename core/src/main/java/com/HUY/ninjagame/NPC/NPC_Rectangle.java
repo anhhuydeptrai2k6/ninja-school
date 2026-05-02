@@ -15,7 +15,7 @@ public class NPC_Rectangle {
     private final float FOCUS_H = 250f;
 
     private final float ENTER_W = 200f;
-    private final float ENTER_H = 180f;
+    private final float ENTER_H = 150f;
 
     private final float MAX_W = 500f;
     private final float MAX_H = 500f;
@@ -33,7 +33,7 @@ public class NPC_Rectangle {
 
         focusBox.set(npcX - FOCUS_W / 2f + 20f, npcY, FOCUS_W, FOCUS_H);
 
-        enterBox.set(npcX - ENTER_W / 2f + 20f, npcY - ENTER_H / 2f + 20f, ENTER_W, ENTER_H);
+        enterBox.set(npcX - ENTER_W / 2f + 20f, npcY - ENTER_H / 2f + 10f, ENTER_W, ENTER_H);
 
         maxBox.set(npcX - MAX_W / 2f + 20f, npcY - MAX_H / 2f + 20f, MAX_W, MAX_H);
     }
