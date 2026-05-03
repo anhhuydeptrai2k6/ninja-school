@@ -51,7 +51,7 @@ public class Button_Vuong {
         FreeTypeFontGenerator.FreeTypeFontParameter parameter =
             new FreeTypeFontGenerator.FreeTypeFontParameter();
 
-        parameter.size = 16;
+        parameter.size = 15;
         parameter.color = Color.GOLD;
         parameter.characters = fontCharacters;
 

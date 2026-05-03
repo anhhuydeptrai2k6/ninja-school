@@ -6,6 +6,7 @@ import com.HUY.ninjagame.HUD_FULL.HUD;
 import com.HUY.ninjagame.He_thong.*;
 import com.HUY.ninjagame.Item.Item;
 import com.HUY.ninjagame.Item.Item_Test;
+import com.HUY.ninjagame.NPC.Tinh_Nang.AdminDangHai;
 import com.HUY.ninjagame.NPC.Tinh_Nang.AdminHuyQuang;
 import com.HUY.ninjagame.NPC.UI_STATE;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminDangHai;
@@ -61,6 +62,7 @@ public class Tone implements Screen {
     private offsetAdminHuyQuang npcAdminHuyQuang;
     private AdminHuyQuang adminHuyQuang;
     private offsetAdminDangHai npcAdminDangHai;
+    private AdminDangHai adminDangHai;
 
     private DuLieuNguoiChoi duLieuNguoiChoi;
 
@@ -143,6 +145,7 @@ public class Tone implements Screen {
         npcAdminHuyQuang = new offsetAdminHuyQuang(4078, 384);
         adminHuyQuang = new AdminHuyQuang(nhanVat, hud.getHudBanThan().getHanhTrang());
         npcAdminDangHai = new offsetAdminDangHai(4228, 384);
+        adminDangHai = new AdminDangHai(npcAdminDangHai);
 
         thaotac = new Thaotac(diChuyen, hud);
         Gdx.input.setInputProcessor(thaotac);
@@ -162,12 +165,13 @@ public class Tone implements Screen {
         diChuyen.Cap_Nhat(delta);
         gioiHanMap.setGioiHan(diChuyen);
         nhanVat.capNhat(delta);
-        UI_STATE.dangMoUI_NPC = adminHuyQuang.isDangMo();
+        UI_STATE.dangMoUI_NPC = adminHuyQuang.isDangMo() || adminDangHai.isDangMo();
         UI_STATE.dangMoUI_HUD = hud.dangMoMenu();
         UI_STATE.dangFocus_NPC = npcAdminHuyQuang.isFocused() || npcAdminDangHai.isFocused();
         npcAdminHuyQuang.update(delta);
         npcAdminDangHai.update(delta);
         adminHuyQuang.update();
+        adminDangHai.update();
         thaotac.setEnabled(!(UI_STATE.dangMoUI_NPC || UI_STATE.dangMoUI_HUD));
         quanLyCamera.follow(diChuyen.getX(), diChuyen.getY());
         Toast_Ingame.update(Gdx.graphics.getDeltaTime());
@@ -253,7 +257,7 @@ public class Tone implements Screen {
                         npcAdminHuyQuang.setFlip(false);
                     }
                     adminHuyQuang.moTinhNang();
-                } else if (canEnterDang && npcAdminDangHai.isFocused()) {
+                } else if (canEnterDang && npcAdminDangHai.isFocused() && !adminDangHai.isDangMo()) {
                     if (px < 4228) {
                         diChuyen.setDangLat(false);
                         npcAdminDangHai.setFlip(true);
@@ -261,7 +265,7 @@ public class Tone implements Screen {
                         diChuyen.setDangLat(true);
                         npcAdminDangHai.setFlip(false);
                     }
-                    // mở tính năng Admin Đăng Hải sau
+                    adminDangHai.moTinhNang();
                 }
             }
         }
@@ -273,6 +277,7 @@ public class Tone implements Screen {
         batch.draw(toneSauNV, 0,0, mapW, mapH);
         npcAdminHuyQuang.ve(batch);
         npcAdminDangHai.ve(batch);
+        adminDangHai.veWorld(batch);
         nhanVat.ve(batch);
         batch.draw(toneTruocNV, 0,0, mapW, mapH);
         batch.end();
@@ -283,6 +288,7 @@ public class Tone implements Screen {
 
         batch.begin();
         adminHuyQuang.ve(batch);
+        adminDangHai.veHUD(batch);
         Toast_Ingame.render(batch);
         batch.end();
 

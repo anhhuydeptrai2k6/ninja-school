@@ -137,4 +137,14 @@ public class offsetAdminDangHai {
     public boolean isFocused() {
         return focused;
     }
+
+    public int getX() {
+        return x;
+    }
+    public int getY() {
+        return y;
+    }
+    public boolean isFlip() {
+        return flip;
+    }
 }
