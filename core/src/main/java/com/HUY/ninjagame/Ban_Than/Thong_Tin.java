@@ -12,7 +12,7 @@ import com.badlogic.gdx.math.Rectangle;
 
 
 public class Thong_Tin {
-    private Texture thongTinTexture;
+    private Texture thongTinTexture ;
 
     private Texture nutDongTruoc;
     private Texture nutDongSau;
