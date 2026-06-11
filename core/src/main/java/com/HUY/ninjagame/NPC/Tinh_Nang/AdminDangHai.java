@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.NPC.Tinh_Nang;
 
+import com.HUY.ninjagame.Ban_Than.Ve_Hanh_Trang;
 import com.HUY.ninjagame.He_thong.Button_Vuong;
 import com.HUY.ninjagame.NPC.offsetNPC.offsetAdminDangHai;
 import com.badlogic.gdx.Gdx;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
 public class AdminDangHai {
+    private Ve_Hanh_Trang hanhTrang;
 
     private Button_Vuong hud;
     private boolean dangMo = false;
@@ -31,8 +33,9 @@ public class AdminDangHai {
     private int frameDau = 0;
     private int frameDuoi = 0;
 
-    public AdminDangHai(offsetAdminDangHai adminDangHai) {
+    public AdminDangHai(offsetAdminDangHai adminDangHai, Ve_Hanh_Trang hanhTrang) {
         this.adminDangHai = adminDangHai;
+        this.hanhTrang = hanhTrang;
 
         hud = new Button_Vuong(
             new String[]{"   Triệu hồi\nPhượng Hoàng"},
@@ -82,6 +85,12 @@ public class AdminDangHai {
         hud.dong();
 
         if (action == 0) {
+
+            if (!hanhTrang.duNgocPhuongHoang()) {
+                System.out.println("Bạn cần đủ 7 Ngọc Phượng Hoàng để triệu hồi!");
+                return;
+            }
+
             daTrieuHoi = true;
             dangMoDieuUoc = true;
             skipFrameDieuUoc = true;

@@ -1,6 +1,5 @@
 package com.HUY.ninjagame.Item;
 
-import com.HUY.ninjagame.Xu_Ly_Outfit.Offset_Trang_Phuc;
 import com.badlogic.gdx.graphics.Texture;
 
 import java.util.HashMap;
@@ -22,6 +21,14 @@ public class Item_Test {
     public static Item soi_trang;
     public static Item soi_den;
     public static Item bach_ho;
+
+    public static Item ngoc_bang_1s;
+    public static Item ngoc_bang_2s;
+    public static Item ngoc_bang_3s;
+    public static Item ngoc_bang_4s;
+    public static Item ngoc_bang_5s;
+    public static Item ngoc_bang_6s;
+    public static Item ngoc_bang_7s;
 
     public static HashMap<String, Item> items = new HashMap<>();
 
@@ -156,6 +163,78 @@ public class Item_Test {
             null
         );
 
+        // ===== NGỌC RỒNG =====
+
+        ngoc_bang_1s = new Item(
+            "ngoc_bang_1s",
+            "Ngọc Băng 1 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_1s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
+        ngoc_bang_2s = new Item(
+            "ngoc_bang_2s",
+            "Ngọc Băng 2 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_2s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
+        ngoc_bang_3s = new Item(
+            "ngoc_bang_3s",
+            "Ngọc Băng 3 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_3s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
+        ngoc_bang_4s = new Item(
+            "ngoc_bang_4s",
+            "Ngọc Băng 4 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_4s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
+        ngoc_bang_5s = new Item(
+            "ngoc_bang_5s",
+            "Ngọc Băng 5 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_5s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
+        ngoc_bang_6s = new Item(
+            "ngoc_bang_6s",
+            "Ngọc Băng 6 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_6s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
+        ngoc_bang_7s = new Item(
+            "ngoc_bang_7s",
+            "Ngọc Băng 7 Sao",
+            new Texture("item/item/ngoc_phuong_hoang_7s.png"),
+            Loai_Item.NGOC_RONG,
+            1,
+            null,
+            null
+        );
+
         // add vào map
         items.put(ao_0x_nam.getId(), ao_0x_nam);
         items.put(ao_0x_nu.getId(), ao_0x_nu);
@@ -172,6 +251,14 @@ public class Item_Test {
         items.put(soi_trang.getId(), soi_trang);
         items.put(soi_den.getId(), soi_den);
         items.put(bach_ho.getId(), bach_ho);
+
+        items.put(ngoc_bang_1s.getId(), ngoc_bang_1s);
+        items.put(ngoc_bang_2s.getId(), ngoc_bang_2s);
+        items.put(ngoc_bang_3s.getId(), ngoc_bang_3s);
+        items.put(ngoc_bang_4s.getId(), ngoc_bang_4s);
+        items.put(ngoc_bang_5s.getId(), ngoc_bang_5s);
+        items.put(ngoc_bang_6s.getId(), ngoc_bang_6s);
+        items.put(ngoc_bang_7s.getId(), ngoc_bang_7s);
     }
 
     public static Item getItem(String id) {

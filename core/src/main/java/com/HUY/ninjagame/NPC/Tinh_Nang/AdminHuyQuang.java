@@ -179,6 +179,13 @@ public class AdminHuyQuang {
         themVaoShop(Item_Test.soi_den,   100, "luong");
         themVaoShop(Item_Test.soi_trang, 200000, "xu");
         themVaoShop(Item_Test.cai_trang_ngo_khong, 250, "luong");
+        themVaoShop(Item_Test.ngoc_bang_1s, 100, "luong");
+        themVaoShop(Item_Test.ngoc_bang_2s, 200, "luong");
+        themVaoShop(Item_Test.ngoc_bang_3s, 400, "luong");
+        themVaoShop(Item_Test.ngoc_bang_4s, 800, "luong");
+        themVaoShop(Item_Test.ngoc_bang_5s, 1600, "luong");
+        themVaoShop(Item_Test.ngoc_bang_6s, 3200, "luong");
+        themVaoShop(Item_Test.ngoc_bang_7s, 6400, "luong");
     }
 
     public void moTinhNang() {

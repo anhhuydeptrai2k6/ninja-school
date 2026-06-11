@@ -1,7 +1,5 @@
 package com.HUY.ninjagame.Item;
 
-import com.HUY.ninjagame.Xu_Ly_Nhan_Vat.TRANGTHAI;
-import com.HUY.ninjagame.Xu_Ly_Outfit.Offset_Trang_Phuc;
 import com.badlogic.gdx.graphics.Texture;
 
 public class Item {

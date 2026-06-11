@@ -21,7 +21,8 @@ public enum Loai_Item {
     YEN("Yên"),
     DAY_CUONG("Dây\ncương"),
     GIAP_THU("Áo\ngiáp"),
-    TRANG_SUC("Trang\nsức");
+    TRANG_SUC("Trang\nsức"),
+    NGOC_RONG("Ngọc\nrồng");
 
     private final String displayName;
 

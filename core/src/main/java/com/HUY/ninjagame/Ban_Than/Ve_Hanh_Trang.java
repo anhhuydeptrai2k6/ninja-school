@@ -437,6 +437,37 @@ public class Ve_Hanh_Trang {
         return false;
     }
 
+    public boolean coItem(Item item) {
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                Item currentItem = items[row][col];
+                if (currentItem != null && currentItem.getId().equals(item.getId())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean duNgocPhuongHoang() {
+        Item[] ds = {
+            Item_Test.ngoc_bang_1s,
+            Item_Test.ngoc_bang_2s,
+            Item_Test.ngoc_bang_3s,
+            Item_Test.ngoc_bang_4s,
+            Item_Test.ngoc_bang_5s,
+            Item_Test.ngoc_bang_6s,
+            Item_Test.ngoc_bang_7s,
+        };
+
+        for (Item item : ds) {
+            if (!coItem(item)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public void ve (Batch batch) {
         batch.draw(hanhTrang, (Gdx.graphics.getWidth() / 2f) - (hanhTrang.getWidth() / 2f), (Gdx.graphics.getHeight() / 2f) - (hanhTrang.getHeight() / 2f));
 

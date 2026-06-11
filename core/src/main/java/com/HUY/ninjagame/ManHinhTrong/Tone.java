@@ -1,5 +1,6 @@
 package com.HUY.ninjagame.ManHinhTrong;
 
+import com.HUY.ninjagame.Ban_Than.Ve_Hanh_Trang;
 import com.HUY.ninjagame.DuLieu.DuLieuHeThong;
 import com.HUY.ninjagame.DuLieu.DuLieuNguoiChoi;
 import com.HUY.ninjagame.HUD_FULL.HUD;
@@ -145,7 +146,7 @@ public class Tone implements Screen {
         npcAdminHuyQuang = new offsetAdminHuyQuang(4078, 384);
         adminHuyQuang = new AdminHuyQuang(nhanVat, hud.getHudBanThan().getHanhTrang());
         npcAdminDangHai = new offsetAdminDangHai(4228, 384);
-        adminDangHai = new AdminDangHai(npcAdminDangHai);
+        adminDangHai = new AdminDangHai(npcAdminDangHai, hud.getHudBanThan().getHanhTrang());
 
         thaotac = new Thaotac(diChuyen, hud);
         Gdx.input.setInputProcessor(thaotac);
