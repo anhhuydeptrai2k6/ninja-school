@@ -41,9 +41,9 @@ public class AdminDangHai {
 
         hudDieuUoc = new Button_Vuong(
             new String[]{
-                "   Điều ước 1",
-                "   Điều ước 2",
-                "   Điều ước 3"
+                "Điều ước 1",
+                "Điều ước 2",
+                "Điều ước 3"
             },
             "Chọn điều ước 123 Đ"
         );
